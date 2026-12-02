@@ -304,7 +304,7 @@
 .pflow-step + .pflow-step { border-top: 1px solid var(--hair); }
 .pflow-vis { min-width: 0; height: 96px; display: flex; align-items: center; justify-content: center;
   background: var(--bg); border: 1px solid var(--hair); border-radius: 12px; overflow: hidden; }
-.pflow-cap { font-size: 15px; line-height: 1.4; color: var(--ink-hi); display: flex; gap: 10px; align-items: baseline; }
+.pflow-cap { font-size: 15px; line-height: 1.4; color: var(--ink-hi); display: flex; gap: 10px; align-items: baseline; text-wrap: pretty; }
 .pflow-n { flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
   border: 1px solid var(--ember-edge); color: var(--ember); font: 600 12px/1 var(--sans); transform: translateY(-1px); }
 
