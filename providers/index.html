@@ -24,7 +24,7 @@
 <link rel="icon" type="image/png" href="../assets/v3/favicon.png">
 <link rel="preload" as="font" type="font/woff2" href="../assets/v3/fonts/source-serif-4-latin.woff2" crossorigin>
 <link rel="stylesheet" href="../assets/v3/v3.css?v=11">
-<link rel="stylesheet" href="../assets/v3/pages/providers.css?v=15">
+<link rel="stylesheet" href="../assets/v3/pages/providers.css?v=16">
 <link rel="canonical" href="https://embertracker.app/providers/" />
 <!-- FAQPage: the FAQ section below, word for word. Change them together. -->
 <script type="application/ld+json">
@@ -106,12 +106,48 @@
     <div class="pro-hero-head">
       <p class="kicker k-ember">For providers</p>
       <h1 class="t-display" id="hero-title">Your patient’s last 90&nbsp;days, on one page.</h1>
-      <p class="t-lead">Ember is a free migraine tracker made by a practicing headache specialist. Patients send or bring this calendar and a chart note you can read in about a minute.</p>
+      <p class="t-lead">Ember is a free migraine tracker made by a practicing headache specialist.<span class="hide-phone"> Patients send or bring this calendar and a chart note you can read in about a minute.</span></p>
       <div class="actions">
         <a class="btn" href="../assets/v3/ember-report.pdf">See the calendar (PDF)</a>
         <a class="btn btn--ghost" href="join/">Add your clinic</a>
       </div>
     </div>
+
+    <!-- How Ember works, in three steps. The day matches the app's rules
+         (src/utils/classification.ts): moderate pain, nausea and light
+         sensitivity are 3 migraine features. Decorative visuals; the
+         captions carry the meaning. -->
+    <ol class="pflow" aria-label="How Ember works">
+      <li class="pflow-step">
+        <div class="pflow-vis" aria-hidden="true">
+          <div class="pflow-log">
+            <p class="pflow-q">Any head pain today?</p>
+            <div class="pflow-chips">
+              <span class="pflow-chip"><span class="pain-dot" style="--c:#5a9a6a"></span>Mild</span>
+              <span class="pflow-chip is-on"><span class="pain-dot" style="--c:#c8a43e"></span>Moderate</span>
+              <span class="pflow-chip is-on">Nausea</span>
+              <span class="pflow-chip is-on">Light sensitivity</span>
+            </div>
+          </div>
+        </div>
+        <p class="pflow-cap"><span class="pflow-n">1</span>Patients log each day in seconds.</p>
+      </li>
+      <li class="pflow-step">
+        <div class="pflow-vis" aria-hidden="true">
+          <div class="pflow-day">
+            <p class="pflow-day-title">Migraine day</p>
+            <p class="pflow-day-rule">3 migraine features</p>
+          </div>
+        </div>
+        <p class="pflow-cap"><span class="pflow-n">2</span>Ember names the day with fixed rules built on ICHD-3.</p>
+      </li>
+      <li class="pflow-step">
+        <div class="pflow-vis pflow-vis--paper" aria-hidden="true">
+          <div class="pflow-paper"><img src="../assets/v3/report.webp" alt="" width="1600" height="1235" decoding="async"></div>
+        </div>
+        <p class="pflow-cap"><span class="pflow-n">3</span>They send you the report before the visit.</p>
+      </li>
+    </ol>
 
     <div class="rx" id="report" data-rx>
       <div class="rx-tabs" role="tablist" aria-label="Parts of the report" hidden>
