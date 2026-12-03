@@ -1,19 +1,22 @@
 /* Clinic join page only (providers/join/). Form styles live in ../v3.css §13;
    the form markup and /assets/web-form.* are the live contract, unchanged.
    Page order: hero, what's in the report, two ways to send (the flow demo),
-   what arrives, setup, cost, then the one form.
+   what arrives, setup, then the form.
    The flow demo's phone screens are drawn in HTML from the app's Direct Send
    screen (src/plus/clinicDelivery/visuals.tsx: ReportCard, SendButton,
    DeliveryPopup). Change them when those change. */
 
 /* ── Hero ───────────────────────────────────────────────── */
 .join-hero { padding-bottom: 0; }
-.join-hero .t-display { max-width: 13em; margin-inline: auto; }
+.join-hero .t-display { max-width: 14em; margin-inline: auto; text-wrap: balance; }
 .join-hero .t-lead { max-width: 30em; margin-inline: auto; }
 .join-hero .actions { margin-top: var(--lead-cta); display: flex; flex-direction: column; align-items: center; gap: 12px; }
-.join-hero .price-line { font-size: 15px; color: var(--ink-mut); }
+.join-hero .price-line { scroll-margin-top: calc(var(--nav-h) + 16px); font-size: 15px; color: var(--ink); text-wrap: pretty; }
 /* Phones: section heads start at the left gutter (v3.css §19), so the button does too */
-@media (max-width: 599px) { .join-hero .actions { align-items: flex-start; } }
+@media (max-width: 599px) {
+  .join-hero .actions { align-items: flex-start; }
+  .join-hero .t-display { text-wrap: pretty; }
+}
 
 /* ── Benefit tiles ──────────────────────────────────────── */
 .gets { max-width: 980px; margin: var(--stack-gap) auto 0; display: grid; gap: var(--grid-gap); grid-template-columns: minmax(0, 1fr); }
@@ -190,8 +193,7 @@
 
 /* ── Setup ──────────────────────────────────────────────── */
 .setup { max-width: 1040px; margin: var(--stack-gap) auto 0; display: grid; gap: var(--grid-gap); grid-template-columns: minmax(0, 1fr); counter-reset: setup; }
-@media (min-width: 600px) { .setup { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1024px) { .setup { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 768px) { .setup { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .setup .card { counter-increment: setup; }
 .setup .card::before {
   content: counter(setup); width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
@@ -201,11 +203,7 @@
 .setup p { font-size: 15px; line-height: 1.5; color: var(--ink); }
 .setup-note { max-width: 680px; margin: 24px auto 0; text-align: center; }
 
-/* ── Cost ───────────────────────────────────────────────── */
-.cost .price-tiles { max-width: 560px; margin: var(--stack-gap) auto 0; }
-.cost .t-num { font: 400 40px/1 var(--serif); color: var(--ink-hi); }
-.cost-notes { max-width: 560px; margin: 24px auto 0; display: grid; gap: 10px; text-align: center; }
-@media (max-width: 599px) { .cost-notes, .setup-note { text-align: left; } }
+@media (max-width: 599px) { .setup-note { text-align: left; } }
 
 /* ── Form ───────────────────────────────────────────────── */
 .join .form-copy .t-lead { max-width: 24em; }

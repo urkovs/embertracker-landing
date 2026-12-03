@@ -4,28 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Add your clinic | Ember Migraine Tracker</title>
-<meta name="description" content="Ember patients send your clinic a report with 90 days of headache-day counts and the preventives they’ve tried. Free for 90 days, then $50 a month per clinic.">
+<meta name="description" content="Add your clinic to Ember for free. Patients can send up to 90 days of headache history and their treatment history to the inbox your clinic approves.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0a0a0a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ember Migraine Tracker">
 <meta property="og:url" content="https://embertracker.app/providers/join/">
 <meta property="og:title" content="Add your clinic | Ember Migraine Tracker">
-<meta property="og:description" content="Ember patients send your clinic a report with 90 days of headache-day counts and the preventives they’ve tried. Free for 90 days, then $50 a month per clinic.">
+<meta property="og:description" content="Add your clinic to Ember for free. Patients can send up to 90 days of headache history and their treatment history to the inbox your clinic approves.">
 <meta property="og:image" content="https://embertracker.app/assets/v3/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Ember orb beside the line Migraine tracking, without the headache.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Add your clinic | Ember Migraine Tracker">
-<meta name="twitter:description" content="Ember patients send your clinic a report with 90 days of headache-day counts and the preventives they’ve tried. Free for 90 days, then $50 a month per clinic.">
+<meta name="twitter:description" content="Add your clinic to Ember for free. Patients can send up to 90 days of headache history and their treatment history to the inbox your clinic approves.">
 <meta name="twitter:image" content="https://embertracker.app/assets/v3/og.png">
 <meta name="twitter:image:alt" content="The Ember orb beside the line Migraine tracking, without the headache.">
 <link rel="icon" type="image/png" href="../../assets/v3/favicon.png">
 <link rel="preload" as="font" type="font/woff2" href="../../assets/v3/fonts/source-serif-4-latin.woff2" crossorigin>
 <link rel="stylesheet" href="/assets/web-form.css?v=1">
 <link rel="stylesheet" href="../../assets/v3/v3.css?v=11">
-<link rel="stylesheet" href="../../assets/v3/pages/join.css?v=7">
+<link rel="stylesheet" href="../../assets/v3/pages/join.css?v=8">
 <link rel="canonical" href="https://embertracker.app/providers/join/" />
 </head>
 <body>
@@ -46,11 +46,11 @@
 <section class="sec join-hero" aria-labelledby="join-title">
   <div class="wrap center-head">
     <p class="kicker k-sky">For clinics</p>
-    <h1 class="t-display" id="join-title">Get your patients’ headache history before they come in.</h1>
-    <p class="t-lead">Ember patients send your clinic a report with 90 days of headache-day counts and the preventives they’ve tried.</p>
+    <h1 class="t-display" id="join-title">Add your clinic to Ember.</h1>
+    <p class="t-lead">Patients can send up to 90 days of headache history to your clinic before their visit.</p>
     <div class="actions">
-      <a class="btn btn--lg" href="#request">Add your clinic</a>
-      <p class="price-line">Free for 90 days, then $50 a month per clinic</p>
+      <a class="btn btn--lg" href="#request">Request free setup</a>
+      <p class="price-line" id="cost">Free for clinics. No payment method required.</p>
     </div>
   </div>
 </section>
@@ -59,28 +59,28 @@
   <div class="wrap">
     <div class="center-head" data-reveal>
       <p class="kicker k-ember">In every report</p>
-      <h2 class="t-h2" id="gets-title">What your team gets.</h2>
+      <h2 class="t-h2" id="gets-title">What’s in an Ember report.</h2>
     </div>
     <div class="gets" data-reveal-group>
       <article class="card get" style="--c: var(--mig)">
         <span class="get-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><circle cx="8.5" cy="14" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="14" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="17" r="1.2" fill="currentColor" stroke="none"/></svg></span>
         <h3 class="t-h3">Migraine and headache day counts</h3>
-        <p>Up to 90 days, with a dated calendar to back up each number.</p>
+        <p>The report lists the totals and marks each day on the calendar.</p>
       </article>
       <article class="card get" style="--c: var(--teal)">
         <span class="get-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="16" height="7" rx="3.5" transform="rotate(-35 12 12.5)"/><path d="M9.6 7.4l4.4 6.3"/></svg></span>
         <h3 class="t-h3">Preventives they’ve tried</h3>
-        <p>When each one was stopped and what the patient says happened.</p>
+        <p>See which treatments patients have tried and how they responded.</p>
       </article>
       <article class="card get" style="--c: var(--clear)">
-        <span class="get-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12.5" r="8"/><path d="M12 8.5v4l2.8 1.8"/></svg></span>
-        <h3 class="t-h3">Faster check-in</h3>
-        <p>The history is in your inbox before the patient arrives.</p>
+        <span class="get-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h3"/></svg></span>
+        <h3 class="t-h3">A chart note</h3>
+        <p>Copy the note into the chart or save the original PDF.</p>
       </article>
       <article class="card get" style="--c: var(--patterns)">
         <span class="get-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.5H7.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8z"/><path d="M14 3.5V8h4.5M9 14l2 2 4-4"/></svg></span>
         <h3 class="t-h3">Prior authorizations</h3>
-        <p>Botox and CGRP approvals ask for headache days and failed preventives. The report shows both.</p>
+        <p>Use the documented headache days and prior preventives when preparing an authorization.</p>
       </article>
     </div>
   </div>
@@ -206,7 +206,7 @@
       <button class="tlink flow-replay" type="button" data-flow-replay hidden>Play again</button>
       <p class="flow-cap">Illustration of the app’s screens with sample data.</p>
     </div>
-    <p class="t-line flow-note">Nothing sends until the patient taps Send.</p>
+    <p class="t-line flow-note">Patients can email a report with free Ember. Direct Send is part of Ember Plus.</p>
   </div>
 </section>
 
@@ -217,14 +217,15 @@
       <h2 class="t-h2" id="arrives-title">One email with one PDF.</h2>
     </div>
     <div class="arrive">
-      <figure class="report-paper report-paper--flat" data-reveal>
-        <img src="../../assets/v3/report.webp" srcset="../../assets/v3/report.webp 1600w, ../../assets/v3/report-2400.webp 2400w" sizes="(min-width: 1040px) 560px, (min-width: 900px) 52vw, 100vw" alt="Ember report (PDF) covering 51 days: 18 migraine days, 5 headache days, 18 impacted days and 19 clear days." width="1600" height="1235" loading="lazy">
-      </figure>
+      <a class="report-paper report-paper--flat" href="../../assets/v3/ember-sample-provider-report.pdf" aria-label="Open the sample provider report PDF" data-reveal>
+        <img src="../../assets/v3/provider-report-cover.webp" alt="First page of a sample Ember report showing a dated summary of headache days, MIDAS and Botox response." width="1440" height="893" loading="lazy">
+      </a>
       <ul class="check-list" data-reveal-group>
         <li><span><b>Page one</b> is a short summary and a chart note.</span></li>
         <li><span><b>The calendar</b> follows, for up to the last 90 days.</span></li>
         <li><span>The report has the patient’s <b>first and last name</b> but no date of birth, so confirm identity with your usual checks.</span></li>
         <li><span><b>Ember doesn’t connect to your EHR.</b> Staff save the PDF to the chart like any outside record.</span></li>
+        <li><span><a class="ilink" href="../../assets/v3/ember-sample-provider-report.pdf">Open the sample report (PDF)</a></span></li>
       </ul>
     </div>
   </div>
@@ -234,41 +235,22 @@
   <div class="wrap">
     <div class="center-head" data-reveal>
       <p class="kicker k-teal">Setup</p>
-      <h2 class="t-h2" id="setup-title">Four steps to set up.</h2>
+      <h2 class="t-h2" id="setup-title">How clinic setup works.</h2>
     </div>
     <ol class="setup" data-reveal-group>
       <li class="card"><h3 class="t-h3">Request setup</h3><p>Use the form below. Name the inbox that should receive reports.</p></li>
       <li class="card"><h3 class="t-h3">Confirm your inbox</h3><p>We check it with you and send a test report.</p></li>
-      <li class="card"><h3 class="t-h3">Add a payment method</h3><p>Your 90 free days start then. Nothing is charged until they end.</p></li>
-      <li class="card"><h3 class="t-h3">Post your QR code</h3><p>We add your clinic within 5 business days. The code opens Ember with your clinic selected.</p></li>
+      <li class="card"><h3 class="t-h3">Post your QR code</h3><p>Once your inbox is verified, we send you a QR code patients can scan to select your clinic in Ember.</p></li>
     </ol>
     <p class="t-small setup-note">Use an inbox your clinic approves for patient health information.</p>
-  </div>
-</section>
-
-<section class="sec cost" id="cost" aria-labelledby="cost-title">
-  <div class="wrap">
-    <div class="center-head" data-reveal>
-      <p class="kicker k-patterns">Cost</p>
-      <h2 class="t-h2" id="cost-title">Free for 90 days.</h2>
-    </div>
-    <div class="price-tiles" data-reveal-group>
-      <div class="price-tile price-tile--featured"><p class="t-label">First 90 days</p><span class="t-num">Free</span><p class="price-note">Card or bank account to start</p></div>
-      <div class="price-tile"><p class="t-label">After that</p><span class="t-num">$50</span><p class="price-per">a month per clinic</p><p class="price-note">or $500 a year</p></div>
-    </div>
-    <div class="cost-notes">
-      <p class="t-body">Cancel before the 90 days end and you pay nothing. <a class="ilink" href="../terms/">Clinic terms</a></p>
-      <p class="t-body">Patients can always email your clinic for free. Direct Send is part of Ember Plus.</p>
-    </div>
   </div>
 </section>
 
 <section class="sec join" id="request" aria-labelledby="request-title">
   <div class="wrap form-layout">
     <div class="form-copy">
-      <p class="kicker k-sky">Request setup</p>
       <h2 class="t-h2" id="request-title">Add your clinic.</h2>
-      <p class="t-lead">Tell us which inbox should receive reports. Nothing goes live until we confirm it with you.</p>
+      <p class="t-lead">Tell us where your clinic wants to receive reports. We’ll confirm the inbox with you before adding your clinic.</p>
     </div>
     <div class="form-side">
 <!-- Form contract (inventory §2.1): action, method, data-ember-form, every field's
@@ -286,7 +268,7 @@
 <button class="form-submit" type="submit" disabled>Request clinic setup</button>
 <p class="form-status" role="status" aria-live="polite" tabindex="-1"></p>
 <noscript><p>Turn on JavaScript to send this form, or email <a href="mailto:hello@cascadeheadache.com">hello@cascadeheadache.com</a>.</p></noscript>
-<p class="form-next">We’ll contact you to confirm the inbox and arrange a test report.</p>
+<p class="form-next">Clinic setup is free. <a class="ilink" href="../terms/">Read the clinic terms</a>.</p>
 </form>
     </div>
   </div>

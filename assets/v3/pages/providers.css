@@ -28,7 +28,7 @@
    above the explorer */
 .pro-hero-head { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .pro-hero-head > .kicker::before { content: none; }
-.pro-hero .t-display { max-width: 12em; }
+.pro-hero .t-display { max-width: 13em; text-wrap: balance; }
 .pro-hero .t-lead { margin-top: var(--h2-lead); max-width: 34em; text-wrap: balance; }
 .pro-hero .actions { margin-top: var(--lead-cta); justify-content: center; }
 /* phone: the two buttons can't share a row, so they stack at one width */
@@ -298,7 +298,7 @@
 /* How Ember works: three steps under the hero (Dec 2026). Phones: one row
    per step, small visual left, caption right. 768px+: three columns with a
    hairline between them. Static; no motion. */
-.pflow { list-style: none; margin: 40px auto 0; padding: 0; max-width: 980px; display: grid;
+.pflow { list-style: none; margin: 32px auto 0; padding: 0; max-width: 980px; display: grid;
   background: var(--surface); border: 1px solid var(--hair); border-radius: 16px; }
 .pflow-step { display: grid; grid-template-columns: 136px minmax(0, 1fr); align-items: center; column-gap: 14px; padding: 12px; }
 .pflow-step + .pflow-step { border-top: 1px solid var(--hair); }
@@ -332,7 +332,7 @@
 .pflow-vis--paper { align-items: flex-start; padding-top: 8px; }
 
 @media (min-width: 768px) {
-  .pflow { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 56px; border-radius: var(--radius-card); }
+  .pflow { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 48px; border-radius: var(--radius-card); }
   .pflow-step { grid-template-columns: 1fr; row-gap: 16px; align-content: start; padding: 20px; }
   .pflow-step + .pflow-step { border-top: 0; border-left: 1px solid var(--hair); }
   .pflow-vis { height: 148px; }

@@ -33,11 +33,11 @@ original round-2 spec. Check `git status`/`git log` for anything newer.
   specialist wrote."
 - The app is **free** (no "free right now" / launch-window framing); "free to
   use" is the only pricing message.
-- Clinic pricing (Sam, Oct 25, 2026): Direct Send is free for a clinic's first
-  90 days, then $50 a month per clinic or $500 a year, billed through Stripe.
-  A card or bank account is required to start; the trial begins at checkout.
-  Patients never pay for it. Stated on `/providers/join/` and in the clinic
-  terms at `/providers/terms/` (keep the two in step).
+- Clinic pricing: clinic setup and Direct Send are free for new clinic listings,
+  without a payment method, trial period, or automatic conversion. The setup
+  form starts inbox verification. Existing paid agreements, if any, are handled
+  separately. Keep `/providers/join/` and `/providers/terms/` in step. Direct Send
+  is an Ember Plus patient feature. Any patient can email a report for free.
 - Report routes (since Nov 1, 2026): **Send** (Direct Send, Plus, up to 2 a
   month) goes through Ember's Cloud Run relay `ember-clinic-delivery` and
   Paubox by encrypted email; the relay saves no PDF, only delivery records
@@ -212,6 +212,13 @@ explicit pivot from Sam, not drift to correct back.
 
 ## Assets
 
+- `assets/v3/today-demo.jpg` is a simulator capture from the app's bundled
+  demo data. `assets/v3/ember-sample-provider-report.pdf` combines the provider
+  report cover and calendar from the app's report builders with demo data and
+  no provider name. `ember-report.pdf` remains the standalone calendar. The
+  `calendar-demo*.webp` and `provider-report-cover.webp` previews come from
+  these PDFs. Keep the website's image descriptions and report examples in
+  sync with the exports.
 - `assets/screens2/*.jpg` — July 2026 app captures, 860px wide, with the
   demo banner erased in post (see REDESIGN-BRIEF.md). Source PNGs live at
   `~/Code/headache-tracker-final/screenshots/`; always rebuild from source,

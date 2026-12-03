@@ -27,8 +27,8 @@ Ember helps you track and organize what you experience. It doesn’t diagnose, a
 
 ## Providers
 
-- [For providers](https://embertracker.app/providers/): A free migraine tracker made by a practicing headache specialist. Patients bring 90 days on one page, with MIDAS and response to each preventive.
-- [Add your clinic](https://embertracker.app/providers/join/): Ember patients send your clinic a report with 90 days of headache-day counts and the preventives they’ve tried. Free for 90 days, then $50 a month per clinic.
+- [For providers](https://embertracker.app/providers/): See the Ember headache report and add your clinic for free. The report covers up to 90 days and includes treatment response and MIDAS when available.
+- [Add your clinic](https://embertracker.app/providers/join/): Add your clinic to Ember for free. Patients can send up to 90 days of headache history and their treatment history to the inbox your clinic approves.
 - [Provider Handoff](https://embertracker.app/provider-handoff/): Build a patient’s treatment plan in your browser and hand it to Ember. Follow-up handoffs change only the medications you name.
 - [Clinical references](https://embertracker.app/references/): Citations for the clinical criteria Ember uses, including ICHD-3 for day classification and MIDAS for disability scoring.
 
@@ -37,9 +37,9 @@ Ember helps you track and organize what you experience. It doesn’t diagnose, a
 - [Privacy policy](https://embertracker.app/privacy/): How Ember handles your information. The free app keeps your headache log on your phone, and we don’t sell health data or use it for ads.
 - [Consumer health data privacy notice](https://embertracker.app/consumer-health/): Ember’s consumer health data privacy notice under Washington’s My Health My Data Act.
 - [Terms of service](https://embertracker.app/terms/): The terms of service for using Ember, the migraine and headache tracker from Cascade Headache, PLLC.
-- [Clinic terms](https://embertracker.app/providers/terms/): Subscription terms for clinics using Ember Direct Send: the free trial, billing, cancellation and what Direct Send includes.
+- [Clinic terms](https://embertracker.app/providers/terms/): Terms for clinics using Ember Direct Send, including free clinic setup, report delivery and how to remove a clinic listing.
 
 ## Optional
 
 - [Printable headache diary (PDF)](https://embertracker.app/headache-diary/ember-headache-diary.pdf)
-- [Sample report (PDF)](https://embertracker.app/assets/v3/ember-report.pdf)
+- [Sample provider report (PDF)](https://embertracker.app/assets/v3/ember-sample-provider-report.pdf)
