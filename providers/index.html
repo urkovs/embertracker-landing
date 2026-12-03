@@ -24,7 +24,7 @@
 <link rel="icon" type="image/png" href="../assets/v3/favicon.png">
 <link rel="preload" as="font" type="font/woff2" href="../assets/v3/fonts/source-serif-4-latin.woff2" crossorigin>
 <link rel="stylesheet" href="../assets/v3/v3.css?v=11">
-<link rel="stylesheet" href="../assets/v3/pages/providers.css?v=17">
+<link rel="stylesheet" href="../assets/v3/pages/providers.css?v=18">
 <link rel="canonical" href="https://embertracker.app/providers/" />
 <!-- FAQPage: the FAQ section below, word for word. Change them together. -->
 <script type="application/ld+json">
@@ -39,10 +39,18 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Who can see a patient’s report?",
+      "name": "Does my clinic need a BAA with Ember?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Only the people the patient sends it to. Direct Send delivers it by encrypted email without Ember keeping a copy, and Email sends it from the patient’s own account."
+        "text": "Your clinic doesn’t need a business associate agreement (BAA) with Ember to receive reports patients choose to send. Ember provides the diary to patients, and Direct Send delivers reports at their request. A BAA covers a vendor’s handling of protected health information on a clinic’s behalf. Your clinic’s HIPAA obligations still apply to reports you receive. HHS examples for health apps and Ember’s clinic terms."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens after a patient sends a report?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Email sends the report from the patient’s own account. For Direct Send, Ember passes the PDF to its encrypted email provider and keeps a delivery record. Ember doesn’t save the PDF."
       }
     },
     {
@@ -50,31 +58,31 @@
       "name": "Does Ember connect to our EHR?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. The report is a PDF your staff can attach to the chart. Patients can also copy the chart note as plain text and send it through your patient portal."
+        "text": "No. Your staff can attach the PDF to the chart. Patients can also copy the chart note into a message in your patient portal."
       }
     },
     {
       "@type": "Question",
-      "name": "Does a patient need Ember Plus?",
+      "name": "Do patients need Ember Plus to share a report?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Logging and the report are free. Ember Plus includes Direct Send to clinics that offer it, and any patient can email their report."
+        "text": "Any patient can email their report. Ember Plus adds Direct Send to participating clinics, up to two reports a month."
       }
     },
     {
       "@type": "Question",
-      "name": "What if a patient logs only some days?",
+      "name": "What if there are gaps in the diary?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The note says so in its coverage line, which separates logged days from presumed-clear and unknown ones. Unlogged days count as clear only if the patient chose that setting, and the calendar marks missed days with a dash."
+        "text": "Unlogged days count as unknown unless the patient chose to count them as clear. The calendar marks days counted as clear this way with a P. Entries Ember can’t classify count as unknown."
       }
     },
     {
       "@type": "Question",
-      "name": "Can I change a patient’s medication limits?",
+      "name": "Can I set monthly medication limits?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Set each acute class’s monthly limit in Provider Handoff. After the patient imports the plan, Ember’s overuse warnings use your limits."
+        "text": "Set monthly limits by acute medication class in Provider Handoff. After the patient imports the plan, Ember uses those limits for its overuse warnings."
       }
     }
   ]
@@ -1134,7 +1142,7 @@
   </div>
   <div class="wrap split impact-split">
     <div class="split-copy" data-reveal>
-      <p class="t-lead hide-phone">The report shows how often migraine limited what your patient could do.</p>
+      <p class="t-lead">Raw migraine-day counts don’t tell your patient’s full story. Ember gives you the data to make informed treatment decisions and to go to bat for your patients when they need you.</p>
       <div class="levels-block">
         <p class="t-line">Patients rate each day’s impact. Limited and severe days count as impacted.</p>
         <ul class="levels" data-copylint="app">
@@ -1178,109 +1186,123 @@
 
 <!-- 4 Clinic setup -->
 <section class="sec" id="setup" aria-labelledby="setup-title">
-  <div class="wrap split-head">
-    <div class="center-head" data-reveal>
-      <p class="kicker k-sky">Clinic setup</p>
+  <div class="wrap clinic-setup">
+    <div class="clinic-copy">
       <h2 class="t-h2" id="setup-title">Connect your clinic.</h2>
-    </div>
-  </div>
-  <div class="wrap split setup-split">
-    <div class="split-copy" data-reveal>
-      <p class="t-lead hide-phone">Clinic setup is free. Patients review the report on their phone and send it to the inbox you approve.</p>
+      <p class="t-lead">Clinic setup is free. Patients can select your clinic in Ember when they’re ready to share a report.</p>
       <ol class="steps">
-        <li>Request setup with your report inbox.</li>
-        <li>We confirm the address and set up a test report.</li>
-        <li>Post the QR code in your lobby.</li>
-        <li>Patients scan it, and Ember fills in your inbox.</li>
+        <li>Tell us which inbox should receive reports.</li>
+        <li>We confirm the address and send a test report.</li>
+        <li>Share your clinic’s QR code with patients.</li>
       </ol>
-      <p class="t-small">Without setup, patients can still email the report to any provider.</p>
-      <div class="lobby-fig hide-phone">
-        <div class="lobby-card lobby-card--sm" data-copylint="app">
-          <span class="lobby-top"><img src="../assets/v3/orb-120.webp" alt="" width="20" height="20" loading="lazy">Ember</span>
-          <b class="lobby-title">Send to provider</b>
-          <img class="qr" src="../assets/v3/qr-home.svg" alt="" aria-hidden="true" width="132" height="132" loading="lazy">
-          <span class="lobby-hint">Scan with your phone</span>
-        </div>
-      </div>
+      <a class="btn" href="join/">Add your clinic for free</a>
+      <p class="t-small clinic-handoff">Use <a class="ilink" href="../provider-handoff/">Provider Handoff</a> to share a treatment plan.</p>
     </div>
-    <div class="split-object">
-      <figure class="path-fig" data-reveal>
-        <div class="path" role="img" aria-label="Report path when a patient taps Email: the patient’s phone, then their email app, then your inbox. Ember’s servers are not in the path.">
-          <div class="path-row" aria-hidden="true">
-            <div class="path-node">
-              <span class="path-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.75"/><path d="M10.5 18.5h3"/></svg></span>
-              <span class="path-label">Patient’s phone</span>
-            </div>
-            <span class="path-arrow"></span>
-            <div class="path-node">
-              <span class="path-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.8 7.2l8.2 5.8 8.2-5.8"/></svg></span>
-              <span class="path-label">Their email app</span>
-            </div>
-            <span class="path-arrow"></span>
-            <div class="path-node">
-              <span class="path-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 13.5 6.2 6.4A2 2 0 0 1 8.1 5h7.8a2 2 0 0 1 1.9 1.4l2.7 7.1V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M3.5 13.5H8l1.5 2.5h5l1.5-2.5h4.5"/></svg></span>
-              <span class="path-label">Your inbox</span>
-            </div>
+    <div class="report-routes">
+      <h3 class="t-h3">How patients send a report</h3>
+      <div class="route-card route-card--email">
+        <div class="route-heading">
+          <div>
+            <h4 class="route-title">Email</h4>
+            <p>Any Ember patient</p>
           </div>
-          <div class="path-off" aria-hidden="true">
-            <div class="path-node path-node--off">
-              <span class="path-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></svg></span>
-              <span class="path-label">Ember’s servers</span>
-            </div>
-            <span class="path-tag">Not in the path</span>
-          </div>
+          <button class="route-play" type="button" aria-label="Play Email route" hidden><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M5 3.2v9.6L13 8 5 3.2Z"/></svg>Play</button>
         </div>
-        <figcaption class="caption">When a patient taps Email. Direct Send is delivered by Ember.</figcaption>
-      </figure>
-      <div class="grid-2 connect-cards">
-        <article class="card connect-card">
-          <div class="connect-text">
-            <h3 class="t-h3">Clinic connection</h3>
-            <p>Patients pick your clinic by name, and it stays in their Profile.</p>
-          </div>
-          <a class="btn" href="join/">Add your clinic</a>
-        </article>
-        <article class="card connect-card">
-          <div class="connect-text">
-            <h3 class="t-h3">Provider Handoff</h3>
-            <p>Set up a patient’s medications and limits in your browser for them to import.</p>
-          </div>
-          <a class="btn btn--ghost" href="../provider-handoff/">Open the handoff tool</a>
-        </article>
+        <ol class="route-steps" aria-label="Email delivery steps" role="list">
+          <li>
+            <span class="route-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3.5H7.5A1.5 1.5 0 0 0 6 5v14a1.5 1.5 0 0 0 1.5 1.5h9A1.5 1.5 0 0 0 18 19V8.5L13 3.5Z"/><path d="M13 3.5v5h5M9.5 12h5m-5 3h5"/></svg></span>
+            <span>Patient’s report</span>
+          </li>
+          <li>
+            <span class="route-track" aria-hidden="true"></span>
+            <span class="route-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6" width="17" height="12" rx="2.25"/><path d="m4 7.5 8 6 8-6"/></svg></span>
+            <span>Patient’s email app</span>
+          </li>
+          <li>
+            <span class="route-track" aria-hidden="true"></span>
+            <span class="route-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 12.5 2.8-6.2A2 2 0 0 1 8.1 5h7.8a2 2 0 0 1 1.8 1.3l2.8 6.2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z"/><path d="M3.5 12.5H8l1.5 2.5h5l1.5-2.5h4.5"/></svg></span>
+            <span>Your clinic inbox</span>
+          </li>
+        </ol>
       </div>
+      <div class="route-card route-card--direct">
+        <div class="route-heading">
+          <div>
+            <h4 class="route-title">Direct Send</h4>
+            <p>Ember Plus</p>
+          </div>
+          <button class="route-play" type="button" aria-label="Play Direct Send route" hidden><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M5 3.2v9.6L13 8 5 3.2Z"/></svg>Play</button>
+        </div>
+        <ol class="route-steps" aria-label="Direct Send delivery steps" role="list">
+          <li>
+            <span class="route-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3.5H7.5A1.5 1.5 0 0 0 6 5v14a1.5 1.5 0 0 0 1.5 1.5h9A1.5 1.5 0 0 0 18 19V8.5L13 3.5Z"/><path d="M13 3.5v5h5M9.5 12h5m-5 3h5"/></svg></span>
+            <span>Patient’s report</span>
+          </li>
+          <li>
+            <span class="route-track" aria-hidden="true"></span>
+            <span class="route-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v2.5"/></svg></span>
+            <span>Encrypted email via Ember</span>
+          </li>
+          <li>
+            <span class="route-track" aria-hidden="true"></span>
+            <span class="route-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 12.5 2.8-6.2A2 2 0 0 1 8.1 5h7.8a2 2 0 0 1 1.8 1.3l2.8 6.2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z"/><path d="M3.5 12.5H8l1.5 2.5h5l1.5-2.5h4.5"/></svg></span>
+            <span>Your clinic inbox</span>
+          </li>
+        </ol>
+      </div>
+      <p class="t-small">Patients can email a report to you even before your clinic is set up.</p>
     </div>
   </div>
 </section>
 
-<!-- 5 Questions -->
+<!-- 5 Provider FAQ -->
 <section class="sec sec--band" id="questions" aria-labelledby="q-title">
   <div class="wrap split-head">
-    <div class="center-head" data-reveal>
-      <p class="kicker k-teal">Workflow</p>
-      <h2 class="t-h2 faq-title" id="q-title">Questions from providers.</h2>
+    <div class="center-head">
+      <h2 class="t-h2 faq-title" id="q-title">Provider FAQ</h2>
     </div>
   </div>
   <div class="wrap faq">
-    <div class="faq-list">
+    <div class="faq-list" id="faq">
       <details name="faq-pro" open>
-        <summary>Who can see a patient’s report?</summary>
-        <div class="faq-a"><p>Only the people the patient sends it to. Direct Send delivers it by encrypted email without Ember keeping a copy, and Email sends it from the patient’s own account.</p></div>
+        <summary>Does my clinic need a BAA with Ember?</summary>
+        <div class="faq-a">
+          <p>Your clinic doesn’t need a business associate agreement (BAA) with Ember to receive reports patients choose to send. Ember provides the diary to patients, and Direct Send delivers reports at their request.</p>
+          <p>A BAA covers a vendor’s handling of protected health information on a clinic’s behalf. Your clinic’s HIPAA obligations still apply to reports you receive.</p>
+          <p><a class="ilink" href="https://www.hhs.gov/sites/default/files/ocr-health-app-developer-scenarios-2-2016.pdf#page=2">HHS examples for health apps</a> and <a class="ilink" href="terms/#privacy">Ember’s clinic terms</a>.</p>
+        </div>
+      </details>
+      <details name="faq-pro">
+        <summary>What happens after a patient sends a report?</summary>
+        <div class="faq-a">
+          <p>Email sends the report from the patient’s own account.</p>
+          <p>For Direct Send, Ember passes the PDF to its encrypted email provider and keeps a delivery record. Ember doesn’t save the PDF.</p>
+        </div>
       </details>
       <details name="faq-pro">
         <summary>Does Ember connect to our EHR?</summary>
-        <div class="faq-a"><p>No. The report is a PDF your staff can attach to the chart. Patients can also copy the chart note as plain text and send it through your patient portal.</p></div>
+        <div class="faq-a">
+          <p>No. Your staff can attach the PDF to the chart. Patients can also copy the chart note into a message in your patient portal.</p>
+        </div>
       </details>
       <details name="faq-pro">
-        <summary>Does a patient need Ember Plus?</summary>
-        <div class="faq-a"><p>Logging and the report are free. <a class="ilink" href="../plus/">Ember Plus</a> includes Direct Send to clinics that offer it, and any patient can email their report.</p></div>
+        <summary>Do patients need Ember Plus to share a report?</summary>
+        <div class="faq-a">
+          <p>Any patient can email their report. <a class="ilink" href="../plus/">Ember Plus</a> adds Direct Send to participating clinics, up to two reports a month.</p>
+        </div>
       </details>
       <details name="faq-pro">
-        <summary>What if a patient logs only some days?</summary>
-        <div class="faq-a"><p>The note says so in its coverage line, which separates logged days from presumed-clear and unknown ones. Unlogged days count as clear only if the patient chose that setting, and the calendar marks missed days with a dash.</p></div>
+        <summary>What if there are gaps in the diary?</summary>
+        <div class="faq-a">
+          <p>Unlogged days count as unknown unless the patient chose to count them as clear. The calendar marks days counted as clear this way with a P.</p>
+          <p>Entries Ember can’t classify count as unknown.</p>
+        </div>
       </details>
       <details name="faq-pro">
-        <summary>Can I change a patient’s medication limits?</summary>
-        <div class="faq-a"><p>Yes. Set each acute class’s monthly limit in Provider Handoff. After the patient imports the plan, Ember’s overuse warnings use your limits.</p></div>
+        <summary>Can I set monthly medication limits?</summary>
+        <div class="faq-a">
+          <p>Set monthly limits by acute medication class in <a class="ilink" href="../provider-handoff/">Provider Handoff</a>. After the patient imports the plan, Ember uses those limits for its overuse warnings.</p>
+        </div>
       </details>
     </div>
   </div>
@@ -1441,6 +1463,27 @@
   rx.classList.add('is-tabbed');
   // crossfades only after the first paint, so the closed panels never fade out on load
   requestAnimationFrame(() => requestAnimationFrame(() => rx.classList.add('is-ready')));
+})();
+</script>
+<script>
+/* Route previews play once per tap. All steps stay visible without JavaScript. */
+(() => {
+  const stop = () => document.querySelector('.route-card.is-playing')?.classList.remove('is-playing');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  motion.addEventListener('change', stop);
+  document.querySelectorAll('.route-play').forEach(button => {
+    const card = button.closest('.route-card');
+    button.addEventListener('click', () => {
+      if (motion.matches) return;
+      stop();
+      void card.offsetWidth;
+      card.classList.add('is-playing');
+    });
+    card.addEventListener('animationend', event => {
+      if (event.animationName === 'route-arrival') card.classList.remove('is-playing');
+    });
+    button.hidden = false;
+  });
 })();
 </script>
 <script src="../assets/v3/v3.js?v=6" defer></script>

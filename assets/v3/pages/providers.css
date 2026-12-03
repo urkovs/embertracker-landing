@@ -211,57 +211,85 @@
 .il-p { padding: 3px 9px; border-radius: 8px; border: 1px solid rgba(127, 176, 140, .5); background: rgba(127, 176, 140, .1); font-size: 14px; font-weight: 600; line-height: 16px; color: var(--green); white-space: nowrap; }
 
 /* ── 4 Clinic setup ─────────────────────────────────────── */
-.setup-split { align-items: start; }
-.setup-split .steps { margin-top: var(--lead-cta); }
-.setup-split .steps + .t-small { margin-top: 16px; }
-.lobby-fig { margin-top: 32px; }
-.lobby-fig .lobby-card { box-shadow: 0 14px 32px rgba(0, 0, 0, .4); }
-.lobby-fig .lobby-hint { text-wrap: balance; }
+.clinic-setup { display: grid; gap: var(--stack-gap); align-items: start; }
+.clinic-copy { min-width: 0; }
+.clinic-copy .t-h2 { text-wrap: balance; }
+.clinic-copy .t-lead { max-width: 31em; margin-top: var(--h2-lead); }
+.clinic-copy .steps { margin: 24px 0; }
+.clinic-handoff { margin-top: 24px; }
+.report-routes { min-width: 0; display: grid; gap: 12px; }
+.report-routes > .t-h3 { margin-bottom: 4px; }
+.report-routes > .t-small { margin-top: 2px; }
 
-/* data-path diagram */
-.path-fig { margin: 0; }
-.path { border: 1px solid var(--hair); border-radius: var(--radius-card); padding: 24px 20px; }
-.path-row { display: grid; grid-template-columns: minmax(0, 1fr); }
-.path-node { display: flex; align-items: center; gap: 14px; min-width: 0; }
-.path-icon { width: 44px; height: 44px; flex: none; border-radius: 14px; display: grid; place-items: center; background: var(--raised); border: 1px solid var(--hair-2); color: var(--ink-hi); }
-.path-icon svg { width: 22px; height: 22px; }
-.path-label { font-size: 15px; font-weight: 500; line-height: 1.3; color: var(--ink-hi); }
-/* phone: a column, arrows point down */
-.path-arrow { position: relative; width: 44px; height: 28px; }
-.path-arrow::before { content: ""; position: absolute; left: 21.5px; top: 4px; bottom: 4px; width: 1px; background: var(--hair-3); }
-.path-arrow::after { content: ""; position: absolute; left: 19px; bottom: 5px; width: 6px; height: 6px; border-right: 1px solid var(--hair-3); border-bottom: 1px solid var(--hair-3); transform: rotate(45deg); }
-.path-off { margin-top: 20px; padding-top: 20px; border-top: 1px dashed var(--hair-2); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
-.path-node--off .path-icon { background: transparent; border-style: dashed; border-color: var(--hair-3); color: var(--ink-dim); }
-.path-node--off .path-label { color: var(--ink-mut); text-decoration: line-through; text-decoration-color: var(--ink-mut); text-decoration-thickness: 1px; }
-.path-tag { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--hair-2); font-size: 14px; line-height: 1; color: var(--ink-mut); white-space: nowrap; }
-.path-fig .caption { text-align: left; }
+@media (min-width: 900px) {
+  .clinic-setup { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(32px, 5vw, 80px); }
+  .report-routes { padding-top: 6px; }
+}
+
+.route-card {
+  --route-accent: var(--teal);
+  --route-line: color-mix(in srgb, var(--route-accent) 47%, var(--bg));
+  --route-icon-size: 44px;
+  background: color-mix(in srgb, var(--route-accent) 10%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--route-accent) 31%, var(--bg));
+  border-radius: var(--radius-card);
+  padding: 14px clamp(12px, 2vw, 24px) 18px;
+}
+.route-card--direct { --route-accent: var(--ember); }
+.route-heading {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px;
+}
+.route-title { color: var(--route-accent); font: 600 17px/1.3 var(--sans); }
+.route-heading p { font-size: 14px; line-height: 1.4; color: var(--ink); margin-top: 3px; }
+.route-play {
+  display: inline-flex; align-items: center; gap: 4px; justify-content: center;
+  min-height: 44px; padding: 0 10px; border: 1px solid var(--route-line); border-radius: 999px;
+  font: 600 14px/1 var(--sans); color: var(--route-accent); background: transparent; cursor: pointer;
+}
+.route-play:hover { background: color-mix(in srgb, var(--route-accent) 12%, transparent); }
+.route-play[hidden] { display: none; }
+.route-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.route-steps li {
+  display: grid; position: relative; justify-items: center; align-content: start; gap: 8px;
+  padding-inline: 3px; text-align: center; font-size: 14px; line-height: 1.35; color: var(--ink-hi);
+  text-wrap: balance;
+}
+.route-icon {
+  display: grid; place-items: center; position: relative; width: var(--route-icon-size); height: var(--route-icon-size);
+  background: color-mix(in srgb, var(--route-accent) 14%, var(--bg));
+  border: 1px solid var(--route-line); border-radius: 13px; color: var(--route-accent);
+}
+.route-icon svg { width: 22px; height: 22px; }
+.route-track {
+  position: absolute; right: calc(50% + var(--route-icon-size) / 2 + 6px); top: calc(var(--route-icon-size) / 2);
+  width: calc(100% - var(--route-icon-size) - 12px); height: 1px; background: var(--route-line);
+}
+.route-track::after {
+  content: ""; position: absolute; top: -2.5px; right: 0; width: 6px; height: 6px;
+  border-top: 1px solid var(--route-line); border-right: 1px solid var(--route-line); transform: rotate(45deg);
+}
 @media (min-width: 600px) {
-  .path { padding: 32px 28px 28px; }
-  .path-row { grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr) 40px minmax(0, 1fr); align-items: start; }
-  .path-node { flex-direction: column; gap: 12px; text-align: center; }
-  .path-icon { width: 52px; height: 52px; border-radius: 16px; }
-  .path-icon svg { width: 24px; height: 24px; }
-  .path-arrow { width: auto; height: 52px; }
-  .path-arrow::before { left: 0; right: 4px; top: 25.5px; bottom: auto; width: auto; height: 1px; }
-  .path-arrow::after { left: auto; right: 4px; top: 22.5px; bottom: auto; border-bottom: 0; border-top: 1px solid var(--hair-3); }
-  .path-off { justify-content: center; margin-top: 28px; padding-top: 24px; }
-  .path-off .path-node { flex-direction: row; text-align: left; }
-  .path-off .path-icon { width: 44px; height: 44px; border-radius: 14px; }
-  .path-off .path-icon svg { width: 22px; height: 22px; }
+  .route-card { --route-icon-size: 48px; padding-block: 16px 20px; }
+  .route-steps li { font-size: 15px; }
 }
-@media (min-width: 1024px) { .path-fig .caption { text-align: center; } }
-
-.connect-cards { margin-top: 32px; }
-.connect-card { display: flex; flex-direction: column; gap: 20px; }
-.connect-card > * + * { margin-top: 0; }
-.connect-text p { margin-top: 8px; color: var(--ink); font-size: 15px; line-height: 1.5; text-wrap: pretty; }
-.connect-card .btn { align-self: flex-start; margin-top: auto; }
-@media (min-width: 1024px) {
-  .connect-cards { grid-template-columns: minmax(0, 1fr); }
-  .connect-card { flex-direction: row; align-items: center; gap: 24px; }
-  .connect-text { flex: 1; min-width: 0; }
-  .connect-card .btn { align-self: center; margin-top: 0; flex: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .route-card.is-playing .route-track::before {
+    content: ""; position: absolute; inset: 0; background: var(--route-accent); transform-origin: left;
+    animation: route-trace 320ms var(--ease-std) both;
+  }
+  .route-card.is-playing li:last-child .route-track::before { animation-delay: 310ms; }
+  .route-card.is-playing li:last-child .route-icon::after {
+    content: ""; position: absolute; inset: -3px; border: 1px solid var(--route-accent); border-radius: inherit;
+    animation: route-arrival 300ms 600ms var(--ease-std) both;
+  }
+  @keyframes route-trace { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes route-arrival {
+    0% { opacity: 0; transform: scale(.97); }
+    45% { opacity: 1; }
+    100% { opacity: 0; transform: scale(1.12); }
+  }
 }
+@media (prefers-reduced-motion: reduce) { .route-play { display: none; } }
 
 /* ── 6 Privacy strip after the FAQ band ─────────────────── */
 .strip-sec { padding-bottom: 0; }
@@ -292,7 +320,6 @@
      parts keep their names and drop their descriptions */
   .rx-head p { display: none; }
   .rx-more .marker-legend li > span:not(.marker) { display: none; }
-  .setup-split .steps { margin-top: var(--h2-lead); }
 }
 
 /* How Ember works: three steps under the hero (Dec 2026). Phones: one row
