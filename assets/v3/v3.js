@@ -111,14 +111,15 @@
       if (state.pain === 'moderate') f.push('Moderate pain');
       if (state.pain === 'severe') f.push('Severe pain');
       const impact = state.impact === 'limited' || state.impact === 'severe';
-      if (impact) f.push('Activities affected');
+      // Mild impact counts as a feature only with head pain (classification.ts).
+      if (impact || (state.impact === 'mild' && state.pain !== 'none')) f.push('Activities affected');
       if (state.pain !== 'none') {
-        if (f.length >= 2) return { type: 'migraine', title: 'Migraine day', rule: `${f.length} migraine features → Migraine day`, f };
-        return { type: 'headache', title: 'Headache day', rule: 'Head pain with fewer than 2 migraine features → Headache day', f };
+        if (f.length >= 2) return { type: 'migraine', title: 'Migraine day', rule: `${f.length} migraine features`, f };
+        return { type: 'headache', title: 'Headache day', rule: 'Head pain with fewer than 2 migraine features', f };
       }
-      if (state.sym.size === 0) return { type: 'clear', title: 'Clear day', rule: 'No head pain and no symptoms → Clear day', f: [] };
-      if (impact) return { type: 'migraine', title: 'Migraine day', rule: 'Symptoms that limited the day → Migraine day without head pain', f: [] };
-      return { type: 'symptom', title: 'Symptom day', rule: 'Symptoms with no significant impact → Symptom day', f: [] };
+      if (state.sym.size === 0) return { type: 'clear', title: 'Clear day', rule: 'No head pain and no symptoms', f: [] };
+      if (impact) return { type: 'migraine', title: 'Migraine day', rule: 'Symptoms that limited your day, without head pain', f: [] };
+      return { type: 'symptom', title: 'Symptom day', rule: 'Symptoms that didn’t limit your day', f: [] };
     };
 
     const render = () => {

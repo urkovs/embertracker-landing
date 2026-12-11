@@ -110,7 +110,7 @@
   }
 }
 @media (min-width: 1024px) {
-  :root { --gutter: 40px; --sec-y: 128px; --strip-y: 64px; --card-pad: 28px; --grid-gap: 20px; --obj-cap: 16px; }
+  :root { --gutter: 40px; --sec-y: 96px; --strip-y: 64px; --card-pad: 28px; --grid-gap: 20px; --obj-cap: 16px; }
 }
 
 /* Source Serif 4, self-hosted (fonts/, SIL OFL in fonts/OFL.txt): Google
@@ -225,7 +225,7 @@ button { font: inherit; color: inherit; }
 .sec--compact { padding-block: var(--strip-y); }
 .sec--tight-top { padding-top: 0; }
 /* two plain sections in a row: trim the second one's top so the gap reads as one space */
-@media (min-width: 1024px) { .sec:not(.sec--band) + .sec:not(.sec--band):not(.sec--tight-top) { padding-top: 96px; } }
+@media (min-width: 1024px) { .sec:not(.sec--band) + .sec:not(.sec--band):not(.sec--tight-top) { padding-top: 48px; } }
 /* The phone download bar hides once #get (the closing) reaches the screen and
    stays hidden through the footer, so no extra bottom padding is needed. */
 
@@ -1292,7 +1292,9 @@ button { font: inherit; color: inherit; }
 }
 @media (max-width: 599px) { .try { gap: 16px; padding: 18px; } }
 .pain-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex: none; }
-.try-impact { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.try-impact { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 599px) { .try-impact { gap: 6px; } .try .try-impact .chip { padding: 0 2px; font-size: 14px; } }
+@media (max-width: 359px) { .try-impact { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .try-impact .chip { padding: 0 10px; }
 .try-result {
   --rc: var(--mig);

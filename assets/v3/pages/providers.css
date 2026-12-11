@@ -42,8 +42,7 @@
    Phone and tablet: the selected panel replaces the last one and fades in.
    ≥1024: every panel shares one grid cell, so the stage keeps the height of
    the tallest part and switching never moves the page; panels crossfade. */
-.rx { margin-top: 48px; }
-@media (min-width: 1024px) { .rx { margin-top: 72px; } }
+.rx { margin-top: var(--stack-gap); }
 
 .rx-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .rx-tabs[hidden] { display: none; }
@@ -111,6 +110,11 @@
 .rx .glow { --glow: rgba(236, 170, 104, .09); width: 110%; aspect-ratio: 1.6; }
 .rx .report-paper { z-index: 1; }
 .rx .marker { z-index: 2; }
+/* numbers sit in the page margins so they never cover the data; the page is
+   blank below its key, so the preview stops there */
+.rx .report-paper .marker { translate: -50% -50%; transform: none; margin: 0; }
+.report-paper--crop img { aspect-ratio: 1600 / 1015; object-fit: cover; object-position: top; }
+@media (max-width: 599px) { .rx .report-paper .marker { width: 15px; height: 15px; font-size: 10px; } }
 @media (max-width: 599px) { .rx .report-paper { border-radius: 6px; } }
 .rx-more .marker-legend { margin-top: 0; }
 
@@ -135,7 +139,7 @@
 .nrows > div { display: grid; grid-template-columns: 15ch minmax(0, 1fr); column-gap: 1ch; }
 .nrows dt::after { content: ":"; }
 .nrows dd { margin: 0; display: flex; flex-wrap: wrap; column-gap: 1ch; }
-.nrows .nv { min-width: 14ch; }
+.nrows .nv { min-width: 8ch; }
 @media (min-width: 600px) { .note { padding: 24px 28px; font-size: 15px; } }
 @media (min-width: 1180px) { .note { padding: 28px 32px; } }
 
@@ -179,6 +183,27 @@
 .flag dd { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink-mut); text-wrap: pretty; }
 @media (min-width: 600px) and (max-width: 1023px) { .flags { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
+/* ── What you get (same tiles as join.css) ──────────────────────────────────────── */
+.gets { max-width: 980px; margin: var(--stack-gap) auto 0; display: grid; gap: var(--grid-gap); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 600px) { .gets { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.get { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 16px; align-items: start; }
+.get-icon {
+  grid-row: span 2; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+  background: color-mix(in srgb, var(--c, var(--ember)) 14%, transparent); color: var(--c, var(--ember));
+}
+.get-icon svg { width: 22px; height: 22px; }
+.get .t-h3 { font-size: 19px; line-height: 1.3; }
+.card.get > * + * { margin-top: 0; }
+.get p { font-size: 16px; line-height: 1.5; color: var(--ink); }
+/* phones: one hairline list instead of four tall cards */
+@media (max-width: 599px) {
+  .gets { gap: 0; }
+  .card.get { padding: 14px 0; background: none; border: 0; border-radius: 0; align-items: center; }
+  .card.get + .get { border-top: 1px solid var(--hair); }
+  .get .t-h3 { font-size: 18px; text-wrap: wrap; }
+  .get p { font-size: 15px; line-height: 1.4; }
+}
+
 /* ── 2 Classification: the locked engine block sits in this container ── */
 .engine-host { max-width: calc(1100px + 2 * var(--gutter)); margin-top: var(--stack-gap); }
 .classify-head .tlink { margin-top: var(--lead-cta); }
@@ -187,7 +212,7 @@
 .impact-split { align-items: center; }
 .levels { display: grid; gap: 8px; margin-top: 16px; }
 .levels li { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--hair); background: var(--surface); }
-.levels b { min-width: 4.5em; font-size: 15px; font-weight: 600; color: var(--ink-hi); }
+.levels b { min-width: 5.2em; font-size: 15px; font-weight: 600; color: var(--ink-hi); }
 .levels span { font-size: 15px; line-height: 1.4; color: var(--ink-mut); }
 .levels .is-impact { border-color: rgba(196, 138, 74, .42); background: rgba(196, 138, 74, .08); }
 .levels .is-impact b { color: var(--impact); }
@@ -296,7 +321,8 @@
 
 /* ── 7 Closing ──────────────────────────────────────────── */
 .close .t-lead { max-width: 32em; text-wrap: balance; }
-.close-contact { margin-top: 24px; }
+.close .actions { justify-content: center; margin-top: 32px; }
+.close-contact { margin-top: 20px; }
 .close-contact .tlink { font-size: 15px; min-height: 44px; align-items: center; }
 @media (min-width: 1024px) {
   /* QR above its one-line caption, centered as one group (as on home) */
@@ -320,6 +346,7 @@
      parts keep their names and drop their descriptions */
   .rx-head p { display: none; }
   .rx-more .marker-legend li > span:not(.marker) { display: none; }
+  .rx-more .marker-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 }
 
 /* How Ember works: three steps under the hero (Dec 2026). Phones: one row

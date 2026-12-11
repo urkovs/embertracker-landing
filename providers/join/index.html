@@ -24,8 +24,8 @@
 <link rel="icon" type="image/png" href="../../assets/v3/favicon.png">
 <link rel="preload" as="font" type="font/woff2" href="../../assets/v3/fonts/source-serif-4-latin.woff2" crossorigin>
 <link rel="stylesheet" href="/assets/web-form.css?v=1">
-<link rel="stylesheet" href="../../assets/v3/v3.css?v=11">
-<link rel="stylesheet" href="../../assets/v3/pages/join.css?v=8">
+<link rel="stylesheet" href="../../assets/v3/v3.css?v=12">
+<link rel="stylesheet" href="../../assets/v3/pages/join.css?v=9">
 <link rel="canonical" href="https://embertracker.app/providers/join/" />
 </head>
 <body>
@@ -47,19 +47,51 @@
   <div class="wrap center-head">
     <p class="kicker k-sky">For clinics</p>
     <h1 class="t-display" id="join-title">Add your clinic to Ember.</h1>
-    <p class="t-lead">Patients can send up to 90 days of headache history to your clinic before their visit.</p>
+    <p class="t-lead">Patients can then send you up to 90 days of headache history before a visit.</p>
     <div class="actions">
-      <a class="btn btn--lg" href="#request">Request free setup</a>
       <p class="price-line" id="cost">Free for clinics. No payment method required.</p>
     </div>
   </div>
 </section>
 
-<section class="sec" id="gets" aria-labelledby="gets-title">
+<section class="sec join" id="request" aria-labelledby="request-title">
+  <div class="wrap form-layout">
+    <div class="form-copy">
+      <h2 class="t-h2" id="request-title">Where should reports go?</h2>
+      <ol class="steps join-steps">
+        <li>Fill in the form with the inbox that should receive reports.</li>
+        <li>We check the inbox with you and send a test report.</li>
+        <li>You get a QR code. Patients scan it to pick your clinic in Ember.</li>
+      </ol>
+      <p class="t-small">Use an inbox your clinic approves for patient health information.</p>
+      <p class="t-line join-after">For other questions, <a class="tlink" href="../../contact/">contact the Ember team</a></p>
+    </div>
+    <div class="form-side">
+<!-- Form contract (inventory §2.1): action, method, data-ember-form, every field's
+     name/id/type/autocomplete/maxlength/required, the honeypot and the button/status
+     hooks are identical to live. V3 changes only: the inbox help line + placeholder
+     (aria-describedby), the form-note wording and link path, and the noscript text (D14). -->
+<form class="form-card" data-ember-form="clinic" method="post" action="https://ember-clinic-delivery-m7tqb7cmgq-uc.a.run.app/v1/web-contact">
+<div class="form-row"><label class="form-label" for="clinic-name">Clinic name</label><input class="input" id="clinic-name" name="clinic" autocomplete="organization" maxlength="160" required></div>
+<div class="form-row"><label class="form-label" for="clinic-inbox">Secure email for patient reports</label><p class="form-help" id="clinic-inbox-help">It can be different from your own email.</p><input class="input" id="clinic-inbox" name="inbox" type="email" maxlength="254" autocomplete="off" required placeholder="reports@example.org" aria-describedby="clinic-inbox-help"></div>
+<div class="form-row"><label class="form-label" for="contact-name">Your name</label><input class="input" id="contact-name" name="name" autocomplete="name" maxlength="100" required></div>
+<div class="form-row"><label class="form-label" for="contact-email">Your email</label><input class="input" id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+<label class="form-check"><input type="checkbox" name="approved" required><span>My clinic approves this inbox for patient reports.</span></label>
+<div class="form-trap" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<p class="form-note">Don’t include patient information. <a href="../../privacy/#website-contact">How we handle your request</a></p>
+<button class="form-submit" type="submit" disabled>Request clinic setup</button>
+<p class="form-status" role="status" aria-live="polite" tabindex="-1"></p>
+<noscript><p>Turn on JavaScript to send this form, or email <a href="mailto:hello@cascadeheadache.com">hello@cascadeheadache.com</a>.</p></noscript>
+<p class="form-next">Clinic setup is free. <a class="ilink" href="../terms/">Read the clinic terms</a>.</p>
+</form>
+    </div>
+  </div>
+</section>
+<section class="sec sec--band" id="gets" aria-labelledby="gets-title">
   <div class="wrap">
     <div class="center-head" data-reveal>
-      <p class="kicker k-ember">In every report</p>
-      <h2 class="t-h2" id="gets-title">What’s in an Ember report.</h2>
+      <p class="kicker k-ember">The report</p>
+      <h2 class="t-h2" id="gets-title">What’s in the report.</h2>
     </div>
     <div class="gets" data-reveal-group>
       <article class="card get" style="--c: var(--mig)">
@@ -86,11 +118,32 @@
   </div>
 </section>
 
+<section class="sec" id="arrives" aria-labelledby="arrives-title">
+  <div class="wrap">
+    <div class="center-head" data-reveal>
+      <p class="kicker k-sky">What arrives</p>
+      <h2 class="t-h2" id="arrives-title">You get one email with one PDF.</h2>
+    </div>
+    <div class="arrive">
+      <a class="report-paper report-paper--flat" href="../../assets/v3/ember-sample-provider-report.pdf" aria-label="Open the sample provider report PDF" data-reveal>
+        <img src="../../assets/v3/provider-report-cover.webp" alt="First page of a sample Ember report showing a dated summary of headache days, MIDAS and Botox response." width="1440" height="893" loading="lazy">
+      </a>
+      <ul class="check-list" data-reveal-group>
+        <li><span><b>Page one</b> is a short summary and a chart note.</span></li>
+        <li><span><b>The calendar</b> follows, for up to the last 90 days.</span></li>
+        <li><span>The report has the patient’s <b>first and last name</b> but no date of birth, so confirm identity with your usual checks.</span></li>
+        <li><span><b>Ember doesn’t connect to your EHR.</b> Staff save the PDF to the chart like any outside record.</span></li>
+        <li><span><a class="ilink" href="../../assets/v3/ember-sample-provider-report.pdf">Open the sample report (PDF)</a></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section class="sec sec--band" id="send" aria-labelledby="send-title">
   <div class="wrap">
     <div class="center-head" data-reveal>
-      <p class="kicker k-sky">How patients send</p>
-      <h2 class="t-h2" id="send-title">Two ways to send.</h2>
+      <p class="kicker k-sky">Sending</p>
+      <h2 class="t-h2" id="send-title">How patients send it to you.</h2>
     </div>
     <div class="flow no-flow" data-flow>
       <div class="flow-tabs" role="group" aria-label="Choose how the patient sends">
@@ -210,72 +263,6 @@
   </div>
 </section>
 
-<section class="sec" id="arrives" aria-labelledby="arrives-title">
-  <div class="wrap">
-    <div class="center-head" data-reveal>
-      <p class="kicker k-sky">What arrives</p>
-      <h2 class="t-h2" id="arrives-title">One email with one PDF.</h2>
-    </div>
-    <div class="arrive">
-      <a class="report-paper report-paper--flat" href="../../assets/v3/ember-sample-provider-report.pdf" aria-label="Open the sample provider report PDF" data-reveal>
-        <img src="../../assets/v3/provider-report-cover.webp" alt="First page of a sample Ember report showing a dated summary of headache days, MIDAS and Botox response." width="1440" height="893" loading="lazy">
-      </a>
-      <ul class="check-list" data-reveal-group>
-        <li><span><b>Page one</b> is a short summary and a chart note.</span></li>
-        <li><span><b>The calendar</b> follows, for up to the last 90 days.</span></li>
-        <li><span>The report has the patient’s <b>first and last name</b> but no date of birth, so confirm identity with your usual checks.</span></li>
-        <li><span><b>Ember doesn’t connect to your EHR.</b> Staff save the PDF to the chart like any outside record.</span></li>
-        <li><span><a class="ilink" href="../../assets/v3/ember-sample-provider-report.pdf">Open the sample report (PDF)</a></span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="sec sec--band" id="setup" aria-labelledby="setup-title">
-  <div class="wrap">
-    <div class="center-head" data-reveal>
-      <p class="kicker k-teal">Setup</p>
-      <h2 class="t-h2" id="setup-title">How clinic setup works.</h2>
-    </div>
-    <ol class="setup" data-reveal-group>
-      <li class="card"><h3 class="t-h3">Request setup</h3><p>Use the form below. Name the inbox that should receive reports.</p></li>
-      <li class="card"><h3 class="t-h3">Confirm your inbox</h3><p>We check it with you and send a test report.</p></li>
-      <li class="card"><h3 class="t-h3">Post your QR code</h3><p>Once your inbox is verified, we send you a QR code patients can scan to select your clinic in Ember.</p></li>
-    </ol>
-    <p class="t-small setup-note">Use an inbox your clinic approves for patient health information.</p>
-  </div>
-</section>
-
-<section class="sec join" id="request" aria-labelledby="request-title">
-  <div class="wrap form-layout">
-    <div class="form-copy">
-      <h2 class="t-h2" id="request-title">Add your clinic.</h2>
-      <p class="t-lead">Tell us where your clinic wants to receive reports. We’ll confirm the inbox with you before adding your clinic.</p>
-    </div>
-    <div class="form-side">
-<!-- Form contract (inventory §2.1): action, method, data-ember-form, every field's
-     name/id/type/autocomplete/maxlength/required, the honeypot and the button/status
-     hooks are identical to live. V3 changes only: the inbox help line + placeholder
-     (aria-describedby), the form-note wording and link path, and the noscript text (D14). -->
-<form class="form-card" data-ember-form="clinic" method="post" action="https://ember-clinic-delivery-m7tqb7cmgq-uc.a.run.app/v1/web-contact">
-<div class="form-row"><label class="form-label" for="clinic-name">Clinic name</label><input class="input" id="clinic-name" name="clinic" autocomplete="organization" maxlength="160" required></div>
-<div class="form-row"><label class="form-label" for="clinic-inbox">Secure email for patient reports</label><p class="form-help" id="clinic-inbox-help">It can be different from your own email.</p><input class="input" id="clinic-inbox" name="inbox" type="email" maxlength="254" autocomplete="off" required placeholder="reports@example.org" aria-describedby="clinic-inbox-help"></div>
-<div class="form-row"><label class="form-label" for="contact-name">Your name</label><input class="input" id="contact-name" name="name" autocomplete="name" maxlength="100" required></div>
-<div class="form-row"><label class="form-label" for="contact-email">Your email</label><input class="input" id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
-<label class="form-check"><input type="checkbox" name="approved" required><span>My clinic approves this inbox for patient reports.</span></label>
-<div class="form-trap" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
-<p class="form-note">Don’t include patient information. <a href="../../privacy/#website-contact">How we handle your request</a></p>
-<button class="form-submit" type="submit" disabled>Request clinic setup</button>
-<p class="form-status" role="status" aria-live="polite" tabindex="-1"></p>
-<noscript><p>Turn on JavaScript to send this form, or email <a href="mailto:hello@cascadeheadache.com">hello@cascadeheadache.com</a>.</p></noscript>
-<p class="form-next">Clinic setup is free. <a class="ilink" href="../terms/">Read the clinic terms</a>.</p>
-</form>
-    </div>
-  </div>
-  <div class="wrap">
-    <p class="t-line join-after">For other questions, <a class="tlink" href="../../contact/">contact the Ember team</a></p>
-  </div>
-</section>
 </main>
 
 <footer class="foot">
@@ -329,7 +316,7 @@
   </div>
 </footer>
 
-<script src="../../assets/v3/v3.js?v=6" defer></script>
+<script src="../../assets/v3/v3.js?v=7" defer></script>
 <script src="/assets/web-form.js?v=3" defer></script>
 <script>
 /* Two ways to send: tabs pick a lane; each lane plays its three steps once

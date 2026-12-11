@@ -23,8 +23,8 @@
 <meta name="twitter:image:alt" content="The Ember orb beside the line Migraine tracking, without the headache.">
 <link rel="icon" type="image/png" href="../assets/v3/favicon.png">
 <link rel="preload" as="font" type="font/woff2" href="../assets/v3/fonts/source-serif-4-latin.woff2" crossorigin>
-<link rel="stylesheet" href="../assets/v3/v3.css?v=11">
-<link rel="stylesheet" href="../assets/v3/pages/providers.css?v=18">
+<link rel="stylesheet" href="../assets/v3/v3.css?v=12">
+<link rel="stylesheet" href="../assets/v3/pages/providers.css?v=19">
 <link rel="canonical" href="https://embertracker.app/providers/" />
 <!-- FAQPage: the FAQ section below, word for word. Change them together. -->
 <script type="application/ld+json">
@@ -98,7 +98,6 @@
     <a class="brand" href="../" aria-label="Ember home"><img src="../assets/v3/orb-120.webp" alt="" width="30" height="30">Ember</a>
     <nav class="nav-links" aria-label="Main">
       <a class="nav-link" href="../">For patients</a>
-      <a class="nav-link hide-phone" href="../provider-handoff/">Provider Handoff</a>
       <a class="btn btn--sm" href="join/">Add your clinic</a>
     </nav>
   </div>
@@ -113,11 +112,11 @@
   <div class="wrap">
     <div class="pro-hero-head">
       <p class="kicker k-ember">For providers</p>
-      <h1 class="t-display" id="hero-title">Ember for your practice.</h1>
-      <p class="t-lead">Ember is a free migraine tracker made by a practicing headache specialist.<span class="hide-phone"> Patients can share a calendar and a chart note you can read in about a minute.</span></p>
+      <h1 class="t-display" id="hero-title">Read a patient’s headache history in about a minute.</h1>
+      <p class="t-lead">Ember is a free migraine diary made by a practicing headache specialist.<span class="hide-phone"> Your patients log each day and send you a calendar and a chart note before the visit.</span></p>
       <div class="actions">
         <a class="btn" href="join/">Add your clinic for free</a>
-        <a class="btn btn--ghost" href="../assets/v3/ember-sample-provider-report.pdf">See a sample report (PDF)</a>
+        <a class="btn btn--ghost" href="../assets/v3/ember-sample-provider-report.pdf">See a sample report</a>
       </div>
     </div>
 
@@ -147,17 +146,59 @@
             <p class="pflow-day-rule">3 migraine features</p>
           </div>
         </div>
-        <p class="pflow-cap"><span class="pflow-n">2</span>Ember classifies the day using rules based on ICHD-3.</p>
+        <p class="pflow-cap"><span class="pflow-n">2</span>Ember sorts each day using rules based on ICHD-3.</p>
       </li>
       <li class="pflow-step">
         <div class="pflow-vis pflow-vis--paper" aria-hidden="true">
           <div class="pflow-paper"><img src="../assets/v3/calendar-demo.webp" alt="" width="1600" height="1236" decoding="async"></div>
         </div>
-        <p class="pflow-cap"><span class="pflow-n">3</span>Patients can send the report before their visit.</p>
+        <p class="pflow-cap"><span class="pflow-n">3</span>They send you the report before the visit.</p>
       </li>
     </ol>
 
-    <div class="rx" id="report" data-rx>
+  </div>
+</section>
+
+<!-- 1b What the provider gets out of it -->
+<section class="sec" id="gets" aria-labelledby="gets-title">
+  <div class="wrap">
+    <div class="center-head" data-reveal>
+      <p class="kicker k-ember">Why use it</p>
+      <h2 class="t-h2" id="gets-title">What you’ll know before the visit.</h2>
+    </div>
+    <div class="gets" data-reveal-group>
+      <article class="card get" style="--c: var(--mig)">
+        <span class="get-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><circle cx="8.5" cy="14" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="14" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="17" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+        <h3 class="t-h3">How many migraine days they had</h3>
+        <p>Migraine, headache and medication days are already counted.</p>
+      </article>
+      <article class="card get" style="--c: var(--teal)">
+        <span class="get-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="16" height="7" rx="3.5" transform="rotate(-35 12 12.5)"/><path d="M9.6 7.4l4.4 6.3"/></svg></span>
+        <h3 class="t-h3">Whether a preventive is working</h3>
+        <p>Migraine days per month, before and after it was started.</p>
+      </article>
+      <article class="card get" style="--c: var(--weather)">
+        <span class="get-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 3.5 19h17L12 4z"/><path d="M12 10v4M12 16.6v.1"/></svg></span>
+        <h3 class="t-h3">Whether acute medication use is too high</h3>
+        <p>Days are counted by class and flagged past the monthly limit.</p>
+      </article>
+      <article class="card get" style="--c: var(--patterns)">
+        <span class="get-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.5H7.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8z"/><path d="M14 3.5V8h4.5M9 14l2 2 4-4"/></svg></span>
+        <h3 class="t-h3">What to put in a prior authorization</h3>
+        <p>Headache days and past preventives are written out in the report.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 1c Report explorer -->
+<section class="sec sec--band" id="report" aria-labelledby="report-title">
+  <div class="wrap">
+    <div class="center-head" data-reveal>
+      <p class="kicker k-sky">The report</p>
+      <h2 class="t-h2" id="report-title">What’s in the report.</h2>
+    </div>
+    <div class="rx" data-rx>
       <div class="rx-tabs" role="tablist" aria-label="Parts of the report" hidden>
         <button class="rx-tab k-sky" type="button" role="tab" id="rx-tab-cal" aria-controls="rx-cal" aria-selected="true">Calendar</button>
         <button class="rx-tab k-ember" type="button" role="tab" id="rx-tab-note" aria-controls="rx-note" aria-selected="false" tabindex="-1">Chart note</button>
@@ -170,40 +211,39 @@
         <!-- Calendar: the real report page with its four numbered parts -->
         <div class="rx-panel rx-panel--cal" id="rx-cal">
           <div class="rx-head">
-            <h2 class="t-h3">Every logged day, colored by type.</h2>
-            <p>One column per date and one row per month, with the period’s totals at the top.</p>
+            <h3 class="t-h3">Up to 90 days on one page.</h3>
+            <p>Each column is a day. The totals are at the top.</p>
           </div>
           <figure class="rx-visual report has-glow">
             <div class="glow" aria-hidden="true"></div>
-            <a class="report-paper report-paper--flat" href="../assets/v3/ember-report.pdf">
+            <a class="report-paper report-paper--flat report-paper--crop" href="../assets/v3/ember-report.pdf">
               <img src="../assets/v3/calendar-demo.webp" srcset="../assets/v3/calendar-demo.webp 1600w, ../assets/v3/calendar-demo-2400.webp 2400w" sizes="(min-width: 1180px) 740px, (min-width: 1024px) 62vw, 100vw" alt="Sample Ember calendar with 34 migraine days, 18 other headache days, and 22 days of limited activity over 90 days." width="1600" height="1236" fetchpriority="high">
-              <span class="marker" style="left:5.4%;top:15.1%" aria-hidden="true">1</span>
-              <span class="marker" style="left:22%;top:32.1%" aria-hidden="true">2</span>
-              <span class="marker" style="left:5.4%;top:24.1%" aria-hidden="true">3</span>
-              <span class="marker" style="left:36.9%;top:65.2%" aria-hidden="true">4</span>
+              <span class="marker" style="left:2.3%;top:18.6%" aria-hidden="true">1</span>
+              <span class="marker" style="left:2.3%;top:29.4%" aria-hidden="true">2</span>
+              <span class="marker" style="left:2.3%;top:39.4%" aria-hidden="true">3</span>
+              <span class="marker" style="left:97.7%;top:83%" aria-hidden="true">4</span>
             </a>
           </figure>
           <div class="rx-more">
             <ol class="marker-legend">
-              <li><span class="marker marker--inline" aria-hidden="true">1</span><b>Day totals</b><span>Migraine, headache, impacted and clear days out of the days covered.</span></li>
-              <li><span class="marker marker--inline" aria-hidden="true">2</span><b>Treatment markers</b><span>Injection and device days marked on the date logged.</span></li>
-              <li><span class="marker marker--inline" aria-hidden="true">3</span><b>Each date</b><span>Period, day type, impact and acute medication in one column.</span></li>
-              <li><span class="marker marker--inline" aria-hidden="true">4</span><b>Medication days</b><span>Acute medications and the number of days each was taken.</span></li>
+              <li><span class="marker marker--inline" aria-hidden="true">1</span><b>Totals</b><span>Migraine, headache, impacted and clear days.</span></li>
+              <li><span class="marker marker--inline" aria-hidden="true">2</span><b>Each day</b><span>Day type, impact, period and acute medication.</span></li>
+              <li><span class="marker marker--inline" aria-hidden="true">3</span><b>Treatments</b><span>Injection and device days, marked on the date.</span></li>
+              <li><span class="marker marker--inline" aria-hidden="true">4</span><b>Medications</b><span>How many days each one was taken.</span></li>
             </ol>
-            <button class="rx-next tlink tlink--sm" type="button" data-rx-next="rx-tab-note" hidden>Next: chart note</button>
           </div>
         </div>
 
         <!-- Excerpt from the bundled demo report, rendered by Ember's report builders. -->
         <div class="rx-panel rx-panel--note" id="rx-note">
           <div class="rx-head">
-            <h2 class="t-h3">Ready to paste into the chart.</h2>
-            <p>The report opens with one dated summary, followed by the chart note.</p>
+            <h3 class="t-h3">Ready to paste into the chart.</h3>
+            <p>The report opens with a short summary, then the chart note.</p>
           </div>
           <figure class="rx-visual note-fig">
             <div class="note" data-copylint="app" role="group" aria-label="Chart note excerpt">
               <p class="nh">SHORT SUMMARY</p>
-              <p>12/3/2026, in the last 90 days, 34 migraine, 18 other headache, 9 symptom, 29 clear, 22 impacted, MIDAS 9 (Grade II, Nov 28, 2026)</p>
+              <p>In the last 90 days: 34 migraine, 18 other headache, 9 symptom, 29 clear, 22 impacted</p>
               <p class="nh">PREVENTIVE TREATMENTS</p>
               <p class="nb">Botox, since Jul 2026</p>
               <p class="np">Before: 24 headache days/mo, 18 migraine, avg pain 7/10</p>
@@ -211,9 +251,6 @@
               <p class="np">Last injection: Oct 5, 2026 (8 weeks ago)</p>
             </div>
           </figure>
-          <div class="rx-more">
-            <button class="rx-next tlink tlink--sm" type="button" data-rx-next="rx-tab-treat" hidden>Next: treatment response</button>
-          </div>
         </div>
 
         <!-- Treatment response: the app's treatment chart (ClinicalDataScreen
@@ -221,58 +258,49 @@
              stays at the site's sizes at every width. -->
         <div class="rx-panel rx-panel--treat" id="rx-treat">
           <div class="rx-head">
-            <h2 class="t-h3">Migraine days before and after each preventive.</h2>
-            <p>This example marks when Botox and Emgality were started.</p>
+            <h3 class="t-h3">Migraine days before and after each preventive.</h3>
+            <p>In this sample, migraine days went from 18 to 11 a month after Botox.</p>
           </div>
           <figure class="rx-visual">
-            <div class="tchart" data-draw data-copylint="app" role="img" aria-label="Treatment chart: migraine days went from 18 a month at baseline to 11 after Botox started in February 2026, and stayed at 11 after Emgality was added in May 2026.">
+            <div class="tchart" data-draw data-copylint="app" role="img" aria-label="Treatment chart: migraine days went from 18 a month at baseline to 11 after Botox started in July 2026.">
               <p class="tchart-title" aria-hidden="true">Migraine days per month</p>
               <div class="tchart-plot" aria-hidden="true">
                 <svg viewBox="0 0 600 200">
                   <line class="tc-base" x1="30" y1="200" x2="570" y2="200"/>
-                  <path class="tc-area draw-fill" d="M90 200V56L300 112L510 112V200Z"/>
-                  <path class="tc-line draw" pathLength="1" d="M90 56L300 112L510 112"/>
+                  <path class="tc-area draw-fill" d="M150 200V56L450 112V200Z"/>
+                  <path class="tc-line draw" pathLength="1" d="M150 56L450 112"/>
                 </svg>
-                <span class="tc-dot tc-dot--open" style="--x:90;--y:56"></span>
-                <span class="tc-dot draw-after" style="--x:300;--y:112"></span>
-                <span class="tc-dot tc-dot--end draw-after" style="--x:510;--y:112"></span>
-                <span class="tc-val" style="--x:90;--y:56">18</span>
-                <span class="tc-val tc-val--mig draw-after" style="--x:300;--y:112">11</span>
-                <span class="tc-val tc-val--mig draw-after" style="--x:510;--y:112">11</span>
-                <span class="tc-delta draw-after" style="--x:195;--y:84">−7</span>
+                <span class="tc-dot tc-dot--open" style="--x:150;--y:56"></span>
+                <span class="tc-dot tc-dot--end draw-after" style="--x:450;--y:112"></span>
+                <span class="tc-val" style="--x:150;--y:56">18</span>
+                <span class="tc-val tc-val--mig draw-after" style="--x:450;--y:112">11</span>
+                <span class="tc-delta draw-after" style="--x:300;--y:84">−7</span>
               </div>
               <div class="tchart-marks" aria-hidden="true">
-                <span class="tc-mark" style="--x:90"><span class="tc-pill">Baseline</span></span>
-                <span class="tc-mark tc-mark--tick" style="--x:300"><span class="tc-pill tc-pill--botox">+ Botox</span><span class="tc-date">Feb 2026</span></span>
-                <span class="tc-mark tc-mark--tick" style="--x:510"><span class="tc-pill tc-pill--emg">+ Emgality</span><span class="tc-date">May 2026</span></span>
+                <span class="tc-mark" style="--x:150"><span class="tc-pill">Baseline</span></span>
+                <span class="tc-mark tc-mark--tick" style="--x:450"><span class="tc-pill tc-pill--botox">+ Botox</span><span class="tc-date">Jul 2026</span></span>
               </div>
             </div>
           </figure>
-          <div class="rx-more">
-            <button class="rx-next tlink tlink--sm" type="button" data-rx-next="rx-tab-safety" hidden>Next: safety flags</button>
-          </div>
         </div>
 
-        <!-- Safety flags: the ACUTE MEDICATION USE rows are the app's own
-             demo chart note (buildProviderChartNoteFromData over
-             generateDemoData, Jul 7, 2026: "Triptans: 4 days/mo", "NSAIDs:
-             5 days/mo", gepant exposure "avg 10 days/mo", MOH-exempt). The
-             HEMIPLEGIC VARIANT lines are the live V1 excerpt's. -->
+        <!-- Safety flags: the ACUTE MEDICATION USE rows match the sample report
+             PDF. The hemiplegic dates are sample migraine days from its calendar. -->
         <div class="rx-panel rx-panel--safety" id="rx-safety">
           <div class="rx-head">
-            <h2 class="t-h3">Flags appear only when they apply.</h2>
+            <h3 class="t-h3">Flags appear only when they apply.</h3>
             <p>Patients get the same warnings in the app.</p>
           </div>
           <figure class="rx-visual note-fig">
             <div class="note note--safety" data-copylint="app" role="group" aria-label="Chart note excerpt: acute medication use and hemiplegic variant">
               <p class="nh">ACUTE MEDICATION USE</p>
               <dl class="nrows">
-                <div><dt>Triptans</dt><dd><span class="nv">4 days/mo</span></dd></div>
-                <div><dt>NSAIDs</dt><dd><span class="nv">5 days/mo</span></dd></div>
-                <div><dt>Gepants</dt><dd><span class="nv">10 days/mo</span> <span class="nm">(MOH-exempt)</span></dd></div>
+                <div><dt>ibuprofen</dt><dd><span class="nv">15 days</span> <span class="nm">(5/mo)</span></dd></div>
+                <div><dt>rizatriptan</dt><dd><span class="nv">12 days</span> <span class="nm">(4/mo)</span></dd></div>
+                <div><dt>ubrogepant</dt><dd><span class="nv">30 days</span> <span class="nm">(10/mo)</span></dd></div>
               </dl>
               <p class="nh nh--alert">HEMIPLEGIC VARIANT</p>
-              <p class="np">Patient reports 3 attacks with one-sided weakness in the past 90 days. Dates: Apr 20, May 10, Jun 10.</p>
+              <p class="np">Patient reports 3 attacks with one-sided weakness in the past 90 days. Dates: Sep 27, Oct 9, Nov 5.</p>
               <p class="np">Migraine-specific medications logged during these attacks: Maxalt.</p>
             </div>
           </figure>
@@ -295,14 +323,15 @@
   </div>
 </section>
 
-<!-- 2 How days are classified. The engine demo below is byte-identical to the
-     live providers page; data-copylint="ignore" because its strings are frozen. -->
+<!-- 2 How days are classified. The engine demo below is self-contained. Its
+     feature count mirrors src/utils/classification.ts: mild pain is no feature and a
+     migraine-specific medication counts on its own (fixed Dec 10 2026). -->
 <section class="sec" id="classification" aria-labelledby="classification-title">
   <div class="wrap">
     <div class="center-head classify-head" data-reveal>
       <p class="kicker k-mig">Classification</p>
-      <h2 class="t-h2" id="classification-title">How a day becomes a migraine day.</h2>
-      <p class="t-lead">Every classification follows fixed rules built on ICHD-3 criteria. No AI guesses, no black box.</p>
+      <h2 class="t-h2" id="classification-title">How Ember decides it was a migraine day.</h2>
+      <p class="t-lead">Every classification follows fixed rules built on ICHD-3 criteria. Ember doesn’t use AI to classify days.</p>
       <a class="tlink" href="../references/">Clinical references</a>
     </div>
   </div>
@@ -362,9 +391,9 @@
 .scenario-btn {
   background: transparent;
   border: 1px solid;
-  font-size: 11px;
-  padding: 7px 14px;
-  border-radius: 14px;
+  font-size: 13px;
+  padding: 9px 14px;
+  border-radius: 18px;
   cursor: pointer;
   font-family: inherit;
   letter-spacing: 0.3px;
@@ -401,8 +430,9 @@
 
 .engine-grid {
   display: grid;
-  grid-template-columns: 200px 1fr 200px;
-  gap: 24px;
+  grid-template-columns: 220px minmax(0, 420px) 220px;
+  justify-content: center;
+  gap: 40px;
   align-items: start;
   position: relative;
 }
@@ -445,6 +475,10 @@
   /* Loop-back is redundant on desktop. Scenario buttons are visible. */
   .loop-back-btn { display: none !important; }
 }
+@media (min-width: 701px) and (max-width: 999px) {
+  .engine-grid { grid-template-columns: 170px minmax(0, 1fr) 170px; gap: 24px; }
+  .rule-counter { flex-wrap: wrap; gap: 4px 16px; }
+}
 .svg-overlay {
   position: absolute;
   top: 0;
@@ -473,13 +507,14 @@
   flex-direction: column;
   gap: 8px;
   min-height: 320px;
+  justify-content: center;
 }
 .input-chip {
   background: rgba(196, 181, 160, 0.08);
   border: 1px solid rgba(196, 181, 160, 0.25);
   border-radius: 18px;
-  padding: 9px 13px;
-  font-size: 11.5px;
+  padding: 9px 14px;
+  font-size: 14px;
   color: #c4b5a0;
   opacity: 0;
   transform: translateX(-16px);
@@ -520,7 +555,7 @@
   font-size: 13px;
 }
 .chip-tag {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.7px;
   color: var(--ink-dim);
   font-weight: 500;
@@ -551,8 +586,9 @@
   display: flex;
   align-items: center;
   gap: 9px;
-  padding: 6px 0;
-  font-size: 11.5px;
+  padding: 7px 0;
+  font-size: 14px;
+  line-height: 1.35;
   color: var(--ink-mut);
   opacity: 0.4;
   transition: opacity 0.35s ease, color 0.35s ease;
@@ -642,6 +678,8 @@
   text-align: center;
 }
 .output-pill.visible { opacity: 1; transform: scale(1); }
+.output-pill:empty, .output-tertiary-detail:empty { display: none; }
+@media (min-width: 701px) { .output-area { min-height: 320px; justify-content: center; padding-top: 0; } }
 .output-pill.migraine {
   background: rgba(155, 122, 204, 0.12);
   border-color: var(--mig);
@@ -736,7 +774,7 @@
     <svg class="scenario-cue__arrow" width="11" height="13" viewBox="0 0 11 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M5.5 1.5v9M1.5 7l4 4 4-4"/>
     </svg>
-    Tap a scenario to see Ember in action
+    Pick an example day
   </p>
 
   <div class="scenario-controls" id="scenario-controls">
@@ -757,12 +795,11 @@
     </div>
 
     <div class="col">
-      <div class="col-label">Ember logic engine</div>
+      <div class="col-label">Ember’s rules</div>
       <div class="engine-box" id="engine-box">
-        <div class="engine-label">ICHD-3 criteria</div>
         <div class="rule-row" id="rule-1" data-rule="1">
           <div class="rule-icon">✓</div>
-          <span>Head pain present</span>
+          <span>Moderate or severe head pain</span>
         </div>
         <div class="rule-row" id="rule-2" data-rule="2">
           <div class="rule-icon">✓</div>
@@ -782,19 +819,19 @@
         </div>
         <div class="rule-row" id="rule-6" data-rule="6">
           <div class="rule-icon">✓</div>
-          <span>Migraine-specific medication</span>
+          <span>Migraine-specific medication (counts on its own)</span>
         </div>
         <div class="rule-row" id="rule-7" data-rule="7">
           <div class="rule-icon">!</div>
-          <span>Acute med ≥ monthly limit</span>
+          <span>Acute medication past the monthly limit</span>
         </div>
         <div class="rule-row" id="rule-8" data-rule="8">
           <div class="rule-icon">!</div>
-          <span>One-sided weakness (variant)</span>
+          <span>One-sided weakness</span>
         </div>
         <div class="rule-counter" id="counter">
           <span><span class="counter-num" id="counter-num">0</span> <span class="counter-thresh">migraine features</span></span>
-          <span class="counter-thresh">≥2 → migraine</span>
+          <span class="counter-thresh">2 or more = migraine day</span>
         </div>
       </div>
     </div>
@@ -806,7 +843,7 @@
         <div class="output-pill" id="output-secondary"></div>
         <div class="output-pill" id="output-tertiary"></div>
         <div class="output-tertiary-detail" id="output-tertiary-detail"></div>
-        <button class="loop-back-btn" id="loop-back"><span class="arrow">↑</span> See another scenario</button>
+        <button class="loop-back-btn" id="loop-back"><span class="arrow">↑</span> See another example</button>
       </div>
     </div>
 
@@ -824,7 +861,7 @@
         { tag: 'Symptom',    value: 'Photophobia',      rules: [2] },
         { tag: 'Symptom',    value: 'Nausea',           rules: [3] },
         { tag: 'Medication', value: 'Ubrelvy',          rules: [6] },
-        { tag: 'Impact',     value: 'Limited activity', rules: [5] }
+        { tag: 'Impact',     value: 'Moderate',         rules: [5] }
       ],
       result: 'migraine',
       label: 'Migraine day'
@@ -832,9 +869,9 @@
     {
       name: 'Headache day',
       inputs: [
-        { tag: 'Head pain',  value: 'Mild',         rules: [1] },
+        { tag: 'Head pain',  value: 'Mild',         rules: [] },
         { tag: 'Medication', value: 'Ibuprofen',    rules: [] },
-        { tag: 'Impact',     value: 'No impact',    rules: [] }
+        { tag: 'Impact',     value: 'None',         rules: [] }
       ],
       result: 'headache',
       label: 'Headache day'
@@ -857,7 +894,7 @@
       ],
       result: 'migraine',
       secondary: 'warn',
-      secondaryLabel: 'Rebound risk · 10 of 9',
+      secondaryLabel: 'Rebound risk: 10 days, limit 9',
       label: 'Migraine day'
     },
     {
@@ -872,7 +909,7 @@
       secondary: 'variant',
       secondaryLabel: 'Hemiplegic variant',
       tertiary: 'contraindication',
-      tertiaryLabel: '⚠ Triptans contraindicated',
+      tertiaryLabel: 'Triptans contraindicated',
       tertiaryDetail: 'Patient flagged to discuss with provider',
       label: 'Migraine day'
     }
@@ -994,7 +1031,7 @@
           else if (ruleIdx === 8) ruleEl.classList.add('variant-fired');
           else {
             ruleEl.classList.add('fired');
-            firedCount++;
+            if (ruleIdx !== 6) firedCount++; // medication is its own path, not a feature
             if (firedCount <= 6) counterNumEl.textContent = firedCount;
           }
           drawConnector(chip, ruleEl, ruleIdx === 7, ruleIdx === 8, !!inp.contraindicated);
@@ -1137,25 +1174,26 @@
   <div class="wrap split-head">
     <div class="center-head" data-reveal>
       <p class="kicker k-impact">Impact days</p>
-      <h2 class="t-h2" id="impact-title">Days migraine limited activity.</h2>
+      <h2 class="t-h2" id="impact-title">See how often migraine limited their day.</h2>
     </div>
   </div>
   <div class="wrap split impact-split">
     <div class="split-copy" data-reveal>
-      <p class="t-line">Ember gets it.</p>
+      <p class="t-h3">Ember gets it.</p>
       <p class="t-lead">Raw migraine-day counts don’t tell your patient’s full story. Ember gives you the data to make informed treatment decisions and to go to bat for your patients when they need you.</p>
       <div class="levels-block">
-        <p class="t-line">Patients rate each day’s impact. Limited and severe days count as impacted.</p>
+        <p class="t-line">Patients rate each day’s impact. Moderate and severe days count as impacted.</p>
         <ul class="levels" data-copylint="app">
           <li><b>None</b><span>No impact on activities</span></li>
-          <li class="is-impact"><b>Limited</b><span>It slowed me down</span></li>
+          <li><b>Mild</b><span>Some things were harder</span></li>
+          <li class="is-impact"><b>Moderate</b><span>I had to cut back</span></li>
           <li class="is-impact"><b>Severe</b><span>Mostly unable to function</span></li>
         </ul>
       </div>
     </div>
     <div class="split-object">
       <figure class="ichart" data-draw data-reveal>
-        <div class="ichart-card" role="img" aria-label="Per month: migraine days went from 18 at baseline to 11 in the last 90 days, a 39% drop. Impacted days went from 18 to 7, a 62% drop.">
+        <div class="ichart-card" role="img" aria-label="Per month: migraine days went from 18 at baseline to 11 in the last 90 days, a 39% drop. Impacted days went from 18 to 7, a 61% drop.">
           <p class="tchart-title" aria-hidden="true">Days per month</p>
           <div class="tchart-plot ichart-plot" aria-hidden="true">
             <svg viewBox="0 0 600 260">
@@ -1177,7 +1215,7 @@
           </div>
           <dl class="ichart-legend" aria-hidden="true">
             <div class="il il--mig"><dt>Migraine days</dt><dd><span class="il-v">18 → 11</span><span class="il-p">39% fewer</span></dd></div>
-            <div class="il il--impact"><dt>Impacted days</dt><dd><span class="il-v">18 → 7</span><span class="il-p">62% fewer</span></dd></div>
+            <div class="il il--impact"><dt>Impacted days</dt><dd><span class="il-v">18 → 7</span><span class="il-p">61% fewer</span></dd></div>
           </dl>
         </div>
       </figure>
@@ -1189,15 +1227,15 @@
 <section class="sec" id="setup" aria-labelledby="setup-title">
   <div class="wrap clinic-setup">
     <div class="clinic-copy">
-      <h2 class="t-h2" id="setup-title">Connect your clinic.</h2>
-      <p class="t-lead">Clinic setup is free. Patients can select your clinic in Ember when they’re ready to share a report.</p>
+      <h2 class="t-h2" id="setup-title">Add your clinic.</h2>
+      <p class="t-lead">It’s free, and it takes one short form. Patients can then pick your clinic in Ember and send you their report.</p>
       <ol class="steps">
         <li>Tell us which inbox should receive reports.</li>
         <li>We confirm the address and send a test report.</li>
         <li>Share your clinic’s QR code with patients.</li>
       </ol>
       <a class="btn" href="join/">Add your clinic for free</a>
-      <p class="t-small clinic-handoff">Use <a class="ilink" href="../provider-handoff/">Provider Handoff</a> to share a treatment plan.</p>
+      <p class="t-small clinic-handoff">You can also send a treatment plan to a patient’s app with <a class="ilink" href="../provider-handoff/">Provider Handoff</a>.</p>
     </div>
     <div class="report-routes">
       <h3 class="t-h3">How patients send a report</h3>
@@ -1265,7 +1303,7 @@
   </div>
   <div class="wrap faq">
     <div class="faq-list" id="faq">
-      <details name="faq-pro" open>
+      <details name="faq-pro">
         <summary>Does my clinic need a BAA with Ember?</summary>
         <div class="faq-a">
           <p>Your clinic doesn’t need a business associate agreement (BAA) with Ember to receive reports patients choose to send. Ember provides the diary to patients, and Direct Send delivers reports at their request.</p>
@@ -1328,16 +1366,9 @@
 <section class="sec close" id="get" aria-labelledby="get-title">
   <div class="wrap">
     <img class="close-orb close-orb--mark" src="../assets/v3/orb-120.webp" alt="" aria-hidden="true" width="64" height="64" loading="lazy">
-    <h2 class="t-h2-close" id="get-title">Recommend Ember to your patients.</h2>
-    <p class="t-lead">It’s free on iPhone and Android. Send them to <a href="../">embertracker.app</a>.</p>
-    <div class="badges" role="group" aria-label="Store links">
-      <a class="badge-apple" href="https://apps.apple.com/us/app/ember-migraine-tracker/id6762041852"><img src="../assets/v3/app-store-badge.svg" alt="Download on the App Store" width="132" height="44" loading="lazy"></a>
-      <a class="badge-play" href="https://play.google.com/store/apps/details?id=com.cascadeheadache.ember"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="168" height="65" loading="lazy" onerror="this.parentElement.classList.add('nobadge')"><span class="nobadge-text">Get it on Google Play</span></a>
-    </div>
-    <div class="qr-tile desktop-only">
-      <span class="qr-face" aria-hidden="true"><img src="../assets/v3/qr-home.svg" alt="" width="84" height="84" loading="lazy"></span>
-      <p class="t-small">Scan to get Ember on your phone.</p>
-    </div>
+    <h2 class="t-h2-close" id="get-title">Get the report before the visit.</h2>
+    <p class="t-lead">Setup is free. Patients can get Ember for iPhone or Android at <a href="../">embertracker.app</a>.</p>
+    <div class="actions"><a class="btn btn--lg" href="join/">Add your clinic for free</a></div>
     <p class="close-contact"><a class="tlink" href="../contact/">Contact the Ember team</a></p>
   </div>
 </section>
@@ -1487,6 +1518,6 @@
   });
 })();
 </script>
-<script src="../assets/v3/v3.js?v=6" defer></script>
+<script src="../assets/v3/v3.js?v=7" defer></script>
 </body>
 </html>

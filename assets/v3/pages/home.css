@@ -17,12 +17,6 @@
 .maker-badge svg { flex: none; }
 @media (min-width: 600px) { .maker-badge { margin-top: 20px; font-size: 16px; } }
 .nav-link--providers { color: var(--clear); }
-.hero-pro { margin-top: 8px; }
-.hero-pro a {
-  display: inline-flex; align-items: center; min-height: 44px; padding-inline: 10px;
-  border-radius: 8px; color: var(--clear); font-size: 15px; font-weight: 600; text-underline-offset: 4px;
-}
-.hero-pro a:hover { color: var(--ink-hi); }
 /* Provider-week banner above the nav (Dec 1–7 2026 only). */
 .hello-bar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 6px; padding: 9px 16px; background: var(--raised); border-bottom: 1px solid var(--hair); font: 500 14px/1.3 var(--sans); color: var(--ink); text-decoration: none; text-align: center; }
 .hello-bar[hidden] { display: none; }
@@ -74,16 +68,8 @@
 }
 .hero-phone { position: relative; z-index: 2; display: flex; justify-content: center; padding-top: 32px; }
 .hero-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 160px; z-index: 3; pointer-events: none; background: linear-gradient(to bottom, rgba(10, 10, 10, 0), var(--bg) 88%); }
-/* ≥1024 the phone is 300px wide and centered, so these offsets hold at every
-   desktop width. The text sits on --bg left of the orb; the leader ends on the
-   "Mild" chip (207px down the stage, 52px left of center). */
-.hero-annot { top: 207px; translate: 0 -50%; right: calc(50% + 290px); --leader: 222px; }
-
 /* Sam, Oct 16: keep the hero crisp. No glows, halos or tone curves here: they
-   read as blur to people with migraine. The phone uses a high-resolution app capture and the annotation uses crisp text and a solid leader. */
-.hero-annot .annot-label, .hero-annot .annot-sub { color: var(--ink); }
-.hero-annot::after { background: rgba(232, 230, 227, .7); }
-.hero-annot::before { background: var(--ink-hi); }
+   read as blur to people with migraine. The phone uses a high-resolution app capture. */
 
 /* the hero fades into the page, so the next section needs less top room */
 .hero + .sec { padding-top: 32px; }
@@ -91,11 +77,12 @@
 @media (min-width: 1024px) { .hero + .sec { padding-top: 64px; } }
 
 /* ── Classify ───────────────────────────────────────────── */
-/* ≥1024 the copy takes column 7 too, so the H2 sets as its two sentences
-   (one per line); 1024–1199 also steps the H2 down from 56 to 50px to fit */
-@media (min-width: 1024px) { #classify .split--mirror > .split-copy { grid-column: 7 / span 6; } }
-@media (min-width: 1024px) and (max-width: 1199px) { #classify .t-h2 { font-size: 50px; } }
-@media (min-width: 1200px) { #classify .split--mirror > .split-copy { padding-left: 24px; } }
+/* symptoms in two even rows of three */
+@media (min-width: 600px) { #classify [data-group="sym"] .chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } #classify [data-group="sym"] .chip { justify-content: center; } }
+/* the classifier sits centered under its heading, with its rule line below */
+#classify .try { max-width: 680px; margin-inline: auto; }
+.classify-note { max-width: 34em; margin: 24px auto 0; text-align: center; font-size: 16px; line-height: 1.5; color: var(--ink); text-wrap: balance; }
+@media (max-width: 599px) { .classify-note { margin-top: 16px; text-align: left; font-size: 15px; } }
 /* the rule line and the "Try a day" classifier live in v3.css §23 (shared with /migraine-day/) */
 
 /* ── Your month ─────────────────────────────────────────── */
@@ -152,7 +139,11 @@
 /* ── Tour row ───────────────────────────────────────────── */
 /* each card's lead-in takes its key color (set on the card) */
 #features .tour-cap b { color: var(--k, var(--ink-hi)); }
-.head-obj { justify-content: center; padding-bottom: 16px; }
+.head-obj { justify-content: center; }
+/* every picture sits in the middle of the space its card has left */
+#features .tour-obj { align-items: center; padding-bottom: 20px; }
+#features .tour-cap { color: var(--ink); }
+@media (min-width: 600px) { #features .tour-card { min-height: 0; } #features .tour-obj { flex: 1 1 auto; margin-top: 24px; padding-bottom: 24px; } }
 .head-fig { position: relative; width: 100%; max-width: 280px; }
 /* ≥600 the head and its "Right temple" tag keep 16px from each card edge, so
    the ear clears the border in the 260px cards (600–767 and 4-up from 1200) */
@@ -160,26 +151,20 @@
 .head-fig svg { width: 100%; height: auto; overflow: visible; }
 .head-tag { position: absolute; left: 61.5%; top: calc(24.8% - 10px); font-size: 14px; font-weight: 500; line-height: 1.3; color: var(--ink-hi); white-space: nowrap; }
 /* The crop ends at the card's edge, so its fade finishes inside the visible card */
-.crop-obj { justify-content: flex-start; padding-left: 16px; }
+.crop-obj { padding-inline: 8px; }
 .crop-obj .story-img { display: block; width: 100%; max-width: 380px; height: auto; flex: none; overflow: hidden; }
 .story-mini { display: none; }
 
-/* Injection reminder: the top of the app's Today card (inj alert styles in
-   the app: surface #151515, 1.5px orange-at-25% border), cut by the tour
-   card's right and bottom edges like a crop. Real app strings. */
-.inj-obj { justify-content: flex-start; padding-left: 16px; }
-.inj-card {
-  flex: none; width: calc(100% + 24px); margin: 0 -24px -2px 0; padding-bottom: 28px;
-  background: #151515; border: 1.5px solid rgba(196, 138, 74, .25); border-radius: 14px 0 0 0;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, .35);
-}
-.inj-title { display: flex; align-items: flex-start; gap: 10px; padding: 14px 40px 14px 16px; font: 600 15px/1.35 var(--sans); color: var(--ink-hi); text-wrap: balance; }
+/* Injection reminder: the app's Today card (inj alert styles in the app:
+   surface #151515, 1.5px orange-at-25% border), shown whole. Real app strings. */
+.inj-obj { padding-inline: 16px; }
+.inj-card { width: 100%; background: #151515; border: 1.5px solid rgba(196, 138, 74, .25); border-radius: 14px; overflow: hidden; }
+.inj-title { display: flex; align-items: flex-start; gap: 10px; padding: 14px 16px; font: 600 15px/1.35 var(--sans); color: var(--ink-hi); text-wrap: balance; }
 .inj-dot { width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: #c48a4a; flex: none; }
-.inj-action { padding: 12px 16px; border-block: 1px solid #222; font-size: 14px; line-height: 1.3; color: #c4b5a0; }
+.inj-action { padding: 12px 16px; border-top: 1px solid #222; font-size: 14px; line-height: 1.3; color: #c4b5a0; }
 /* due-soon refill prompt (app: injRefillBlock / injRefillCallBtn, the
    periwinkle action color on a slate tint) */
-/* right padding clears the 24px the card bleeds past the tour card, so the button reads whole */
-.inj-refill { padding: 12px 40px 14px 16px; border-top: 1px solid #222; }
+.inj-refill { padding: 12px 16px 14px; border-top: 1px solid #222; }
 .inj-refill-body { font-size: 14px; line-height: 1.35; color: var(--ink-hi); }
 .inj-call {
   display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; min-height: 44px; padding: 0 12px;
@@ -193,7 +178,7 @@
   .inj-action { font-size: 15px; padding-block: 14px; }
   .inj-refill-body { font-size: 15px; }
 }
-.nudge-obj { flex-direction: column; align-items: stretch; justify-content: flex-end; gap: 12px; padding: 0 16px 20px; }
+.nudge-obj { padding-inline: 16px; }
 .nudge-obj figure { display: grid; gap: 12px; width: 100%; }
 .med-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .med-chips span { font: 500 14px/1 var(--sans); padding: 9px 12px; border-radius: 10px; border: 1px solid var(--hair-2); background: var(--raised); color: var(--ink-mut); }
@@ -209,21 +194,14 @@
   #features .tour-card { padding: 20px 20px 0; }
   #features .tour-obj { margin-top: 16px; flex-basis: 200px; }
   #features .head-fig { max-width: 240px; }
-  #features .nudge-obj { padding-bottom: 16px; }
 }
 
 /* ── Report ─────────────────────────────────────────────── */
 .report-comp { position: relative; }
 .report-comp .glow { --glow: rgba(236, 170, 104, .18); width: 110%; }
 .report-comp .report-paper { z-index: 1; }
-/* Phone: the report alone (a QR on a phone screen is a QR nobody scans). */
-.report-comp .lobby-card { display: none; }
-@media (min-width: 600px) {
-  .report-comp { padding-bottom: 48px; }
-  .report-comp .lobby-card { display: grid; position: absolute; z-index: 2; bottom: 0; width: 180px; padding: 14px 14px 12px; gap: 6px; border-radius: 16px; left: -16px; }
-  .report-comp .lobby-card .lobby-top img { width: 20px; height: 20px; }
-}
-@media (min-width: 1024px) { .report-comp .lobby-card { left: -24px; transform: rotate(-3deg); } }
+/* the calendar page is blank below its key, so the preview stops there */
+.report-paper--crop img { aspect-ratio: 1600 / 1015; object-fit: cover; object-position: top; }
 /* two steps with ember icons, joined by a short dashed rule */
 .report-copy > .send-steps { margin-top: 28px; }
 .send-steps { display: grid; gap: 14px; }
@@ -259,68 +237,35 @@
 @media (max-width: 599px) {
   .plus-panel { margin-inline: calc(var(--gutter) * -1); padding: 32px var(--gutter) 28px; border-radius: 0; border-inline: 0; }
 }
-/* "Works with": the Health sources named up front (Mitch, Oct 17: it wasn't
-   obvious Ember already connects to Apple Health) */
-.works-with { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 12px; margin-top: 24px; }
-.works-label { font-size: 14px; color: var(--ink-mut); }
-.works-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.works-list li {
-  display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 13px 0 10px; border-radius: 999px;
-  background: var(--raised); border: 1px solid var(--hair-2); font: 600 14px/1 var(--sans); color: var(--ink-hi); white-space: nowrap;
+/* One picture (today's risk card) beside one short list. */
+.plus-split { display: grid; gap: 28px; align-items: center; margin-top: var(--stack-gap); }
+.plus-pic { display: flex; justify-content: center; }
+.plus-pic .risk-card { width: 100%; max-width: 440px; }
+.plus-list { display: grid; }
+.plus-list a { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px 8px; border-radius: 14px; text-decoration: none; }
+.plus-list li + li { border-top: 1px solid var(--hair); }
+.plus-ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--k) 14%, transparent); }
+.plus-ico svg { width: 22px; height: 22px; fill: none; stroke: var(--k); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.plus-txt { display: grid; gap: 2px; }
+.plus-txt b { font-size: 17px; font-weight: 600; line-height: 1.3; color: var(--ink-hi); }
+.plus-txt span { font-size: 16px; line-height: 1.4; color: var(--ink); text-wrap: pretty; }
+.plus-list a:hover b { text-decoration: underline; text-decoration-color: var(--k); text-underline-offset: 4px; }
+.plus-works { margin-top: 28px; text-align: center; font-size: 15px; line-height: 1.45; color: var(--ink-mut); text-wrap: balance; }
+@media (min-width: 900px) {
+  .plus-split { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; max-width: 960px; margin-inline: auto; }
+  .plus-works { margin-top: 40px; }
 }
-.works-list svg { width: 17px; height: 17px; fill: none; stroke: var(--health); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.works-list li:last-child svg { stroke: var(--sleep); }
-@media (min-width: 600px) { .works-with { margin-top: 28px; } .works-list li { font-size: 15px; } }
-/* phones: label and chips flow as one group from the left edge, two lines at 375px */
-@media (max-width: 599px) {
-  .works-list, .plus-more-list { display: contents; }
-  .works-with { gap: 8px 6px; margin-top: 20px; }
-  .plus-more { gap: 8px 6px; margin-top: 24px; }
-  .works-label, .plus-more-label { font-size: 13px; margin-right: 2px; }
-  .works-list li { min-height: 32px; padding: 0 11px 0 9px; gap: 6px; font-size: 13px; }
-  .works-list svg { width: 15px; height: 15px; }
-  .plus-more-list a { min-height: 36px; padding: 0 12px 0 10px; gap: 7px; font-size: 14px; }
-  .plus-more-list svg { width: 16px; height: 16px; }
-}
-/* the rest of the 8 features, each opening its tab on /plus/ */
-.plus-more { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 12px; margin-top: 28px; }
-.plus-more-label { font-size: 14px; color: var(--ink-mut); }
-.plus-more-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.plus-more-list a {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px 0 11px; border-radius: 999px;
-  background: color-mix(in srgb, var(--k) 8%, var(--surface)); border: 1px solid color-mix(in srgb, var(--k) 30%, transparent);
-  font: 500 15px/1 var(--sans); color: var(--ink-hi); text-decoration: none; white-space: nowrap;
-  transition: background-color 160ms var(--ease-std), border-color 160ms var(--ease-std);
-}
-.plus-more-list a:hover { background: color-mix(in srgb, var(--k) 14%, var(--surface)); border-color: color-mix(in srgb, var(--k) 55%, transparent); }
-.plus-more-list svg { width: 17px; height: 17px; flex: none; fill: none; stroke: var(--k); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 /* one clear way in: a gold button, then the price under it */
 .plus-cta { background: var(--patterns); color: var(--btn-ink); }
 .plus-cta:hover { background: #efc877; }
-/* each tile carries its feature color the way the app's Plus tiles do: a
-   tinted edge, a faint wash at the top and a colored title */
-.plus-tiles .tile-card {
-  border-color: color-mix(in srgb, var(--k) 24%, transparent);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--k) 7%, var(--surface)), var(--surface) 42%);
-}
-.plus-tiles .tile-card > .t-h3 { color: var(--k); }
-.plus-tiles .brief { box-shadow: 0 18px 40px rgba(0, 0, 0, .45); }
-/* the H2 gets a wider measure than the lead so it holds one line from 1024px */
+/* the H2 gets a wider measure than the lead */
 #plus .center-head { max-width: 880px; }
-.plus-tiles .tile-obj { position: relative; margin-top: 24px; flex: 1 0 auto; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding-bottom: 20px; }
-.pressure-mini { width: 100%; max-width: 340px; }
-.pressure-mini svg { width: 100%; height: auto; overflow: visible; }
-.pressure-obj .float-card { width: 100%; max-width: 320px; margin-top: 8px; }
-.plus-tiles .app-card { width: 100%; }
-.plus-tiles .brief { width: 100%; max-width: 340px; }
 
 /* Your patterns: today's risk card. A rust chip (the app's High risk color)
    over two rows, each a fact about today in its own key color with what the
-   history shows under it. A warm top edge like the Brief's. The card fills
-   its tile's visual area, so its bottom lines up with the Brief beside it. */
-.plus-tiles .tile-obj > .risk-card { flex: 1 0 auto; }
+   history shows under it. A warm top edge like the Brief's. */
 .risk-card {
-  max-width: 340px; padding: 16px 18px 6px; background: #151515;
+  padding: 20px 22px 8px; background: #151515;
   border: 1px solid rgba(201, 106, 58, .45); border-top: 2px solid var(--ember-deep);
   background-image: radial-gradient(90% 50% at 0% 0%, rgba(201, 106, 58, .16), rgba(201, 106, 58, 0) 70%);
 }
@@ -338,47 +283,8 @@
 .risk-row + .risk-row { border-top: 1px solid var(--hair); }
 .risk-ico { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: color-mix(in srgb, var(--k) 14%, transparent); border: 1px solid color-mix(in srgb, var(--k) 35%, transparent); }
 .risk-ico svg { width: 17px; height: 17px; fill: none; stroke: var(--k); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.risk-fact { font: 400 19px/1.2 var(--serif); color: var(--k); letter-spacing: -.01em; font-optical-sizing: auto; text-wrap: balance; }
-.risk-why { grid-column: 1 / -1; font-size: 15px; line-height: 1.4; color: var(--ink); text-wrap: pretty; }
-
-/* Phone: the pressure tile shows the alert alone; objects stay compact. */
-@media (max-width: 599px) {
-  .plus-tiles .tile-obj { margin-top: 16px; padding-bottom: 16px; }
-  .plus-price { margin-top: 24px; }
-  .pressure-obj .pressure-mini { display: none; }
-  .pressure-obj .float-card { margin-top: 0; }
-}
-/* 600–767: stacked full width; tiles fit their content instead of a 360px floor */
-@media (min-width: 600px) and (max-width: 767px) { .plus-tiles .tile-card { min-height: 0; } }
-/* 768–1279: two columns. Pressure and the Brief sit side by side (their
-   phone-width visuals fit a half tile, and the chart labels stay at 14px or
-   more); Your patterns runs full width below them, its two rows side by side,
-   so no tile is left with an empty half. 3 across from 1280. */
-@media (min-width: 768px) and (max-width: 1279px) {
-  .plus-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .plus-tiles .tile-card:nth-child(2) { order: 1; grid-column: 1 / -1; min-height: 0; }
-  .risk-card { max-width: 640px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; align-content: start; }
-  .risk-head { grid-column: 1 / -1; }
-  .risk-row + .risk-row { border-top: 0; }
-}
-
-/* Side by side (≥768): titles, captions and visuals share row lines across
-   the tiles in a row (subgrid), and every visual hangs from the top of its
-   row, so the pressure chart, the Brief and, 3 across from 1280, the
-   patterns card start level. Without subgrid the tiles keep their
-   bottom-anchored layout. */
-@supports (grid-template-rows: subgrid) {
-  @media (min-width: 768px) {
-    .plus-tiles { grid-template-rows: auto auto 1fr; }
-    .plus-tiles .tile-card:nth-child(odd) { display: grid; grid-row: 1 / span 3; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); row-gap: 0; }
-    .plus-tiles .tile-card:nth-child(odd) > .tile-obj { justify-content: flex-start; }
-  }
-  @media (min-width: 768px) and (max-width: 1279px) { .plus-tiles .tile-card:nth-child(2) { grid-row: 4; } }
-  @media (min-width: 1280px) {
-    .plus-tiles .tile-card:nth-child(2) { display: grid; grid-row: 1 / span 3; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); row-gap: 0; }
-    .plus-tiles .tile-card:nth-child(2) > .tile-obj { justify-content: flex-start; }
-  }
-}
+.risk-fact { font: 400 21px/1.2 var(--serif); color: var(--k); letter-spacing: -.01em; font-optical-sizing: auto; text-wrap: balance; }
+.risk-why { grid-column: 1 / -1; font-size: 16px; line-height: 1.4; color: var(--ink); text-wrap: pretty; }
 
 .plus-price { margin-top: 32px; text-align: center; }
 .plus-price .price-line { margin-top: 16px; font-size: 17px; line-height: 1.4; color: var(--ink-hi); font-variant-numeric: tabular-nums; }
@@ -418,20 +324,12 @@
 
 /* ── Scroll orb ─────────────────────────────────────────── */
 /* v3.js shows the orb from 1260px (lane ≥ 40px) with Reduce Motion off. It
-   moves sideways only in the 3 [data-orb-gap] bands (index.html), on average
-   about 2.1 times the scroll (Sam, Oct 16: the 2.8x crossing felt almost too
-   fast), so a wheel tick nudges it instead of flinging it across. Lane = middle of the margin = 25vw − 275px:
-     hero rim → left lane   25vw + 75px  → band ≥ 10.4vw + 61px  (pad 12)
-     left → right lane      50vw + 550px → band ≥ 20.8vw + 259px (pad 1)
-     right lane → close orb 25vw + 275px → band ≥ 10.4vw + 145px (pad 1)
-   A band is the room between two sections minus its pad. Only the crossing
-   needs real extra room (about 600px at 1440), and it carries the month of
-   days ([data-orb-days]) so it doesn't read as empty; the other two grow a
-   little on wide screens (the closing's top by about 20px at 1440). Below 1260px or with Reduce Motion there is no
-   orb, so the page keeps its usual spacing. */
+   leaves the hero orb's rim, runs down the left margin and settles into the
+   closing orb. It used to cross the page above the report, which needed about
+   600px of empty page; that gap read as a mistake (Dec 10 2026), so it stays
+   on one side. */
 @media (min-width: 1260px) and (prefers-reduced-motion: no-preference) {
   .hero + .sec { padding-top: max(64px, calc(10.5vw - 86px)); }
-  #report { padding-top: calc(16vw + 250px); } /* holds the month; crossing averages about 2.1x scroll */
   #get { padding-top: max(96px, calc(10.5vw - 36px)); }
   /* above the hero's bottom fade, so the trail leaves the orb's rim unbroken;
      it fades in over its first 50px. The start point (data-orb-start, the
@@ -440,12 +338,6 @@
   .orb-layer { z-index: 3; -webkit-mask-image: linear-gradient(to bottom, transparent 1019px, #000 1075px); mask-image: linear-gradient(to bottom, transparent 1019px, #000 1075px); }
   .orb-dot { z-index: 3; }
 }
-
-/* Plus tile titles open that feature's tab on /plus/ (#fx-…). The › marks them
-   as links on phones, where there's no hover; same chevron as .tlink. */
-.plus-tiles .t-h3 a { color: inherit; text-decoration: none; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-.plus-tiles .t-h3 a::after { content: "›"; margin-left: 6px; color: var(--ink-mut); font-weight: 400; }
-.plus-tiles .t-h3 a:hover { text-decoration: underline; text-decoration-color: var(--ember); }
 
 /* ── Phone pass (Sam, Oct 16: too much text and space) ──── */
 /* Tighter section rhythm on phones only; tablet and desktop keep theirs. */
@@ -462,27 +354,25 @@
   .close .close-after { margin-top: 16px; }
   .foot { padding-top: 40px; }
   /* the Plus panel follows its left-aligned head (v3.css .center-head) */
-  .works-with, .plus-more, .plus-more-list { justify-content: flex-start; }
-  .plus-price { text-align: left; }
+  .plus-price, .plus-works { text-align: left; }
+  .plus-split { margin-top: 20px; gap: 16px; }
+  .plus-list a { padding: 12px 0; gap: 14px; }
+  .plus-works { margin-top: 16px; font-size: 14px; }
 }
 
-/* Swipe rows: the tour cards and the Plus tiles scroll sideways on phones,
-   one card at a time with the next card's edge showing. Native scroll and
-   snap, no script; the row bleeds to the screen edges and snaps cards to
-   the page gutter. */
+/* Swipe row: the tour cards scroll sideways on phones, one card at a time
+   with the next card's edge showing. Native scroll and snap, no script; the
+   row bleeds to the screen edges and snaps cards to the page gutter. */
 @media (max-width: 599px) {
-  #features .grid-4, .plus-tiles {
+  #features .grid-4 {
     grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 86%;
     overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
     margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
     scrollbar-width: none;
   }
-  #features .grid-4::-webkit-scrollbar, .plus-tiles::-webkit-scrollbar { display: none; }
-  #features .grid-4 > *, .plus-tiles > * { scroll-snap-align: start; }
+  #features .grid-4::-webkit-scrollbar { display: none; }
+  #features .grid-4 > * { scroll-snap-align: start; }
   /* each swipe card is its title and its picture */
-  #features .tour-cap, .plus-tiles .tour-cap { display: none; }
-  .risk-fact { font-size: 18px; }
-  /* the pressure tile has room for its chart again */
-  .pressure-obj .pressure-mini { display: block; }
-  .pressure-obj .float-card { margin-top: 8px; }
+  #features .tour-cap { display: none; }
+  .risk-fact { font-size: 19px; }
 }

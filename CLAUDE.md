@@ -66,6 +66,14 @@ original round-2 spec. Check `git status`/`git log` for anything newer.
   a today risk card ("Extra high risk", 5 hours of sleep plus Friday) that
   the app doesn't have yet. Sam chose to publish it first and align the app
   later. Don't swap it back to an app finding.
+- Impact has four answers in the app since Dec 2026: None, Mild, Moderate,
+  Severe (`buildFuncOptions`, app `src/screens/dailyEntry/selectors.tsx`).
+  Moderate and Severe count as impacted; Mild counts as a migraine feature only
+  with head pain. The homepage and `/migraine-day/` classifiers and the
+  `/providers/` impact list follow this.
+- Sample patient: Botox since Jul 2026, 18 → 11 migraine days a month
+  (`ember-sample-provider-report.pdf`). Every chart and excerpt on the site uses
+  those dates and numbers.
 - Homepage H1 is Sam's: "Migraine tracking, without the headache." Do not
   rewrite it (a Sept 2026 replacement was rejected and reverted).
 - Do not invent clinical or demo-data details (sample adverse effects, med

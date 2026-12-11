@@ -24,8 +24,8 @@
 <link rel="icon" type="image/png" href="assets/v3/favicon.png">
 <link rel="preload" as="font" type="font/woff2" href="assets/v3/fonts/source-serif-4-latin.woff2" crossorigin>
 <link rel="preload" as="image" href="assets/v3/orb.webp" fetchpriority="high">
-<link rel="stylesheet" href="assets/v3/v3.css?v=11">
-<link rel="stylesheet" href="assets/v3/pages/home.css?v=24">
+<link rel="stylesheet" href="assets/v3/v3.css?v=12">
+<link rel="stylesheet" href="assets/v3/pages/home.css?v=25">
 <link rel="canonical" href="https://embertracker.app/" />
 <!-- Set the hero orb's scroll position before the first paint. -->
 <script>if (window.matchMedia && matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('js-rise');</script>
@@ -103,36 +103,27 @@
 </header>
 
 <!-- Scroll orb (v3.js, CSS §22; spacing in pages/home.css "Scroll orb"): it leaves the hero
-     orb's lower-left rim, runs down the left margin, crosses the page once in
-     the gap above the report, runs down the right margin and settles into the
-     closing orb. data-orb-gap marks the 3 bands where it moves sideways.
-     data-orb-mark puts a ring in the section's kicker color beside its kicker;
-     data-orb-days lays the calendar's May 2026 (13 migraine, 7 headache,
-     3 symptom, 8 clear days, the same month as #month) along the crossing.
-     Both light as the orb passes. -->
+     orb's lower-left rim, runs down the left margin and settles into the
+     closing orb. data-orb-gap marks the 2 bands where it moves sideways.
+     data-orb-mark puts a ring in the section's kicker color beside its kicker. -->
 <main id="main" data-orb-path="left">
 
 <!-- 1 Hero -->
 <section class="hero" data-hero aria-labelledby="hero-title">
   <div class="wrap hero-copy">
     <h1 class="t-hero" id="hero-title">Migraine tracking,<br>without the headache.</h1>
-    <p class="t-lead">Log your symptoms in seconds. Ember counts your migraine days and builds a report you can share with your provider.</p>
+    <p class="t-lead">Log how you feel in a few seconds a day. Ember counts your migraine days and makes a report for your provider. It’s free.</p>
     <div class="badges" aria-label="Store links" role="group">
       <a class="badge-apple" href="https://apps.apple.com/us/app/ember-migraine-tracker/id6762041852"><img src="assets/v3/app-store-badge.svg" alt="Download on the App Store" width="132" height="44"></a>
       <a class="badge-play" href="https://play.google.com/store/apps/details?id=com.cascadeheadache.ember"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="168" height="65" onerror="this.parentElement.classList.add('nobadge')"><span class="nobadge-text">Get it on Google Play</span></a>
     </div>
     <p class="maker-badge"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 1.8l2.1 1.5 2.6-.1.8 2.5 2.1 1.5-.8 2.5.8 2.5-2.1 1.5-.8 2.5-2.6-.1L10 18.2l-2.1-1.5-2.6.1-.8-2.5-2.1-1.5.8-2.5-.8-2.5 2.1-1.5.8-2.5 2.6.1z"/><path d="M6.8 10.2l2.2 2.2 4.2-4.6"/></svg>Made by a headache specialist</p>
-    <p class="hero-pro"><a href="providers/join/">Add your clinic for free</a></p>
   </div>
   <!-- data-scroll-rise (v3.js, home.css "Hero"): the orb and its glow start
        dark and low behind the phone and rise into place as the page scrolls. -->
   <div class="hero-stage">
     <div class="hero-glow" data-scroll-rise aria-hidden="true"></div>
     <img class="hero-orb" data-scroll-rise data-orb-start="0.30,0.70" src="assets/v3/orb.webp" alt="" aria-hidden="true" width="900" height="900" fetchpriority="high">
-    <div class="annot annot--left hero-annot" aria-hidden="true">
-      <span class="annot-label">Daily log</span>
-      <span class="annot-value">Head pain and symptoms</span>
-    </div>
     <div class="hero-phone">
       <div class="phone"><img src="assets/v3/today-demo.jpg" alt="Ember’s Today screen with mild head pain, neck pain, light sensitivity and nausea selected in a sample entry." width="860" height="1870" fetchpriority="high"></div>
     </div>
@@ -142,55 +133,49 @@
 
 <!-- 2 Every day, classified -->
 <section class="sec" id="classify" data-orb-mark="k-mig" data-orb-gap="12" aria-labelledby="classify-title">
-  <div class="wrap split-head">
+  <div class="wrap">
     <div class="center-head" data-reveal>
-      <p class="kicker k-mig">Day types</p>
-      <h2 class="t-h2" id="classify-title">How Ember counts migraine days.</h2>
+      <p class="kicker k-mig">Try it</p>
+      <h2 class="t-h2" id="classify-title">Ember tells you which days were migraine days.</h2>
+      <p class="t-lead">Pick a few symptoms and see what kind of day it was.</p>
     </div>
-  </div>
-  <div class="wrap split split--mirror split--keep">
-    <div class="split-copy" data-reveal>
-      <p class="t-lead hide-phone">Log what you felt that day. Ember uses your symptoms to tell a migraine day from another kind of headache day.</p>
-      <p class="rule-line">Every classification follows fixed rules built on ICHD-3 criteria. No AI guesses, no black box.</p>
-      <p class="t-small hide-phone">The app’s Learning Center explains the day types and the 4 phases of a migraine.</p>
-    </div>
-    <div class="split-object">
-      <div class="try" data-try data-reveal role="group" aria-label="Try a day">
-        <div class="try-row" data-group="pain" role="group" aria-labelledby="try-pain">
-          <p class="try-label" id="try-pain" data-copylint="app">Any head pain today?</p>
-          <div class="chips try-pain">
-            <button class="chip" type="button" data-v="none" aria-pressed="false"><span class="pain-dot" style="--c:#6e685f" aria-hidden="true"></span>No pain</button>
-            <button class="chip" type="button" data-v="mild" aria-pressed="true"><span class="pain-dot" style="--c:#5a9a6a" aria-hidden="true"></span>Mild</button>
-            <button class="chip" type="button" data-v="moderate" aria-pressed="false"><span class="pain-dot" style="--c:#c8a43e" aria-hidden="true"></span>Moderate</button>
-            <button class="chip" type="button" data-v="severe" aria-pressed="false"><span class="pain-dot" style="--c:#c06060" aria-hidden="true"></span>Severe</button>
-          </div>
-        </div>
-        <div class="try-row" data-group="sym" role="group" aria-labelledby="try-sym">
-          <p class="try-label" id="try-sym">Symptoms</p>
-          <div class="chips">
-            <button class="chip" type="button" data-v="light" aria-pressed="false">Light sensitivity</button>
-            <button class="chip" type="button" data-v="sound" aria-pressed="false">Sound sensitivity</button>
-            <button class="chip" type="button" data-v="nausea" aria-pressed="true">Nausea</button>
-            <button class="chip" type="button" data-v="neck" aria-pressed="true">Neck pain</button>
-            <button class="chip" type="button" data-v="aura" aria-pressed="false">Aura</button>
-            <button class="chip" type="button" data-v="fog" aria-pressed="true">Brain fog</button>
-          </div>
-        </div>
-        <div class="try-row" data-group="impact" role="group" aria-labelledby="try-impact">
-          <p class="try-label" id="try-impact">Impact</p>
-          <div class="chips try-impact">
-            <button class="chip" type="button" data-v="none" aria-pressed="true">None</button>
-            <button class="chip" type="button" data-v="limited" aria-pressed="false">Limited</button>
-            <button class="chip" type="button" data-v="severe" aria-pressed="false">Severe</button>
-          </div>
-        </div>
-        <div class="try-result" data-result aria-live="polite">
-          <p class="try-title" data-r-title>Migraine day</p>
-          <p class="try-rule" data-r-rule>2 migraine features → Migraine day</p>
-          <ul class="try-feats" data-r-feats><li>Nausea</li><li>Neck pain</li></ul>
+    <div class="try" data-try data-reveal role="group" aria-label="Try a day">
+      <div class="try-row" data-group="pain" role="group" aria-labelledby="try-pain">
+        <p class="try-label" id="try-pain" data-copylint="app">Any head pain today?</p>
+        <div class="chips try-pain">
+          <button class="chip" type="button" data-v="none" aria-pressed="false"><span class="pain-dot" style="--c:#6e685f" aria-hidden="true"></span>No pain</button>
+          <button class="chip" type="button" data-v="mild" aria-pressed="true"><span class="pain-dot" style="--c:#5a9a6a" aria-hidden="true"></span>Mild</button>
+          <button class="chip" type="button" data-v="moderate" aria-pressed="false"><span class="pain-dot" style="--c:#c8a43e" aria-hidden="true"></span>Moderate</button>
+          <button class="chip" type="button" data-v="severe" aria-pressed="false"><span class="pain-dot" style="--c:#c06060" aria-hidden="true"></span>Severe</button>
         </div>
       </div>
+      <div class="try-row" data-group="sym" role="group" aria-labelledby="try-sym">
+        <p class="try-label" id="try-sym">Symptoms</p>
+        <div class="chips">
+          <button class="chip" type="button" data-v="light" aria-pressed="false">Light sensitivity</button>
+          <button class="chip" type="button" data-v="sound" aria-pressed="false">Sound sensitivity</button>
+          <button class="chip" type="button" data-v="nausea" aria-pressed="true">Nausea</button>
+          <button class="chip" type="button" data-v="neck" aria-pressed="true">Neck pain</button>
+          <button class="chip" type="button" data-v="aura" aria-pressed="false">Aura</button>
+          <button class="chip" type="button" data-v="fog" aria-pressed="true">Brain fog</button>
+        </div>
+      </div>
+      <div class="try-row" data-group="impact" role="group" aria-labelledby="try-impact">
+        <p class="try-label" id="try-impact">Did it affect your day?</p>
+        <div class="chips try-impact">
+          <button class="chip" type="button" data-v="none" aria-pressed="true">None</button>
+          <button class="chip" type="button" data-v="mild" aria-pressed="false">Mild</button>
+          <button class="chip" type="button" data-v="limited" aria-pressed="false">Moderate</button>
+          <button class="chip" type="button" data-v="severe" aria-pressed="false">Severe</button>
+        </div>
+      </div>
+      <div class="try-result" data-result aria-live="polite">
+        <p class="try-title" data-r-title>Migraine day</p>
+        <p class="try-rule" data-r-rule>2 migraine features</p>
+        <ul class="try-feats" data-r-feats><li>Nausea</li><li>Neck pain</li></ul>
+      </div>
     </div>
+    <p class="classify-note">Ember follows set rules based on the criteria headache specialists use. It doesn’t use AI to decide.</p>
   </div>
 </section>
 
@@ -199,8 +184,8 @@
   <div class="wrap">
     <div class="center-head" data-reveal>
       <p class="kicker k-exp">Your calendar</p>
-      <h2 class="t-h2" id="month-title">Migraine days, month by month.</h2>
-      <p class="t-lead hide-phone">Headache days are counted separately, and so are the days you took <span class="nowrap">as-needed</span> medicine.</p>
+      <h2 class="t-h2" id="month-title">See how many migraine days you had.</h2>
+      <p class="t-lead hide-phone">Your provider is going to ask. Ember keeps count for you.</p>
     </div>
     <div class="month-comp has-glow" data-reveal>
       <div class="glow glow--violet" aria-hidden="true"></div>
@@ -225,7 +210,7 @@
       </div>
     </div>
     <div class="month-caps">
-      <p class="period-key"><span class="period-swatch" aria-hidden="true"></span>Shaded days mark a period.</p>
+      <p class="period-key"><span class="period-swatch" aria-hidden="true"></span>Shaded days are period days.</p>
       <p class="month-note"><span class="tint k-pink">Menstrual tracking</span> helps illuminate any potential relationship between your hormones and migraine attacks.</p>
     </div>
   </div>
@@ -236,12 +221,12 @@
   <div class="wrap">
     <div class="center-head" data-reveal>
       <p class="kicker k-ember">Your daily log</p>
-      <h2 class="t-h2" id="features-title">What Ember keeps track of.</h2>
+      <h2 class="t-h2" id="features-title">What else you can track.</h2>
     </div>
     <div class="grid-4" data-reveal-group>
       <article class="tour-card k-ember">
         <h3 class="t-h3">Where it hurts</h3>
-        <p class="tour-cap"><b>Front and back.</b> The spots you mark are saved with the day.</p>
+        <p class="tour-cap">Tap the spots that hurt on the front or back of your head.</p>
         <div class="tour-obj head-obj">
           <div class="head-fig">
             <svg viewBox="38 24 330 266" role="img" aria-label="Head map, front view, with the right temple and the area behind the right eye marked.">
@@ -279,7 +264,7 @@
       </article>
       <article class="tour-card k-routines">
         <h3 class="t-h3">Your preventives</h3>
-        <p class="tour-cap"><b>Daily pills and injections.</b> Injections get a refill reminder before they’re due.</p>
+        <p class="tour-cap">Track daily pills and injections. Ember reminds you when it’s time for a refill.</p>
         <div class="tour-obj inj-obj">
           <figure class="inj-card" aria-label="Reminder on Ember’s Today screen: Emgality due in 1 day, with a button to call your pharmacy." data-copylint="app">
             <p class="inj-title"><span class="inj-dot" aria-hidden="true"></span>Emgality due in 1 day</p>
@@ -292,14 +277,13 @@
         </div>
       </article>
       <article class="tour-card k-mig">
-        <h3 class="t-h3">Treatment response</h3>
-        <p class="tour-cap"><b>Monthly migraine days,</b> with each treatment start marked.</p>
+        <h3 class="t-h3">What’s working</h3>
+        <p class="tour-cap">See your migraine days before and after you started a treatment.</p>
         <div class="tour-obj crop-obj">
           <!-- The app's treatment-story chart, drawn as vector with the app's own geometry and colors
-               (ClinicalDataScreen.tsx TreatmentChart, viewBox units), cropped like a capture so it stays sharp at every size. -->
-          <svg class="fade-r story-img" data-draw viewBox="-4.78 -8.12 199.77 175.6" width="430" height="378" role="img" aria-label="Treatment chart: migraine days went from 18 a month at baseline to 11 after Botox started in February 2026." data-copylint="app">
-            <rect x="-3.9" y="-5.6" width="210" height="180" rx="11.2" fill="#101010" stroke="rgba(232,230,227,.08)" stroke-width=".93"/>
-            <path class="draw" pathLength="1" d="M44 38.8 L155.5 62.6 H200" fill="none" stroke="#9b7acc" stroke-width="3" stroke-linecap="round"/>
+               (ClinicalDataScreen.tsx TreatmentChart, viewBox units). -->
+          <svg class="story-img" data-draw viewBox="8 8 184 146" width="368" height="292" role="img" aria-label="Treatment chart: migraine days went from 18 a month at baseline to 11 after Botox started in July 2026." data-copylint="app">
+            <path class="draw" pathLength="1" d="M44 38.8 L155.5 62.6" fill="none" stroke="#9b7acc" stroke-width="3" stroke-linecap="round"/>
             <line x1="155.5" x2="155.5" y1="108" y2="114" stroke="#2a2a2a"/>
             <circle cx="44" cy="38.8" r="4" fill="#1e1e1e" stroke="#9b7acc" stroke-width="1.5"/>
             <circle class="draw-after" cx="155.5" cy="62.6" r="4" fill="#9b7acc" stroke="#9b7acc" stroke-width="1.5"/>
@@ -310,11 +294,11 @@
               <text class="draw-after" x="99.75" y="39.7" font-size="10.5" font-weight="600" fill="#6b9870">−7</text>
               <text x="44" y="129.5" font-size="10" font-weight="500" fill="#89837a">Baseline</text>
               <text x="155.5" y="129.5" font-size="10" font-weight="500" fill="#d8c8b0">+ Botox</text>
-              <text x="155.5" y="148" font-size="9" fill="#88837b">Feb 2026</text>
+              <text x="155.5" y="148" font-size="9" fill="#88837b">Jul 2026</text>
             </g>
           </svg>
           <!-- Phone only: the same chart, redrawn at a size that stays legible in the narrow column. -->
-          <svg class="story-mini" data-draw viewBox="0 0 150 172" role="img" aria-label="Treatment chart: migraine days went from 18 a month at baseline to 11 after Botox started in February 2026." data-copylint="app">
+          <svg class="story-mini" data-draw viewBox="0 0 150 172" role="img" aria-label="Treatment chart: migraine days went from 18 a month at baseline to 11 after Botox started in July 2026." data-copylint="app">
             <defs><linearGradient id="storyFade" x1="0" x2="1"><stop offset="0" stop-color="#9b7acc"/><stop offset="1" stop-color="#9b7acc" stop-opacity="0"/></linearGradient></defs>
             <rect x="6" y="6" width="200" height="220" rx="16" fill="none" stroke="rgba(232,230,227,.1)"/>
             <path class="draw-fill" d="M104 88 H150" stroke="url(#storyFade)" stroke-width="2.5"/>
@@ -327,14 +311,14 @@
               <path d="M104 100 V110" stroke="rgba(232,230,227,.24)"/>
               <rect x="66" y="116" width="76" height="30" rx="15" fill="rgba(204,127,163,.08)" stroke="rgba(204,127,163,.55)" stroke-width="1.5"/>
               <text x="104" y="136" fill="#e8e6e3">+ Botox</text>
-              <text x="104" y="166" fill="#8a847b">Feb 2026</text>
+              <text x="104" y="166" fill="#8a847b">Jul 2026</text>
             </g>
           </svg>
         </div>
       </article>
       <article class="tour-card k-impact">
-        <h3 class="t-h3">A <span class="nowrap">heads-up</span> before rebound</h3>
-        <p class="tour-cap"><b><span class="nowrap">As-needed</span> medicine days.</b> Ember warns you as they add up.</p>
+        <h3 class="t-h3">Rebound alerts</h3>
+        <p class="tour-cap">Ember tells you if you’re taking <span class="nowrap">as-needed</span> medicine too often.</p>
         <div class="tour-obj nudge-obj">
           <figure aria-label="Heads-up in Ember" data-copylint="app">
             <div class="med-chips" aria-hidden="true"><span>Ubrelvy</span><span class="on">Maxalt</span><span>Advil</span></div>
@@ -350,7 +334,7 @@
 </section>
 
 <!-- 5 The report -->
-<section class="sec" id="report" data-orb-days="mhhmhmmmmmmhsmcsmcmhccchcchmcms" data-orb-gap="1" aria-labelledby="report-title">
+<section class="sec" id="report" data-orb-mark="k-sky" aria-labelledby="report-title">
   <div class="wrap split-head">
     <div class="center-head" data-reveal>
       <p class="kicker k-sky">For your provider</p>
@@ -359,146 +343,66 @@
   </div>
   <div class="wrap split split--mirror split--wide">
     <div class="split-copy report-copy" data-reveal>
-      <p class="t-lead">Share up to 90 days of headache history, with a calendar and a chart note your provider can read in about a minute.</p>
+      <p class="t-lead">Bring up to 90 days of headache history, so you don’t have to remember it all. Your provider can read it in about a minute.</p>
       <ol class="send-steps hide-phone">
-        <li><span class="send-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg></span><span class="send-text"><b>Review it on your phone</b></span></li>
-        <li><span class="send-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10.5 13.5"/><path d="M21 3 14.5 21l-4-7.5L3 9.5 21 3Z"/></svg></span><span class="send-text"><b>Send it by email or the share sheet</b><span>If your clinic has an Ember code, scanning it fills in where the report goes.</span></span></li>
+        <li><span class="send-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg></span><span class="send-text"><b>Check it on your phone</b><span>You decide what gets sent and when.</span></span></li>
+        <li><span class="send-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10.5 13.5"/><path d="M21 3 14.5 21l-4-7.5L3 9.5 21 3Z"/></svg></span><span class="send-text"><b>Email it before your visit</b><span>Or save the PDF and bring it with you.</span></span></li>
       </ol>
       <div class="report-links">
-        <a class="tlink" href="assets/v3/ember-report.pdf">See a sample calendar (PDF)</a>
-        <a class="tlink" href="providers/">See what providers receive</a>
+        <a class="tlink" href="assets/v3/ember-sample-provider-report.pdf">See a sample report (PDF)</a>
       </div>
     </div>
     <div class="split-object">
       <div class="report-comp has-glow" data-reveal>
         <div class="glow" aria-hidden="true"></div>
-        <a class="report-paper report-paper--tilt" href="assets/v3/ember-report.pdf" tabindex="-1" aria-label="See a report calendar (PDF)"><img src="assets/v3/calendar-demo.webp" alt="Sample Ember calendar showing day types, activity impact, medication use and periods over 90 days." width="1600" height="1236" loading="lazy"></a>
-        <div class="lobby-card" aria-hidden="true" data-copylint="app">
-          <span class="lobby-top"><img src="assets/v3/orb-120.webp" alt="" width="20" height="20">Ember</span>
-          <span class="lobby-title">Send to provider</span>
-          <img class="qr" src="assets/v3/qr-home.svg" alt="" width="132" height="132" loading="lazy">
-          <span class="lobby-hint">Scan with your phone</span>
-        </div>
+        <a class="report-paper report-paper--crop" href="assets/v3/ember-report.pdf" tabindex="-1" aria-label="See a report calendar (PDF)"><img src="assets/v3/calendar-demo.webp" alt="Sample Ember calendar showing day types, activity impact, medication use and periods over 90 days." width="1600" height="1236" loading="lazy"></a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 6 Ember Plus: a gold-edged panel. The "Works with" row names the Health
-     sources up front, the three tiles show Plus at work, and "Also in Plus"
-     lists the rest of the 8 features (plus/ tabs), above one clear button. -->
+<!-- 6 Ember Plus: a gold-edged panel with one picture (today's risk card) and
+     one short list. Sam, Dec 10 2026: the three-tile version had too much
+     fighting for attention. Full feature list lives on /plus/. -->
 <section class="sec" id="plus" data-orb-mark="k-patterns" aria-labelledby="plus-title">
   <div class="wrap">
    <div class="plus-panel">
     <div class="center-head" data-reveal>
       <p class="kicker k-patterns">Ember Plus</p>
-      <h2 class="t-h2" id="plus-title">Bring in your sleep and the weather.</h2>
-      <p class="t-lead">The headache diary and reports are free. <a href="plus/">Ember Plus</a> compares your migraine days with your sleep and weather.</p>
-      <div class="works-with">
-        <p class="works-label">Works with</p>
-        <ul class="works-list">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg>Apple Health</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg>Health Connect</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="3.5"/><path d="M9 6l.7-3h4.6l.7 3"/><path d="M9 18l.7 3h4.6l.7-3"/></svg>Apple Watch</li>
-        </ul>
+      <h2 class="t-h2" id="plus-title">See what your migraine days have in common.</h2>
+      <p class="t-lead">Tracking and reports are free. Ember Plus adds your sleep, your activity and the weather.</p>
+    </div>
+    <div class="plus-split">
+      <div class="plus-pic" data-reveal>
+        <div class="app-card risk-card" data-copylint="app">
+          <div class="risk-head">
+            <span class="risk-chip">Extra high risk</span>
+            <span class="risk-when">Today</span>
+          </div>
+          <div class="risk-row k-sleep">
+            <span class="risk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/></svg></span>
+            <div>
+              <p class="risk-fact">5 hours of sleep last night</p>
+              <p class="risk-why">You get more migraines after sleeping under 6 hours.</p>
+            </div>
+          </div>
+          <div class="risk-row k-patterns">
+            <span class="risk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span>
+            <div>
+              <p class="risk-fact">Today is Friday</p>
+              <p class="risk-why">More of your migraines fall on Fridays than any other day.</p>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="grid-3 plus-tiles" data-reveal-group>
-      <article class="tile-card k-weather">
-        <h3 class="t-h3"><a href="plus/#fx-pressure">Pressure alerts</a></h3>
-        <p class="tour-cap">Before large pressure changes, noting any that match your patterns.</p>
-        <div class="tile-obj pressure-obj">
-          <div class="pressure-mini">
-            <svg viewBox="0 0 320 158" data-draw role="img" aria-label="Pressure forecast falling from 1018 to 1011 hPa between Wednesday and Friday.">
-              <defs>
-                <linearGradient id="pressLine" x1="0" x2="1"><stop offset="0" stop-color="#8a847b"/><stop offset=".42" stop-color="#ecaa68"/><stop offset="1" stop-color="#c96a3a"/></linearGradient>
-              </defs>
-              <text x="2" y="26" font-family="Source Serif 4, Georgia, serif" font-size="28" fill="#e8e6e3">1018</text>
-              <text x="64" y="26" font-family="-apple-system, system-ui, sans-serif" font-size="16" fill="#8a847b">hPa</text>
-              <path class="draw" pathLength="1" d="M4 52 C56 46 102 44 140 56 C178 68 198 100 238 110 C268 117 296 119 316 118" fill="none" stroke="url(#pressLine)" stroke-width="2.2" stroke-linecap="round"/>
-              <path class="draw-after" d="M146 66 V126" stroke="#ecaa68" stroke-width="1.2" stroke-dasharray="2 4"/>
-              <circle class="draw-after" cx="146" cy="59.5" r="5" fill="#0a0a0a" stroke="#ecaa68" stroke-width="2"/>
-              <text x="316" y="96" text-anchor="end" font-family="Source Serif 4, Georgia, serif" font-size="24" fill="#e8e6e3">↓ 1011 <tspan font-family="-apple-system, system-ui, sans-serif" font-size="16" fill="#8a847b">hPa</tspan></text>
-              <path d="M4 130 H316" stroke="rgba(232,230,227,.14)" stroke-width="1"/>
-              <g font-family="-apple-system, system-ui, sans-serif" font-size="16" fill="#8a847b">
-                <text x="4" y="152">Wed</text><text x="146" y="152" text-anchor="middle" fill="#d8c8b0">Thu 4:00 PM</text><text x="316" y="152" text-anchor="end">Fri</text>
-              </g>
-            </svg>
-          </div>
-          <div class="float-card float-card--notif" aria-label="Notification" role="group" data-copylint="app">
-            <img class="fc-icon" src="assets/v3/orb-120.webp" alt="" width="32" height="32" loading="lazy">
-            <span class="fc-meta"><span>Ember</span><span>now</span></span>
-            <b class="fc-title">Pressure drop ahead</b>
-            <span class="fc-body">This matches one of your Ember patterns. It starts Thu 4:00 PM.</span>
-          </div>
-        </div>
-      </article>
-      <article class="tile-card k-patterns">
-        <h3 class="t-h3"><a href="plus/#fx-patterns">Your patterns</a></h3>
-        <!-- The true set of pattern sources: sleep, activity and weather. -->
-        <p class="tour-cap">Migraine days compared with your sleep, activity and the weather.</p>
-        <div class="tile-obj">
-          <!-- Today's risk card: two of your patterns that line up today,
-               each a fact about today over what your history shows. -->
-          <div class="app-card risk-card" data-copylint="app">
-            <div class="risk-head">
-              <span class="risk-chip">Extra high risk</span>
-              <span class="risk-when">Today</span>
-            </div>
-            <div class="risk-row k-sleep">
-              <span class="risk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/></svg></span>
-              <div>
-                <p class="risk-fact">5 hours of sleep last night</p>
-                <p class="risk-why">You get more migraines after sleeping under 6 hours.</p>
-              </div>
-            </div>
-            <div class="risk-row k-patterns">
-              <span class="risk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span>
-              <div>
-                <p class="risk-fact">Today is Friday</p>
-                <p class="risk-why">More of your migraines fall on Fridays than any other day.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </article>
-      <article class="tile-card k-mig">
-        <h3 class="t-h3"><a href="plus/#fx-brief">Ember Brief</a></h3>
-        <p class="tour-cap">Up to 3 findings from your last 30 days.</p>
-        <div class="tile-obj">
-          <article class="brief" data-draw data-copylint="app" aria-label="Ember Brief">
-            <div class="brief-head"><p class="brief-title">Ember Brief</p><p class="brief-date">Oct 14</p></div>
-            <div class="brief-finding">
-              <div class="brief-row">
-                <div class="brief-text"><p class="brief-name">Migraine days</p>
-                  <p class="brief-sentence">9 in the last 30 days, down from 11 in the 30 days before.</p></div>
-                <span class="brief-tab">Fewer</span>
-              </div>
-              <div class="brief-plot" role="img" aria-label="Migraine days: 11 from Aug 15 – Sep 13, then 9 from Sep 14 – Oct 13.">
-                <svg viewBox="0 0 300 96" aria-hidden="true">
-                  <line class="brief-base" x1="14" y1="88" x2="286" y2="88"/>
-                  <path class="brief-area draw-fill" d="M54 88V34L246 43.8V88Z"/>
-                  <path class="brief-line draw" pathLength="1" d="M54 34L246 43.8"/>
-                  <circle class="brief-dot" cx="54" cy="34" r="5"/>
-                  <circle class="brief-dot brief-dot--end draw-after" cx="246" cy="43.8" r="6"/>
-                </svg>
-                <span class="brief-val" style="--y:34" aria-hidden="true">11 days</span>
-                <span class="brief-val brief-val--recent draw-after" style="--y:43.8" aria-hidden="true">9 days</span>
-                <span class="brief-chip draw-after" style="--y:38.9" aria-hidden="true">−2</span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </article>
-    </div>
-    <div class="plus-more">
-      <p class="plus-more-label">Also in Plus</p>
-      <ul class="plus-more-list">
-        <li><a class="k-routines" href="plus/#fx-workouts"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="6" width="3" height="12" rx="1"/><rect x="15.5" y="6" width="3" height="12" rx="1"/><rect x="2.5" y="9" width="3" height="6" rx="1"/><rect x="18.5" y="9" width="3" height="6" rx="1"/><path d="M8.5 12h7"/></svg>Workouts</a></li>
-        <li><a class="k-exp" href="plus/#fx-experiments"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.2L4.6 18.1A2 2 0 0 0 6.3 21h11.4a2 2 0 0 0 1.7-2.9L14 9.2V3"/><path d="M7.2 15h9.6"/></svg>Personal experiments</a></li>
-        <li><a class="k-backup" href="plus/#fx-backup"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg>Automatic backup</a></li>
+      <ul class="plus-list" data-reveal>
+          <li><a class="k-weather" href="plus/#fx-pressure"><span class="plus-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16a7.5 7.5 0 0 1 15 0"/><path d="M12 16l3-4.2"/></svg></span><span class="plus-txt"><b>Pressure alerts</b><span>Know before a big pressure change.</span></span></a></li>
+          <li><a class="k-mig" href="plus/#fx-brief"><span class="plus-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2.5"/><path d="M8.5 8h7M8.5 15.5l2.5-3 2 2 2.5-3.2"/></svg></span><span class="plus-txt"><b>Ember Brief</b><span>See what changed in your last 30 days.</span></span></a></li>
+          <li><a class="k-routines" href="plus/#fx-workouts"><span class="plus-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="6" width="3" height="12" rx="1"/><rect x="15.5" y="6" width="3" height="12" rx="1"/><rect x="2.5" y="9" width="3" height="6" rx="1"/><rect x="18.5" y="9" width="3" height="6" rx="1"/><path d="M8.5 12h7"/></svg></span><span class="plus-txt"><b>Workouts</b><span>Go lighter on a migraine day.</span></span></a></li>
+          <li><a class="k-exp" href="plus/#fx-experiments"><span class="plus-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.2L4.6 18.1A2 2 0 0 0 6.3 21h11.4a2 2 0 0 0 1.7-2.9L14 9.2V3"/><path d="M7.2 15h9.6"/></svg></span><span class="plus-txt"><b>Experiments</b><span>Try one change and see if it helps.</span></span></a></li>
       </ul>
     </div>
+    <p class="plus-works">Works with Apple Health, Health Connect and Apple Watch.</p>
     <div class="plus-price">
       <a class="btn btn--lg plus-cta" href="plus/">See everything in Ember Plus</a>
       <p class="price-line">$7.99 monthly or $59.99 annually</p>
@@ -533,7 +437,7 @@
       <a class="badge-apple" href="https://apps.apple.com/us/app/ember-migraine-tracker/id6762041852"><img src="assets/v3/app-store-badge.svg" alt="Download on the App Store" width="132" height="44" loading="lazy"></a>
       <a class="badge-play" href="https://play.google.com/store/apps/details?id=com.cascadeheadache.ember"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="168" height="65" loading="lazy" onerror="this.parentElement.classList.add('nobadge')"><span class="nobadge-text">Get it on Google Play</span></a>
     </div>
-    <p class="close-after">Ember imports your Migraine Buddy history from its CSV export.</p>
+    <p class="close-after">If you use Migraine Buddy, you can bring your history with you.</p>
     <div class="qr-tile desktop-only">
       <span class="qr-face" aria-hidden="true"><img src="assets/v3/qr-home.svg" alt="" width="84" height="84" loading="lazy"></span>
       <p class="t-small">Scan to get Ember on your phone.</p>
@@ -600,6 +504,6 @@
   <a class="btn btn--sm" data-get href="#get">Get Ember</a>
 </div>
 
-<script src="assets/v3/v3.js?v=6" defer></script>
+<script src="assets/v3/v3.js?v=7" defer></script>
 </body>
 </html>
