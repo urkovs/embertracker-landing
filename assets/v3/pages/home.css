@@ -147,12 +147,15 @@
 .head-fig { position: relative; width: 100%; max-width: 280px; }
 /* ≥600 the head and its "Right temple" tag keep 16px from each card edge, so
    the ear clears the border in the 260px cards (600–767 and 4-up from 1200) */
-@media (min-width: 600px) { .head-fig { max-width: min(340px, calc(100% - 32px)); } }
+@media (min-width: 600px) { .head-fig { max-width: min(270px, calc(100% - 32px)); } }
 .head-fig svg { width: 100%; height: auto; overflow: visible; }
 .head-tag { position: absolute; left: 61.5%; top: calc(24.8% - 10px); font-size: 14px; font-weight: 500; line-height: 1.3; color: var(--ink-hi); white-space: nowrap; }
 /* The crop ends at the card's edge, so its fade finishes inside the visible card */
 .crop-obj { padding-inline: 8px; }
-.crop-obj .story-img { display: block; width: 100%; max-width: 380px; height: auto; flex: none; overflow: hidden; }
+/* the chart is the only picture that grows taller with the card, and the row
+   takes the tallest card's height, so its width is capped to the height of the
+   other three (about 185px on phones, 205px up) */
+.crop-obj .story-img { display: block; width: 100%; max-width: 260px; height: auto; flex: none; overflow: hidden; }
 .story-mini { display: none; }
 
 /* Injection reminder: the app's Today card (inj alert styles in the app:
@@ -192,8 +195,9 @@
    one card tall instead of four. */
 @media (max-width: 599px) {
   #features .tour-card { padding: 20px 20px 0; }
-  #features .tour-obj { margin-top: 16px; flex-basis: 200px; }
+  #features .tour-obj { margin-top: 16px; flex-basis: auto; }
   #features .head-fig { max-width: 240px; }
+  #features .story-img { max-width: 232px; }
 }
 
 /* ── Report ─────────────────────────────────────────────── */
