@@ -10,6 +10,12 @@ loads `/assets/provider-handoff*.js`. `assets/site.css` and `site.js` are legacy
 (only `v2/` uses them). `v3/` holds redirects to the root pages. The app repo
 (source of truth for product claims) is `~/Code/ember`.
 
+**State (Dec 10, 2026):** after Sam's marketing audit, the home Plus panel is one
+picture and one list (he found the three tiles too much), the scroll orb stays in
+the left margin (no crossing gap above the report), `/providers/` leads with what
+the provider gets and repeats one ask (Add your clinic), and `/providers/join/`
+puts the form first. Don't add asks, tiles or pills back.
+
 **State (Oct 16, 2026):** the V3 redesign is live at the root (built by a
 multi-agent design and copy team; specs, voice guide and reviews in
 `~/Code/_archive/website-v3-team-20261015/`). Older July notes follow.
@@ -28,9 +34,11 @@ original round-2 spec. Check `git status`/`git log` for anything newer.
   AI, no black box**. Never describe the engine as AI-powered or interpretive,
   and never claim strict ICHD-3 conformance (the app's migraine-day-without-
   headache rule is gated on functional impact, not the 2-feature threshold).
-  Approved line (Sept 2026): "Every classification follows fixed rules built on
-  ICHD-3 criteria. No AI guesses, no black box." Never "rules a headache
-  specialist wrote."
+  Approved lines (Sam, Dec 10 2026, replacing "No AI guesses, no black box"):
+  providers page "Every classification follows fixed rules built on ICHD-3
+  criteria. Ember doesn’t use AI to classify days."; patient pages "Ember follows
+  set rules based on the criteria headache specialists use. It doesn’t use AI to
+  decide." Never "rules a headache specialist wrote."
 - The app is **free** (no "free right now" / launch-window framing); "free to
   use" is the only pricing message.
 - Clinic pricing: clinic setup and Direct Send are free for new clinic listings,
@@ -202,6 +210,10 @@ feedback, July 2026):
 Structural constraints:
 
 - Sentence case everywhere, including headings and buttons.
+- Headings are normal sentences or plain labels, never clipped comma phrases
+  ("Migraine days, month by month.", "Every set, with last time beside it.").
+  Sam hates them: they read as AI (Dec 10 2026). This overrides the V3 voice
+  guide, which asked for noun-phrase headings.
 - No em-dashes (tolerated only in date ranges, e.g. "Feb 1 – Apr 30"). No
   anaphora. No tricolons or rule-of-three rhythm. No antithetical parallelism
   ("it's not X, it's Y" and near-variants).
