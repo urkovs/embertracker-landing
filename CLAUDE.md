@@ -10,9 +10,10 @@ loads `/assets/provider-handoff*.js`. `assets/site.css` and `site.js` are legacy
 (only `v2/` uses them). `v3/` holds redirects to the root pages. The app repo
 (source of truth for product claims) is `~/Code/ember`.
 
-**State (Dec 10, 2026):** after Sam's marketing audit, the home Plus panel is one
-picture and one list (he found the three tiles too much), the scroll orb stays in
-the left margin (no crossing gap above the report), `/providers/` leads with what
+**State (Dec 15, 2026):** The homepage uses one interactive phone. The example
+fades before the first question. The small orb crosses between sections on
+mobile and desktop, with no extra space above the report. The Plus panel has
+one picture and one list. `/providers/` leads with what
 the provider gets and repeats one ask (Add your clinic), and `/providers/join/`
 puts the form first. Don't add asks, tiles or pills back.
 
@@ -68,8 +69,7 @@ original round-2 spec. Check `git status`/`git log` for anything newer.
   predict" rule): Ember may say it flags days when your migraine risk looks
   higher, so people can plan around them. Keep it to qualitative risk from
   the patient's own patterns: no percentages, odds or promises about a
-  specific attack. The /plus/ FAQ "Does Ember Plus predict migraines?" says
-  this.
+  specific attack. The /plus/ FAQ illustrates this with sleep data.
 - On purpose, ahead of the app: the homepage Plus "Your patterns" tile shows
   a today risk card ("Extra high risk", 5 hours of sleep plus Friday) that
   the app doesn't have yet. Sam chose to publish it first and align the app
@@ -79,9 +79,9 @@ original round-2 spec. Check `git status`/`git log` for anything newer.
   Moderate and Severe count as impacted; Mild counts as a migraine feature only
   with head pain. The homepage and `/migraine-day/` classifiers and the
   `/providers/` impact list follow this.
-- Sample patient: Botox since Jul 2026, 18 → 11 migraine days a month
-  (`ember-sample-provider-report.pdf`). Every chart and excerpt on the site uses
-  those dates and numbers.
+- The sample report compares 18 recalled migraine days a month before Botox
+  with 11 per 30 days in the recent diary. Two preventives overlapped.
+  The safety flag on the provider page is a separate example.
 - Homepage H1 is Sam's: "Migraine tracking, without the headache." Do not
   rewrite it (a Sept 2026 replacement was rejected and reverted).
 - Do not invent clinical or demo-data details (sample adverse effects, med
@@ -89,10 +89,9 @@ original round-2 spec. Check `git status`/`git log` for anything newer.
 
 ## Page map
 
-- `index.html` — patient landing. Round 2 makes this brief and visual:
-  short hero with official App Store and Google Play badges, three "why track" mini-cards,
-  a one-line-per-feature overview (carousel on mobile), CTA band, report
-  showcase, privacy band, big closing CTA.
+- `index.html` — patient landing. `assets/v3/pages/home.js` coordinates the
+  sunrise, handset, scroll orb, sample calendar and import details. The entry
+  updates November 30 in memory. The feature list opens one item at a time.
 - `providers/index.html` — clinician page. Report hero, the interactive
   classification-engine demo ("Look under the hood."), report anatomy crops,
   chart-note excerpt, patient-flow video, safety engine, treatment response,
@@ -133,8 +132,8 @@ original round-2 spec. Check `git status`/`git log` for anything newer.
 - `migraine-day/` and `headache-diary/` — patient learn pages written for
   search (styles `assets/v3/pages/learn.css`, linked from the footer's Learn
   group). Day types, features and the medicine rule use the app's Learning
-  Center wording; the "Try a day" classifier is the homepage widget (v3.css
-  §23, v3.js `[data-try]`). Clinical claims carry numbered sources and a
+  Center wording; the sample entry shares `assets/v3/pages/sample-day.js` and
+  `sample-day.css` with the homepage. Clinical claims carry numbered sources and a
   "Reviewed by a practicing headache specialist" date: update that date when
   Sam re-reviews. If the app's classification rules change, update both pages,
   the classifier and the diary key together.
@@ -159,7 +158,7 @@ original round-2 spec. Check `git status`/`git log` for anything newer.
 V3 (live): app tokens below; Source Serif 4 display with the system UI font for
 body; colored section kickers (`.kicker.k-*`); finite reveal motion gated by a
 JS class (content visible without JS, none with Reduce Motion); the home scroll
-orb (`[data-orb-path]`, wide screens only). Kicker alignment (Oct 21, 2026):
+orb (`[data-orb-path]`, phone and desktop). Kicker alignment (Oct 21, 2026):
 on phones (under 600px) every section head starts at the left gutter with its
 dot, `.center-head` included, so sections share one left edge; page heroes
 stay centered. A kicker that stays centered (wider screens, heroes, `/send`)
@@ -232,13 +231,12 @@ explicit pivot from Sam, not drift to correct back.
 
 ## Assets
 
-- `assets/v3/today-demo.jpg` is a simulator capture from the app's bundled
-  demo data. `assets/v3/ember-sample-provider-report.pdf` combines the provider
-  report cover and calendar from the app's report builders with demo data and
-  no provider name. `ember-report.pdf` remains the standalone calendar. The
-  `calendar-demo*.webp` and `provider-report-cover.webp` previews come from
-  these PDFs. Keep the website's image descriptions and report examples in
-  sync with the exports.
+- `assets/v3/today-entry.png` supplies the top and bottom of the sample phone.
+  The screenshot uses fictional data. The interactive controls remain in the page
+  as the sample fades. `ember-sample-provider-report.pdf` has a summary,
+  calendar and chart note. The matching previews are `report-summary.png`
+  and `report-calendar.png`. Keep the PDF, example values and page references
+  in sync across Home, For providers and Add your clinic.
 - `assets/screens2/*.jpg` — July 2026 app captures, 860px wide, with the
   demo banner erased in post (see REDESIGN-BRIEF.md). Source PNGs live at
   `~/Code/headache-tracker-final/screenshots/`; always rebuild from source,
@@ -291,8 +289,7 @@ explicit pivot from Sam, not drift to correct back.
   word for word, so edit both together. IndexNow (Bing, which feeds ChatGPT
   search and Copilot): the key file is `/ebe3c7b9dc16705c4ef3b14314152817.txt`; after a deploy that adds
   or changes pages, POST the changed URLs to `https://api.indexnow.org/indexnow`
-  with that key. The hero screenshot stays the uncompressed JPG (Sam's crispness
-  call), even though Lighthouse flags it.
+  with that key. Keep the Today screenshot at full resolution.
 
 ## Quick verify checklist when you change things
 
