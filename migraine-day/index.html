@@ -25,6 +25,8 @@
 <link rel="preload" as="font" type="font/woff2" href="../assets/v3/fonts/source-serif-4-latin.woff2" crossorigin>
 <link rel="stylesheet" href="../assets/v3/v3.css?v=12">
 <link rel="stylesheet" href="../assets/v3/pages/learn.css?v=2">
+<link rel="stylesheet" href="/assets/v3/pages/reader.css?v=1">
+<link rel="stylesheet" href="/assets/v3/pages/sample-day.css?v=1">
 <link rel="canonical" href="https://embertracker.app/migraine-day/" />
 <script type="application/ld+json">
 {
@@ -70,10 +72,10 @@
 
 <header class="nav" id="nav">
   <div class="wrap nav-inner">
-    <a class="brand" href="../" aria-label="Ember home"><img src="../assets/v3/orb-120.webp" alt="" width="30" height="30">Ember</a>
+    <a class="brand" href="/" aria-label="Ember home"><img src="/assets/v3/orb-120.webp" alt="" width="30" height="30">Ember</a>
     <nav class="nav-links" aria-label="Main">
-      <a class="nav-link hide-phone" href="../plus/">Ember Plus</a>
-      <a class="nav-link" href="../providers/">For providers</a>
+      <a class="nav-link hide-phone" href="/plus/">Ember Plus</a>
+      <a class="nav-link" href="/providers/">For providers</a>
       <a class="btn btn--sm" data-get href="#get">Get Ember</a>
     </nav>
   </div>
@@ -81,68 +83,11 @@
 
 <main id="main">
 
-<!-- What counts as a migraine day? Day types, features and the medicine rule
-     use the app's own Learning Center wording (ClassificationExplanation,
-     MigraineFeaturesSheet, LearnScreen), with its em dashes turned into
-     labels. The classifier is the homepage widget (v3.js [data-try]). -->
 <section class="sec learn-hero" aria-labelledby="md-title">
   <div class="wrap">
     <p class="kicker k-mig">Migraine days</p>
     <h1 class="t-display" id="md-title">What counts as a migraine day?</h1>
     <p class="t-lead">Ember counts a migraine day when you log head pain with at least two migraine features, such as nausea and light sensitivity.</p>
-  </div>
-</section>
-
-<section class="sec" id="try" aria-labelledby="md-try-title">
-  <div class="wrap split-head">
-    <div class="center-head" data-reveal>
-      <p class="kicker k-mig">Try it</p>
-      <h2 class="t-h2" id="md-try-title">Log a day and see how it counts.</h2>
-    </div>
-  </div>
-  <div class="wrap split split--keep">
-    <div class="split-copy" data-reveal>
-      <p class="t-body">Try different symptoms. This example leaves medicine out.</p>
-      <p class="rule-line">Ember follows set rules based on the criteria headache specialists use. It doesn’t use AI to decide.</p>
-    </div>
-    <div class="split-object">
-      <div class="try" data-try data-reveal role="group" aria-label="Try a day">
-        <div class="try-row" data-group="pain" role="group" aria-labelledby="try-pain">
-          <p class="try-label" id="try-pain" data-copylint="app">Any head pain today?</p>
-          <div class="chips try-pain">
-            <button class="chip" type="button" data-v="none" aria-pressed="false"><span class="pain-dot" style="--c:#6e685f" aria-hidden="true"></span>No pain</button>
-            <button class="chip" type="button" data-v="mild" aria-pressed="true"><span class="pain-dot" style="--c:#5a9a6a" aria-hidden="true"></span>Mild</button>
-            <button class="chip" type="button" data-v="moderate" aria-pressed="false"><span class="pain-dot" style="--c:#c8a43e" aria-hidden="true"></span>Moderate</button>
-            <button class="chip" type="button" data-v="severe" aria-pressed="false"><span class="pain-dot" style="--c:#c06060" aria-hidden="true"></span>Severe</button>
-          </div>
-        </div>
-        <div class="try-row" data-group="sym" role="group" aria-labelledby="try-sym">
-          <p class="try-label" id="try-sym">Symptoms</p>
-          <div class="chips">
-            <button class="chip" type="button" data-v="light" aria-pressed="false">Light sensitivity</button>
-            <button class="chip" type="button" data-v="sound" aria-pressed="false">Sound sensitivity</button>
-            <button class="chip" type="button" data-v="nausea" aria-pressed="true">Nausea</button>
-            <button class="chip" type="button" data-v="neck" aria-pressed="true">Neck pain</button>
-            <button class="chip" type="button" data-v="aura" aria-pressed="false">Aura</button>
-            <button class="chip" type="button" data-v="fog" aria-pressed="true">Brain fog</button>
-          </div>
-        </div>
-        <div class="try-row" data-group="impact" role="group" aria-labelledby="try-impact">
-          <p class="try-label" id="try-impact">Impact</p>
-          <div class="chips try-impact">
-            <button class="chip" type="button" data-v="none" aria-pressed="true">None</button>
-            <button class="chip" type="button" data-v="mild" aria-pressed="false">Mild</button>
-            <button class="chip" type="button" data-v="limited" aria-pressed="false">Moderate</button>
-            <button class="chip" type="button" data-v="severe" aria-pressed="false">Severe</button>
-          </div>
-        </div>
-        <div class="try-result" data-result aria-live="polite">
-          <p class="try-title" data-r-title>Migraine day</p>
-          <p class="try-rule" data-r-rule>2 migraine features</p>
-          <ul class="try-feats" data-r-feats><li>Nausea</li><li>Neck pain</li></ul>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -161,6 +106,117 @@
   </div>
 </section>
 
+<div id="try"></div>
+<section id="classify" class="sec ed-try" aria-labelledby="classify-title">
+  <div class="wrap ed-layout">
+    <div class="ed-intro">
+      <p class="kicker k-mig">Example</p>
+      <h2 class="t-h2" id="classify-title">Try a sample day</h2>
+      <p class="ed-intro-text" data-intro>Choose a pain level to start. Nothing is saved.</p>
+    </div>
+    <div class="ed-frame" data-sample-day hidden role="group" aria-label="Sample entry for Monday, November 30">
+      <div class="ed-glass">
+
+      <div class="sd-top" aria-hidden="true"></div>
+      <div class="one-live">
+        <h3 tabindex="-1" class="sd-sr" id="ed-pain">Head pain</h3>
+        <div class="sd-levels" role="group" aria-labelledby="ed-pain">
+          <button type="button" data-pain="none"><i></i>No pain</button>
+          <button type="button" data-pain="mild"><i></i>Mild</button>
+          <button type="button" data-pain="moderate"><i></i>Moderate</button>
+          <button type="button" data-pain="severe"><i></i>Severe</button>
+        </div>
+        <button type="button" class="sd-period" aria-pressed="false" data-period-toggle><svg viewBox="0 0 16 18" aria-hidden="true" width="11" height="13"><path d="M8 1C6 4 2 8 2 11a6 6 0 1012 0C14 8 10 4 8 1Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 11q0 3 3 3" fill="none" stroke="currentColor" stroke-linecap="round"/></svg>Period day?</button>
+        <div class="sd-stack">
+          <section data-part="symptoms" class="sd-section">
+            <button type="button" class="sd-label" data-edit="symptoms" aria-controls="sd-sym" disabled><span>Symptoms</span><small>Add symptoms</small></button>
+            <div class="sd-body" id="sd-sym" data-step="symptoms">
+              <h3 id="ed-symptoms" tabindex="-1">Symptoms<span class="sd-sr">. Choose all that apply.</span></h3>
+              <div class="sd-chips" role="group" aria-labelledby="ed-symptoms">
+                <button type="button" data-sym="light" aria-pressed="false">Light sensitivity</button>
+                <button type="button" data-sym="sound" aria-pressed="false">Sound sensitivity</button>
+                <button type="button" data-sym="nausea" aria-pressed="false">Nausea</button>
+                <button type="button" data-sym="neck" aria-pressed="false">Neck pain</button>
+                <button type="button" data-sym="aura" aria-pressed="false">Aura</button>
+                <button type="button" data-sym="fog" aria-pressed="false">Brain fog</button>
+              </div>
+              <button type="button" class="sd-next" data-next>Next</button>
+            </div>
+            <div class="sd-body" data-step="follow" hidden>
+              <h3 id="ed-follow" tabindex="-1">Any symptoms?</h3>
+              <div class="sd-follow">
+                <button type="button" data-presence="no">No</button>
+                <button type="button" data-presence="yes">Yes</button>
+              </div>
+            </div>
+          </section>
+          <section data-part="treatments" class="sd-section">
+            <button type="button" class="sd-label" data-edit="treatments" aria-controls="sd-tx" disabled><span>Treatments</span><small>Log a treatment</small></button>
+            <div class="sd-body" id="sd-tx" data-step="treatments" hidden>
+              <h3 tabindex="-1" id="ed-treatments">Treatments</h3>
+              <p id="sd-treatment-question">What did you take for this attack?</p>
+              <div class="sd-chips" role="group" aria-labelledby="sd-treatment-question">
+                <button type="button" data-treatment="none" aria-pressed="false">None</button>
+                <button type="button" data-treatment="advil" aria-pressed="false">Ibuprofen</button>
+                <button type="button" data-treatment="maxalt" aria-pressed="false">Rizatriptan</button>
+              </div>
+              <button type="button" class="sd-next" data-advance disabled>Next</button>
+            </div>
+          </section>
+          <section data-part="impact" class="sd-section">
+            <button type="button" class="sd-label" data-edit="impact" aria-controls="sd-impact" disabled><span>Impact</span><small>How did today affect you?</small></button>
+            <div class="sd-body" id="sd-impact" data-step="impact" hidden>
+              <h3 id="ed-impact" tabindex="-1">Impact</h3>
+              <div class="sd-rows" role="group" aria-labelledby="ed-impact">
+                <button type="button" data-impact="none"><i></i><span>None<small>No impact on activities</small></span></button>
+                <button type="button" data-impact="mild"><i></i><span>Mild<small>Some things were harder</small></span></button>
+                <button type="button" data-impact="limited"><i></i><span>Moderate<small>I had to cut back</small></span></button>
+                <button type="button" data-impact="severe"><i></i><span>Severe<small>Mostly unable to function</small></span></button>
+              </div>
+            </div>
+          </section>
+          <section data-part="triggers" class="sd-section">
+            <button type="button" class="sd-label" data-edit="triggers" aria-controls="sd-tags" disabled><span>Triggers</span><small>Add triggers</small></button>
+            <div class="sd-body" id="sd-tags" data-step="triggers" hidden>
+              <h3 id="ed-triggers" tabindex="-1">Triggers</h3>
+              <div class="sd-chips" role="group" aria-labelledby="ed-triggers">
+                <button type="button" data-trigger="sleep" aria-pressed="false">Poor sleep</button>
+                <button type="button" data-trigger="meal" aria-pressed="false">Missed meal</button>
+                <button type="button" data-trigger="stress" aria-pressed="false">Stress</button>
+              </div>
+              <button type="button" class="sd-next" data-optional>Done</button>
+            </div>
+          </section>
+          <section data-part="note" class="sd-section">
+            <button type="button" class="sd-label" data-edit="note" aria-controls="sd-note" disabled><span>Note</span><small>Add a note</small></button>
+            <div class="sd-body" id="sd-note" data-step="note" hidden>
+              <h3 id="ed-note" tabindex="-1">Note</h3>
+              <p>Try a sample note</p>
+              <div class="sd-chips"><button type="button" data-note aria-pressed="false">I had to leave work early.</button></div>
+              <button type="button" class="sd-next" data-optional>Done</button>
+            </div>
+          </section>
+        </div>
+        <div class="ed-finish" data-step="result" hidden>
+          <div aria-hidden="true" class="ed-day-ring">30</div>
+          <h3 id="ed-result" tabindex="-1" aria-describedby="ed-reason ed-features"></h3>
+          <p id="ed-reason"></p>
+          <p id="ed-features"></p>
+          <div class="sd-actions">
+            <button class="sd-next" type="button" data-again>Start over</button>
+            <button class="ed-edit" type="button" data-change>Edit answers</button>
+          </div>
+        </div>
+      </div>
+      <div class="sd-base" aria-hidden="true"></div>
+    </div>
+    </div>
+    <div class="ed-detail">
+      <a class="tlink tlink--sm" href="#medicine">What if I took medicine?</a>
+
+    </div>
+  </div>
+</section>
 <section class="sec" id="features" aria-labelledby="md-feat-title">
   <div class="wrap split-head">
     <div class="center-head" data-reveal>
@@ -170,7 +226,7 @@
   </div>
   <div class="wrap split split--keep split--mirror">
     <div class="split-copy" data-reveal>
-      <p class="t-body">Each feature counts once, and nausea and vomiting count together as one. Brain fog and fatigue are tracked but don&rsquo;t count.</p>
+      <p class="t-body">Nausea and vomiting count as one feature. Ember records brain fog and fatigue separately.</p>
     </div>
     <div class="split-object" data-reveal>
       <div class="learn-card">
@@ -178,13 +234,13 @@
           <p class="learn-card-label" id="md-feat-yes">Migraine features</p>
           <ul class="pills" aria-labelledby="md-feat-yes">
             <li class="pill">Moderate or severe head pain</li>
-            <li class="pill">Functional limitation</li>
+            <li class="pill">Mild, moderate or severe impact with head pain</li>
             <li class="pill">Light sensitivity</li>
             <li class="pill">Sound sensitivity</li>
             <li class="pill">Aura</li>
             <li class="pill">Smell sensitivity</li>
             <li class="pill">Neck pain</li>
-            <li class="pill">Dizziness</li>
+            <li class="pill">Dizziness</li><li class="pill">Tingling or numbness</li>
             <li class="pill">Nausea or vomiting</li>
           </ul>
         </div>
@@ -237,7 +293,7 @@
       </details>
       <details name="days">
         <summary>What if I missed a few days?</summary>
-        <div class="faq-a"><p>Leave dates you can’t remember blank. If you logged 18 days in April, tell your provider your count covers 18 of the 30 days.</p><p><a class="tlink" href="../headache-diary/">Print a monthly headache diary</a></p></div>
+        <div class="faq-a"><p>Leave dates you can’t remember blank. If you logged 18 days in April, tell your provider your count covers 18 of the 30 days.</p><p><a class="tlink" href="/headache-diary/">Print a monthly headache diary</a></p></div>
       </details>
     </div>
   </div>
@@ -276,7 +332,7 @@
         <thead><tr><th scope="col"><span class="sr-only">Situation</span></th><th scope="col">2026 consensus</th><th scope="col">Ember</th></tr></thead>
         <tbody>
           <tr><th scope="row">Head pain, no medicine</th><td data-col="2026 consensus">4+ hours, with migraine features</td><td data-col="Ember">Any length, with 2+ migraine features</td></tr>
-          <tr><th scope="row">Head pain, treated</th><td data-col="2026 consensus">30+ minutes, any medicine</td><td data-col="Ember">A migraine medicine, with pain or symptoms</td></tr>
+          <tr><th scope="row">Head pain, treated</th><td data-col="2026 consensus">30+ minutes, any medicine</td><td data-col="Ember">A migraine-specific medicine taken to treat an attack, even if you didn’t record pain or symptoms</td></tr>
           <tr><th scope="row">Aura</th><td data-col="2026 consensus">Counts on its own</td><td data-col="Ember">Counts as one feature</td></tr>
           <tr><th scope="row">Symptoms, no head pain</th><td data-col="2026 consensus">Not included</td><td data-col="Ember">Counts when they limit your day</td></tr>
         </tbody>
@@ -293,6 +349,7 @@
       <li id="src-2">De Loose L, Paemeleire K, Deligianni CI, et al. What&rsquo;s a migraine day? Towards a consensus definition for clinical care and research &ndash; a Delphi panel-based study. <em>J Headache Pain.</em> 2026;27:135. <a href="https://doi.org/10.1186/s10194-026-02383-2" rel="noopener">doi.org/10.1186/s10194-026-02383-2</a></li>
       <li id="src-3">Ailani J, Burch RC, Robbins MS. The American Headache Society Consensus Statement: Update on integrating new migraine treatments into clinical practice. <em>Headache.</em> 2021;61(7):1021&ndash;1039. <a href="https://doi.org/10.1111/head.14153" rel="noopener">doi.org/10.1111/head.14153</a></li>
     </ol>
+
     <p class="reviewed">Original guide reviewed by a practicing headache specialist on October 17, 2026. Examples added December 15, 2026.</p>
   </div>
   </div>
@@ -300,11 +357,11 @@
 
 <section class="sec sec--last close" id="get" aria-labelledby="get-title">
   <div class="wrap">
-    <img class="close-orb" src="../assets/v3/orb-rays.webp" alt="" aria-hidden="true" width="1000" height="1000" loading="lazy">
+    <img class="close-orb" src="/assets/v3/orb-rays.webp" alt="" aria-hidden="true" width="1000" height="1000" loading="lazy">
     <h2 class="t-h2-close" id="get-title">Ember counts your migraine days for you.</h2>
-    <p class="t-lead">Log a day in 10 to 20 seconds. Free on iPhone and Android.</p>
+    <p class="t-lead">Free on iPhone and Android.</p>
     <div class="badges" aria-label="Store links" role="group">
-      <a class="badge-apple" href="https://apps.apple.com/us/app/ember-migraine-tracker/id6762041852"><img src="../assets/v3/app-store-badge.svg" alt="Download on the App Store" width="132" height="44" loading="lazy"></a>
+      <a class="badge-apple" href="https://apps.apple.com/us/app/ember-migraine-tracker/id6762041852"><img src="/assets/v3/app-store-badge.svg" alt="Download on the App Store" width="132" height="44" loading="lazy"></a>
       <a class="badge-play" href="https://play.google.com/store/apps/details?id=com.cascadeheadache.ember"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="168" height="65" loading="lazy" onerror="this.parentElement.classList.add('nobadge')"><span class="nobadge-text">Get it on Google Play</span></a>
     </div>
   </div>
@@ -316,42 +373,42 @@
   <div class="wrap">
     <div class="foot-top">
       <div class="foot-id">
-        <a class="brand" href="../" aria-label="Ember home"><img src="../assets/v3/orb-120.webp" alt="" width="30" height="30" loading="lazy">Ember</a>
+        <a class="brand" href="/" aria-label="Ember home"><img src="/assets/v3/orb-120.webp" alt="" width="30" height="30" loading="lazy">Ember</a>
         <p class="foot-tagline">Migraine and headache tracker for iPhone and Android.</p>
       </div>
       <nav class="foot-groups" aria-label="Footer">
         <div class="foot-group">
           <p class="foot-label">Ember</p>
           <ul>
-            <li><a href="../plus/">Ember Plus</a></li>
-            <li><a href="../contact/">Contact</a></li>
-            <li><a href="../delete-account/">Delete account</a></li>
+            <li><a href="/plus/">Ember Plus</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/delete-account/">Delete account</a></li>
           </ul>
         </div>
         <div class="foot-group">
           <p class="foot-label">Learn</p>
           <ul>
-            <li><a href="./" aria-current="page">Migraine days</a></li>
-            <li><a href="../headache-diary/">Headache diary</a></li>
-            <li><a href="../midas/">MIDAS calculator</a></li>
+            <li><a href="/migraine-day/" aria-current="page">Migraine days</a></li>
+            <li><a href="/headache-diary/">Headache diary</a></li>
+            <li><a href="/midas/">MIDAS calculator</a></li>
           </ul>
         </div>
         <div class="foot-group">
           <p class="foot-label">Providers</p>
           <ul>
-            <li><a href="../providers/">For providers</a></li>
-            <li><a href="../providers/join/">Add your clinic</a></li>
-            <li><a href="../provider-handoff/">Provider Handoff</a></li>
-            <li><a href="../references/">Clinical references</a></li>
+            <li><a href="/providers/">For providers</a></li>
+            <li><a href="/providers/join/">Add your clinic</a></li>
+            <li><a href="/provider-handoff/">Provider Handoff</a></li>
+            <li><a href="/references/">Clinical references</a></li>
           </ul>
         </div>
         <div class="foot-group">
           <p class="foot-label">Legal</p>
           <ul>
-            <li><a href="../privacy/">Privacy</a></li>
-            <li><a href="../consumer-health/">Consumer health privacy</a></li>
-            <li><a href="../terms/">Terms</a></li>
-            <li><a href="../providers/terms/">Clinic terms</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+            <li><a href="/consumer-health/">Consumer health privacy</a></li>
+            <li><a href="/terms/">Terms</a></li>
+            <li><a href="/providers/terms/">Clinic terms</a></li>
           </ul>
         </div>
       </nav>
@@ -362,6 +419,8 @@
     </div>
   </div>
 </footer>
-<script src="../assets/v3/v3.js?v=7" defer></script>
+
+<script src="../assets/v3/v3.js?v=8" defer></script>
+<script src="/assets/v3/pages/sample-day.js?v=1" defer></script>
 </body>
 </html>

@@ -1,0 +1,78 @@
+.plus-hero {
+  padding-top: clamp(20px, 3vw, 49px);
+}
+.plus-hero .t-display {
+  margin-top: 5px;
+}
+.plus-hero .t-lead {
+  margin-top: 14px;
+  max-width: 30em;
+  text-wrap: balance;
+}
+.plus-hero .wh-included {
+  font-size: 1.025rem;
+  color: var(--ink);
+  line-height: 1.48;
+  max-width: 38em;
+  margin: 1.28rem auto 0;
+  text-wrap: balance;
+}
+@media (min-width: 900px) {
+  .plus-hero .t-lead span {
+    display: block;
+  }
+}
+
+@media (max-width: 599px) {
+  .plus-hero .wh-included {
+    margin-top: 1.2rem;
+  }
+}
+.wh-cost {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink-hi);
+  font-weight: 500;
+  margin-top: 20px;
+}
+.wh-cost small {
+  font-size: 0.83rem;
+  color: var(--wh-muted);
+}
+.wh-proof {
+  width: min(100%, 418px);
+  margin: 32px auto 0;
+}
+.wh-proof img {
+  width: 100%;
+  display: block;
+}
+.wh-proof figcaption {
+  margin-top: 12px;
+  color: #bfb5a6;
+  font-size: 0.9rem;
+}
+.plus-hero .actions {
+  gap: 12px;
+  margin-top: 20px;
+}
+.plus-hero .actions .btn {
+  font-size: 16px;
+  padding-inline: 18px;
+}
+[data-fx] .fx-panel {
+  scroll-margin-top: var(--fx-extra, 0px);
+}
+.fx-tab:focus-visible {
+  outline: 2px solid var(--ink-hi);
+  outline-offset: 1px;
+}
+.fx-list {
+  scrollbar-width: thin;
+}
+@media (max-width: 599px) {
+  .fx--js .fx-list {
+    padding-inline: 20px;
+    mask-image: linear-gradient(to right, transparent, #000 15px, #000 calc(100% - 15px), transparent);
+  }
+}

@@ -342,9 +342,8 @@
    desktop keep theirs. */
 @media (max-width: 599px) {
   :root { --sec-y: 44px; --stack-gap: 24px; --strip-y: 40px; }
-  /* report tabs: each part is its title and its picture; the numbered
-     parts keep their names and drop their descriptions */
-  .rx-head p { display: none; }
+  /* Keep the sample context alongside the chart and safety examples. */
+  .rx-panel--cal .rx-head p { display: none; }
   .rx-more .marker-legend li > span:not(.marker) { display: none; }
   .rx-more .marker-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 }

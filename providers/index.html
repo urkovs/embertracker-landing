@@ -24,7 +24,7 @@
 <link rel="icon" type="image/png" href="../assets/v3/favicon.png">
 <link rel="preload" as="font" type="font/woff2" href="../assets/v3/fonts/source-serif-4-latin.woff2" crossorigin>
 <link rel="stylesheet" href="../assets/v3/v3.css?v=12">
-<link rel="stylesheet" href="../assets/v3/pages/providers.css?v=19">
+<link rel="stylesheet" href="../assets/v3/pages/providers.css?v=20">
 <link rel="canonical" href="https://embertracker.app/providers/" />
 <!-- FAQPage: the FAQ section below, word for word. Change them together. -->
 <script type="application/ld+json">
@@ -97,7 +97,6 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-
 <header class="nav" id="nav">
   <div class="wrap nav-inner">
     <a class="brand" href="../" aria-label="Ember home"><img src="../assets/v3/orb-120.webp" alt="" width="30" height="30">Ember</a>
@@ -121,7 +120,7 @@
       <p class="t-lead">Ember is a free migraine diary made by a practicing headache specialist.<span class="hide-phone"> Your patients log each day and send you a calendar and a chart note before the visit.</span></p>
       <div class="actions">
         <a class="btn" href="join/">Add your clinic for free</a>
-        <a class="btn btn--ghost" href="../assets/v3/ember-sample-provider-report.pdf">See a sample report</a>
+        <a class="btn btn--ghost" href="../assets/v3/ember-sample-provider-report.pdf?v=2">See a sample report</a>
       </div>
     </div>
 
@@ -155,7 +154,7 @@
       </li>
       <li class="pflow-step">
         <div class="pflow-vis pflow-vis--paper" aria-hidden="true">
-          <div class="pflow-paper"><img src="../assets/v3/calendar-demo.webp" alt="" width="1600" height="1236" decoding="async"></div>
+          <div class="pflow-paper"><img src="../assets/v3/report-calendar.png" alt="" width="1750" height="1353" decoding="async"></div>
         </div>
         <p class="pflow-cap"><span class="pflow-n">3</span>They send you the report before the visit.</p>
       </li>
@@ -221,8 +220,8 @@
           </div>
           <figure class="rx-visual report has-glow">
             <div class="glow" aria-hidden="true"></div>
-            <a class="report-paper report-paper--flat report-paper--crop" href="../assets/v3/ember-report.pdf">
-              <img src="../assets/v3/calendar-demo.webp" srcset="../assets/v3/calendar-demo.webp 1600w, ../assets/v3/calendar-demo-2400.webp 2400w" sizes="(min-width: 1180px) 740px, (min-width: 1024px) 62vw, 100vw" alt="Sample Ember calendar with 34 migraine days, 18 other headache days, and 22 days of limited activity over 90 days." width="1600" height="1236" fetchpriority="high">
+            <a class="report-paper report-paper--flat report-paper--crop" href="../assets/v3/ember-sample-provider-report.pdf?v=2#page=2">
+              <img src="../assets/v3/report-calendar.png" alt="Sample Ember calendar with 34 migraine days, 18 other headache days, and 22 days of limited activity over 90 days." width="1750" height="1353" loading="lazy">
               <span class="marker" style="left:2.3%;top:18.6%" aria-hidden="true">1</span>
               <span class="marker" style="left:2.3%;top:29.4%" aria-hidden="true">2</span>
               <span class="marker" style="left:2.3%;top:39.4%" aria-hidden="true">3</span>
@@ -243,17 +242,20 @@
         <div class="rx-panel rx-panel--note" id="rx-note">
           <div class="rx-head">
             <h3 class="t-h3">You can paste the chart note into your EHR.</h3>
-            <p>The report opens with a short summary, then the chart note.</p>
+            <p>The calendar is on page two. The chart note starts on page three.</p>
           </div>
           <figure class="rx-visual note-fig">
             <div class="note" data-copylint="app" role="group" aria-label="Chart note excerpt">
-              <p class="nh">SHORT SUMMARY</p>
-              <p>In the last 90 days: 34 migraine, 18 other headache, 9 symptom, 29 clear, 22 impacted</p>
-              <p class="nh">PREVENTIVE TREATMENTS</p>
-              <p class="nb">Botox, since Jul 2026</p>
-              <p class="np">Before: 24 headache days/mo, 18 migraine, avg pain 7/10</p>
-              <p class="np">Now: 17 headache days/mo (30% fewer), 11 migraine (39% fewer), avg pain 4/10</p>
-              <p class="np">Last injection: Oct 5, 2026 (8 weeks ago)</p>
+              <p class="nh">HEADACHE LOG</p>
+              <p class="np">Sep 5 to Dec 3, 2026 (90 days)</p>
+              <p class="np">Tracking: High (90 of 90 days logged)</p>
+              <p class="np">- Migraine days: 34 (11/mo), 4 without head pain</p>
+              <p class="np">- Other headache days: 18 (6/mo)</p>
+              <p class="np">- Total headache days: 52 (17/mo)</p>
+              <p class="np">- Headache days that limited activity: 22 of 52</p>
+              <p class="np">- Pain: 38 mild, 10 moderate, 0 severe days; average 4/10</p>
+              <p class="np">- Symptom days (no pain, activity not limited): 9</p>
+              <p class="np">- Clear days: 29</p>
             </div>
           </figure>
         </div>
@@ -263,11 +265,11 @@
              stays at the site's sizes at every width. -->
         <div class="rx-panel rx-panel--treat" id="rx-treat">
           <div class="rx-head">
-            <h3 class="t-h3">The report shows migraine days before and after each preventive.</h3>
-            <p>In this sample, migraine days went from 18 to 11 a month after Botox.</p>
+            <h3 class="t-h3">Migraine days before and after a preventive</h3>
+            <p>The patient recalled 18 migraine days a month before Botox. The 90-day diary shows 11 per 30 days. One month into the diary, the patient started Emgality.</p>
           </div>
           <figure class="rx-visual">
-            <div class="tchart" data-draw data-copylint="app" role="img" aria-label="Treatment chart: migraine days went from 18 a month at baseline to 11 after Botox started in July 2026.">
+            <div class="tchart" data-draw data-copylint="app" role="img" aria-label="Recalled 18 migraine days a month before Botox. The diary shows 11 per 30 days, with overlapping preventives.">
               <p class="tchart-title" aria-hidden="true">Migraine days per month</p>
               <div class="tchart-plot" aria-hidden="true">
                 <svg viewBox="0 0 600 200">
@@ -282,22 +284,21 @@
                 <span class="tc-delta draw-after" style="--x:300;--y:84">−7</span>
               </div>
               <div class="tchart-marks" aria-hidden="true">
-                <span class="tc-mark" style="--x:150"><span class="tc-pill">Baseline</span></span>
-                <span class="tc-mark tc-mark--tick" style="--x:450"><span class="tc-pill tc-pill--botox">+ Botox</span><span class="tc-date">Jul 2026</span></span>
+                <span class="tc-mark" style="--x:150"><span class="tc-pill">Before Botox</span></span>
+                <span class="tc-mark tc-mark--tick" style="--x:450"><span class="tc-pill tc-pill--botox">Recent diary</span></span>
               </div>
             </div>
           </figure>
         </div>
 
-        <!-- Safety flags: the ACUTE MEDICATION USE rows match the sample report
-             PDF. The hemiplegic dates are sample migraine days from its calendar. -->
+        <!-- Separate safety example, not part of the report download. -->
         <div class="rx-panel rx-panel--safety" id="rx-safety">
           <div class="rx-head">
             <h3 class="t-h3">Flags appear only when they apply.</h3>
-            <p>Patients get the same warnings in the app.</p>
+            <p>This example of a safety flag is separate from the sample PDF.</p>
           </div>
           <figure class="rx-visual note-fig">
-            <div class="note note--safety" data-copylint="app" role="group" aria-label="Chart note excerpt: acute medication use and hemiplegic variant">
+            <div class="note note--safety" data-copylint="app" role="group" aria-label="Separate example of acute medication use and a hemiplegic variant">
               <p class="nh">ACUTE MEDICATION USE</p>
               <dl class="nrows">
                 <div><dt>ibuprofen</dt><dd><span class="nv">15 days</span> <span class="nm">(5/mo)</span></dd></div>
@@ -1523,7 +1524,7 @@
   });
 })();
 </script>
-<script src="../assets/v3/v3.js?v=7" defer></script>
+<script src="../assets/v3/v3.js?v=8" defer></script>
 <script defer src="/assets/traffic.js?v=1"></script>
 </body>
 </html>

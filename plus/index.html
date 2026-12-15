@@ -25,6 +25,8 @@
 <link rel="preload" as="font" type="font/woff2" href="../assets/v3/fonts/source-serif-4-latin.woff2" crossorigin>
 <link rel="stylesheet" href="../assets/v3/v3.css?v=12">
 <link rel="stylesheet" href="../assets/v3/pages/plus.css?v=7">
+<link rel="stylesheet" href="/assets/v3/pages/reader.css?v=1">
+<link rel="stylesheet" href="/assets/v3/pages/plus-overview.css?v=1">
 <link rel="canonical" href="https://embertracker.app/plus/" />
 <!-- FAQPage: the FAQ section below, word for word. Change them together. -->
 <script type="application/ld+json">
@@ -50,15 +52,15 @@
       "name": "How does the free trial work?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Every Plus feature is free for 14 days, and Ember reminds you 2 days before the trial ends if notifications are on. Cancel in App Store or Google Play settings before then and you pay nothing."
+        "text": "If you’re eligible, you’ll see the 14-day trial and your first billing date before you subscribe. The plan renews automatically unless you cancel in your store settings."
       }
     },
     {
       "@type": "Question",
-      "name": "Does Ember Plus predict migraines?",
+      "name": "How does Ember use my sleep data?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It flags days when your migraine risk looks higher. Ember finds patterns in your own records, such as shorter sleep or the weekday with most of your migraines, and tells you when today matches one, so you can plan around it."
+        "text": "Ember checks whether migraine days were more common after you slept less than usual. If they were, Ember can point that out on the Today screen after another short night."
       }
     },
     {
@@ -89,13 +91,12 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-
 <header class="nav" id="nav">
   <div class="wrap nav-inner">
-    <a class="brand" href="../" aria-label="Ember home"><img src="../assets/v3/orb-120.webp" alt="" width="30" height="30">Ember</a>
+    <a class="brand" href="/" aria-label="Ember home"><img src="/assets/v3/orb-120.webp" alt="" width="30" height="30">Ember</a>
     <nav class="nav-links" aria-label="Main">
-      <a class="nav-link hide-phone" href="./" aria-current="page">Ember Plus</a>
-      <a class="nav-link" href="../providers/">For providers</a>
+      <a class="nav-link hide-phone" href="#main" aria-current="page">Ember Plus</a>
+      <a class="nav-link" href="/providers/">For providers</a>
       <a class="btn btn--sm" data-get href="#download">Get Ember</a>
     </nav>
   </div>
@@ -103,26 +104,23 @@
 
 <main id="main">
 
-<!-- 1 Hero: the app's own Plus header (orb, "Ember Plus" with Plus in ember) -->
 <section class="sec plus-hero" aria-labelledby="plus-title">
   <div class="wrap plus-hero-in">
-    <div class="plus-orb rise" aria-hidden="true"><img src="../assets/v3/orb.webp" alt="" width="900" height="900"></div>
+    <div class="plus-orb rise" aria-hidden="true"><img src="/assets/v3/orb.webp" alt="" width="900" height="900"></div>
     <h1 class="t-display" id="plus-title">Ember <span class="tint">Plus</span></h1>
-    <p class="t-lead">Ember’s paid upgrade connects your migraine log with your health data and the weather.</p>
-    <div class="actions">
+    <p class="t-lead">We wanted the best migraine tracker out there to be free. <span>Plus is for anyone who wants to dig a little deeper.</span></p>
+    <p class="wh-cost">$7.99 a month or $59.99 a year <small>USD</small></p><div class="actions">
       <a class="btn btn--lg" data-get href="#download">Get Ember</a>
-      <a class="btn btn--lg btn--ghost" href="#pricing">See pricing</a>
-    </div>
+      <a class="btn btn--lg btn--ghost" href="#compare">Compare plans</a>
+    </div><p class="wh-included">You can track your migraines and bring your doctor a report without ever upgrading.</p><figure class="wh-proof"><img src="/assets/v3/card-pattern.webp" alt="An example of a pattern in the diary. Migraine days were more common after shorter sleep."><figcaption>Sample data</figcaption></figure>
   </div>
 </section>
 
-<!-- 2 Feature explorer: one feature on stage at a time (ARIA tabs).
-     Without JS every panel shows in order and the tab list stays hidden. -->
 <section class="sec fx-sec" id="features" aria-labelledby="features-title">
   <div class="wrap">
     <div class="center-head" data-reveal>
-      <p class="kicker k-weather">8 features</p>
-      <h2 class="t-h2" id="features-title">What comes with Ember Plus.</h2>
+
+      <h2 class="t-h2" id="features-title">What’s included</h2>
     </div>
 
     <div class="fx" data-fx>
@@ -151,7 +149,7 @@
       </div>
 
       <div class="fx-stage">
-        <!-- Pressure alerts -->
+
         <div class="fx-panel k-weather" role="tabpanel" id="fx-pressure" aria-labelledby="fx-t-pressure" tabindex="0">
           <div class="fx-copy">
             <h3 class="t-h3">Pressure alerts</h3>
@@ -160,7 +158,7 @@
           <div class="fx-obj">
             <figure class="press-comp">
               <div class="float-card float-card--notif press-notif" role="group" aria-label="Notification" data-copylint="app">
-                <img class="fc-icon" src="../assets/v3/orb-120.webp" alt="" width="32" height="32">
+                <img class="fc-icon" src="/assets/v3/orb-120.webp" alt="" width="32" height="32">
                 <span class="fc-meta"><span>Ember</span><span>now</span></span>
                 <b class="fc-title">Pressure drop ahead</b>
                 <span class="fc-body">This matches one of your Ember patterns. It starts Thu 4:00 PM.</span>
@@ -179,29 +177,27 @@
                   </svg>
                   <span class="press-mark" aria-hidden="true"></span>
                 </div>
-                <!-- copylint: the tick repeats the alert's start time on purpose -->
+
                 <div class="press-axis" aria-hidden="true" data-copylint="ignore"><span>Wed</span><span class="press-now">Thu 4:00 PM</span><span>Fri</span></div>
               </div>
             </figure>
           </div>
         </div>
 
-        <!-- Your patterns -->
         <div class="fx-panel k-patterns" role="tabpanel" id="fx-patterns" aria-labelledby="fx-t-patterns" tabindex="0">
           <div class="fx-copy">
             <h3 class="t-h3">Your patterns</h3>
-            <!-- The true set of pattern sources: sleep, activity and weather. -->
+
             <p>Ember compares your migraine days with your sleep, activity and the weather. Each one shows how many days it’s based on.</p>
           </div>
           <div class="fx-obj">
             <div class="app-card fx-pattern" data-copylint="app">
-              <p class="app-card-label"><img src="../assets/v3/orb-120.webp" alt="" width="20" height="20" loading="lazy">Your patterns</p>
+              <p class="app-card-label"><img src="/assets/v3/orb-120.webp" alt="" width="20" height="20" loading="lazy">Your patterns</p>
               <p class="app-card-headline">In your records, migraine days were more common after shorter sleep.</p>
             </div>
           </div>
         </div>
 
-        <!-- Ember Brief (shared .brief card, round 3 §R4) -->
         <div class="fx-panel k-mig" role="tabpanel" id="fx-brief" aria-labelledby="fx-t-brief" tabindex="0">
           <div class="fx-copy">
             <h3 class="t-h3">Ember Brief</h3>
@@ -234,12 +230,11 @@
           </div>
         </div>
 
-        <!-- Workouts: WorkoutHomeScreen goal card + WorkoutStarterCards MigraineDayCard -->
         <div class="fx-panel k-routines" role="tabpanel" id="fx-workouts" aria-labelledby="fx-t-workouts" tabindex="0">
           <div class="fx-copy">
             <h3 class="t-h3">Workouts</h3>
             <p>Log your sets and see what you did last time. On a migraine day, or the day after, you can go lighter or skip.</p>
-            <a class="tlink tlink--sm fx-more" href="workouts/">More about workouts</a>
+            <a class="tlink tlink--sm fx-more" href="/plus/workouts/">More about workouts</a>
           </div>
           <div class="fx-obj">
             <div class="wk" data-copylint="app" role="group" aria-label="Workouts screen">
@@ -257,7 +252,6 @@
           </div>
         </div>
 
-        <!-- Personal experiments: PersonalExperimentsScreen step 1 categories -->
         <div class="fx-panel k-exp" role="tabpanel" id="fx-experiments" aria-labelledby="fx-t-experiments" tabindex="0">
           <div class="fx-copy">
             <h3 class="t-h3">Personal experiments</h3>
@@ -273,18 +267,16 @@
           </div>
         </div>
 
-        <!-- Apple Health and Health Connect -->
         <div class="fx-panel k-health" role="tabpanel" id="fx-health" aria-labelledby="fx-t-health" tabindex="0">
           <div class="fx-copy">
             <h3 class="t-h3">Apple Health and Health Connect</h3>
             <p>Plus imports your sleep, steps, resting heart rate and HRV once you give permission.</p>
           </div>
           <div class="fx-obj fx-obj--crop">
-            <img class="fx-shot" src="../assets/v3/crop-health.webp" alt="Ember’s Connections screen with Apple Health connected." width="840" height="585" loading="lazy">
+            <img class="fx-shot" src="/assets/v3/crop-health.webp" alt="Ember’s Connections screen with Apple Health connected." width="840" height="585" loading="lazy">
           </div>
         </div>
 
-        <!-- Apple Watch -->
         <div class="fx-panel k-sleep" role="tabpanel" id="fx-watch" aria-labelledby="fx-t-watch" tabindex="0">
           <div class="fx-copy">
             <h3 class="t-h3">Apple Watch</h3>
@@ -292,20 +284,19 @@
           </div>
           <div class="fx-obj">
             <div class="watch-pair">
-              <span class="watch-face watch-face--back"><img src="../assets/v3/watch.webp" alt="Ember on Apple Watch with a Log your day button." width="416" height="496" loading="lazy"></span>
-              <span class="watch-face watch-face--front"><img src="../assets/v3/watch-entry.webp" alt="Ember on Apple Watch asking about head pain, with No pain and Mild as the first answers." width="416" height="496" loading="lazy"></span>
+              <span class="watch-face watch-face--back"><img src="/assets/v3/watch.webp" alt="Ember on Apple Watch with a Log your day button." width="416" height="496" loading="lazy"></span>
+              <span class="watch-face watch-face--front"><img src="/assets/v3/watch-entry.webp" alt="Ember on Apple Watch asking about head pain, with No pain and Mild as the first answers." width="416" height="496" loading="lazy"></span>
             </div>
           </div>
         </div>
 
-        <!-- Automatic backup -->
         <div class="fx-panel k-backup" role="tabpanel" id="fx-backup" aria-labelledby="fx-t-backup" tabindex="0">
           <div class="fx-copy">
             <h3 class="t-h3">Automatic backup</h3>
-            <p>Ember backs up your records automatically and <a class="ilink" href="../privacy/#backup">stores them encrypted</a> in Google Cloud. Your recovery key never reaches Ember’s server.</p>
+            <p>Ember backs up your records automatically and <a class="ilink" href="/privacy/#backup">stores them encrypted</a> in Google Cloud. Your recovery key never reaches Ember’s server.</p>
           </div>
           <div class="fx-obj">
-            <div class="fx-cardshot"><img src="../assets/v3/crop-backup.webp" alt="Ember’s Automatic backup screen showing Backed up 1 hour ago, with automatic backup turned on." width="840" height="585" loading="lazy"></div>
+            <div class="fx-cardshot"><img src="/assets/v3/crop-backup.webp" alt="Ember’s Automatic backup screen showing Backed up 1 hour ago, with automatic backup turned on." width="840" height="585" loading="lazy"></div>
           </div>
         </div>
       </div>
@@ -313,12 +304,11 @@
   </div>
 </section>
 
-<!-- 3 Free and Plus: one table, then the pricing band in the same card -->
 <section class="sec" id="compare" aria-labelledby="compare-title">
   <div class="wrap">
     <div class="center-head" data-reveal>
       <p class="kicker k-backup">Plans</p>
-      <h2 class="t-h2" id="compare-title">Compare free and Plus.</h2>
+      <h2 class="t-h2" id="compare-title">Compare free and Plus</h2>
       <p class="t-lead hide-phone">The free app includes daily logging and headache reports.</p>
     </div>
 
@@ -335,7 +325,7 @@
           <tr><th scope="row">Day classification</th><td><i class="ck ck--free"></i><span class="sr-only">Included</span></td><td class="cmp-plus"><i class="ck"></i><span class="sr-only">Included</span></td></tr>
           <tr><th scope="row">Calendar with period days</th><td><i class="ck ck--free"></i><span class="sr-only">Included</span></td><td class="cmp-plus"><i class="ck"></i><span class="sr-only">Included</span></td></tr>
           <tr><th scope="row">Treatment response and rebound heads-up</th><td><i class="ck ck--free"></i><span class="sr-only">Included</span></td><td class="cmp-plus"><i class="ck"></i><span class="sr-only">Included</span></td></tr>
-          <tr><th scope="row">Provider report and clinic connection</th><td><i class="ck ck--free"></i><span class="sr-only">Included</span></td><td class="cmp-plus"><i class="ck"></i><span class="sr-only">Included</span></td></tr>
+          <tr><th scope="row">Save or email your report</th><td><i class="ck ck--free"></i><span class="sr-only">Included</span></td><td class="cmp-plus"><i class="ck"></i><span class="sr-only">Included</span></td></tr>
           <tr><th scope="row">Migraine Buddy import</th><td><i class="ck ck--free"></i><span class="sr-only">Included</span></td><td class="cmp-plus"><i class="ck"></i><span class="sr-only">Included</span></td></tr>
           <tr><th scope="row">Backup</th><td><span class="cmp-word">Manual</span></td><td class="cmp-plus"><span class="cmp-word cmp-word--plus">Automatic</span></td></tr>
         </tbody>
@@ -346,7 +336,7 @@
           <tr><th scope="row">Workouts and personal experiments</th><td><i class="ck-no"></i><span class="sr-only">Not included</span></td><td class="cmp-plus"><i class="ck"></i><span class="sr-only">Included</span></td></tr>
           <tr><th scope="row">Apple Health and Health Connect</th><td><i class="ck-no"></i><span class="sr-only">Not included</span></td><td class="cmp-plus"><i class="ck"></i><span class="sr-only">Included</span></td></tr>
           <tr><th scope="row">Apple Watch <small>(iPhone)</small></th><td><i class="ck-no"></i><span class="sr-only">Not included</span></td><td class="cmp-plus"><i class="ck"></i><span class="sr-only">Included</span></td></tr>
-          <tr><th scope="row">Direct Send to your clinic</th><td><i class="ck-no"></i><span class="sr-only">Not included</span></td><td class="cmp-plus"><i class="ck"></i><span class="sr-only">Included</span></td></tr>
+          <tr><th scope="row">Direct Send to participating clinics, up to twice a month</th><td><i class="ck-no"></i><span class="sr-only">Not included</span></td><td class="cmp-plus"><i class="ck"></i><span class="sr-only">Included</span></td></tr>
         </tbody>
       </table>
 
@@ -363,7 +353,7 @@
           </div>
         </div>
         <div class="pb-terms">
-          <p class="pb-trial">New subscribers get 14 days free.</p>
+          <p class="pb-trial">Eligible subscribers can try Plus free for 14 days.</p>
           <p class="t-small">Plans renew until you cancel. Prices in USD.</p>
           <a class="btn" data-get href="#download">Get Ember</a>
         </div>
@@ -372,12 +362,11 @@
   </div>
 </section>
 
-<!-- 4 Questions -->
 <section class="sec sec--band" id="questions" aria-labelledby="q-title">
   <div class="wrap split-head">
     <div class="center-head" data-reveal>
       <p class="kicker k-sleep">Before you start</p>
-      <h2 class="t-h2 faq-title" id="q-title">Questions about Ember Plus.</h2>
+      <h2 class="t-h2 faq-title" id="q-title">Questions about Ember Plus</h2>
     </div>
   </div>
   <div class="wrap faq">
@@ -388,11 +377,11 @@
       </details>
       <details name="faq-plus">
         <summary>How does the free trial work?</summary>
-        <div class="faq-a"><p>Every Plus feature is free for 14 days, and Ember reminds you 2 days before the trial ends if notifications are on. Cancel in App Store or Google Play settings before then and you pay nothing.</p></div>
+        <div class="faq-a"><p>If you’re eligible, you’ll see the 14-day trial and your first billing date before you subscribe. The plan renews automatically unless you cancel in your store settings.</p></div>
       </details>
       <details name="faq-plus">
-        <summary>Does Ember Plus predict migraines?</summary>
-        <div class="faq-a"><p>It flags days when your migraine risk looks higher. Ember finds patterns in your own records, such as shorter sleep or the weekday with most of your migraines, and tells you when today matches one, so you can plan around it.</p></div>
+        <summary>How does Ember use my sleep data?</summary>
+        <div class="faq-a"><p>Ember checks whether migraine days were more common after you slept less than usual. If they were, Ember can point that out on the Today screen after another short night.</p></div>
       </details>
       <details name="faq-plus">
         <summary>Does Ember Plus work on Android?</summary>
@@ -406,13 +395,12 @@
   </div>
 </section>
 
-<!-- 5 Closing -->
 <section class="sec close" id="download" aria-labelledby="download-title">
   <div class="wrap">
-    <img class="close-orb" src="../assets/v3/orb-rays.webp" alt="" aria-hidden="true" width="1000" height="1000" loading="lazy">
-    <h2 class="t-h2-close" id="download-title">Get Ember on your phone.</h2>
+    <img class="close-orb" src="/assets/v3/orb-rays.webp" alt="" aria-hidden="true" width="1000" height="1000" loading="lazy">
+    <h2 class="t-h2-close" id="download-title">Get Ember on your phone</h2>
     <div class="badges" aria-label="Store links" role="group">
-      <a class="badge-apple" href="https://apps.apple.com/us/app/ember-migraine-tracker/id6762041852"><img src="../assets/v3/app-store-badge.svg" alt="Download on the App Store" width="132" height="44" loading="lazy"></a>
+      <a class="badge-apple" href="https://apps.apple.com/us/app/ember-migraine-tracker/id6762041852"><img src="/assets/v3/app-store-badge.svg" alt="Download on the App Store" width="132" height="44" loading="lazy"></a>
       <a class="badge-play" href="https://play.google.com/store/apps/details?id=com.cascadeheadache.ember"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="168" height="65" loading="lazy" onerror="this.parentElement.classList.add('nobadge')"><span class="nobadge-text">Get it on Google Play</span></a>
     </div>
   </div>
@@ -424,42 +412,42 @@
   <div class="wrap">
     <div class="foot-top">
       <div class="foot-id">
-        <a class="brand" href="../" aria-label="Ember home"><img src="../assets/v3/orb-120.webp" alt="" width="30" height="30" loading="lazy">Ember</a>
+        <a class="brand" href="/" aria-label="Ember home"><img src="/assets/v3/orb-120.webp" alt="" width="30" height="30" loading="lazy">Ember</a>
         <p class="foot-tagline">Migraine and headache tracker for iPhone and Android.</p>
       </div>
       <nav class="foot-groups" aria-label="Footer">
         <div class="foot-group">
           <p class="foot-label">Ember</p>
           <ul>
-            <li><a href="./" aria-current="page">Ember Plus</a></li>
-            <li><a href="../contact/">Contact</a></li>
-            <li><a href="../delete-account/">Delete account</a></li>
+            <li><a href="#main" aria-current="page">Ember Plus</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/delete-account/">Delete account</a></li>
           </ul>
         </div>
         <div class="foot-group">
           <p class="foot-label">Learn</p>
           <ul>
-            <li><a href="../migraine-day/">Migraine days</a></li>
-            <li><a href="../headache-diary/">Headache diary</a></li>
-            <li><a href="../midas/">MIDAS calculator</a></li>
+            <li><a href="/migraine-day/">Migraine days</a></li>
+            <li><a href="/headache-diary/">Headache diary</a></li>
+            <li><a href="/midas/">MIDAS calculator</a></li>
           </ul>
         </div>
         <div class="foot-group">
           <p class="foot-label">Providers</p>
           <ul>
-            <li><a href="../providers/">For providers</a></li>
-            <li><a href="../providers/join/">Add your clinic</a></li>
-            <li><a href="../provider-handoff/">Provider Handoff</a></li>
-            <li><a href="../references/">Clinical references</a></li>
+            <li><a href="/providers/">For providers</a></li>
+            <li><a href="/providers/join/">Add your clinic</a></li>
+            <li><a href="/provider-handoff/">Provider Handoff</a></li>
+            <li><a href="/references/">Clinical references</a></li>
           </ul>
         </div>
         <div class="foot-group">
           <p class="foot-label">Legal</p>
           <ul>
-            <li><a href="../privacy/">Privacy</a></li>
-            <li><a href="../consumer-health/">Consumer health privacy</a></li>
-            <li><a href="../terms/">Terms</a></li>
-            <li><a href="../providers/terms/">Clinic terms</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+            <li><a href="/consumer-health/">Consumer health privacy</a></li>
+            <li><a href="/terms/">Terms</a></li>
+            <li><a href="/providers/terms/">Clinic terms</a></li>
           </ul>
         </div>
       </nav>
@@ -471,9 +459,6 @@
   </div>
 </footer>
 
-<!-- Feature explorer (ARIA tabs). Runs before the deferred v3.js on purpose:
-     panels it hides are skipped by the reveal scan, and the Brief line draws
-     the first time its panel opens (EmberV3.reveal.play). -->
 <script>
 (() => {
   const fx = document.querySelector('[data-fx]');
@@ -505,6 +490,9 @@
     });
     current = i;
     if (!user) return;
+    if (location.hash !== '#'+panels[i].id) {
+      try {history.replaceState(history.state,'','#'+panels[i].id)} catch {}
+    }
     const p = panels[i];
     if (!reduce.matches) { void p.offsetWidth; p.classList.add('is-entering'); }
     reveal(tabs[i]);
@@ -528,11 +516,35 @@
   // A link to #fx-<feature> (e.g. from the home page) opens that feature instead.
   drawn.add(panels[0].querySelector('[data-draw]'));
   fx.classList.add('fx--js');
-  const start = panels.findIndex(p => '#' + p.id === location.hash);
-  select(Math.max(0, start), false);
+  function arrange() {
+    const mobileRow = list.scrollWidth > list.clientWidth+1;
+    const active=tabs[current];
+    if (active && mobileRow) {
+      const dx=active.getBoundingClientRect().left - list.getBoundingClientRect().left;
+      list.scrollTo({left:list.scrollLeft+dx-(list.clientWidth-active.offsetWidth)/2,behavior:'instant'});
+    }
+    const offset=wide.matches?0:Math.ceil(list.offsetHeight)+19;
+    fx.style.setProperty('--fx-extra',offset+'px');
+  }
+  function enter() {
+    const i=panels.findIndex(p=>location.hash==='#'+p.id);
+    if(i<0)return;
+    select(i,false);
+    arrange();
+    panels[i].scrollIntoView({block:'start',behavior:'instant'});
+  }
+  const start=panels.findIndex(p=>location.hash==='#'+p.id);
+  select(Math.max(0,start),false);
+  arrange();
+  if(start>=0)enter();
+  window.addEventListener('hashchange',enter);
+  window.addEventListener('resize',arrange,{passive:true});
+  document.fonts.ready.then(arrange);
+
 })();
 </script>
-<script src="../assets/v3/v3.js?v=7" defer></script>
+
+<script src="../assets/v3/v3.js?v=8" defer></script>
 <script defer src="/assets/traffic.js?v=1"></script>
 </body>
 </html>
