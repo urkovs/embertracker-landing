@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MIDAS score calculator | Ember Migraine Tracker</title>
-<meta name="description" content="Answer the 5 MIDAS questions about the last 3 months to see your migraine disability score and grade. Nothing you enter is saved or sent.">
+<title>MIDAS Calculator | Migraine Disability Assessment Score and Grade</title>
+<meta name="description" content="Calculate your MIDAS score from five questions about the past three months. See your disability grade and what it means. Your answers stay in this browser.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0a0a0a">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ember Migraine Tracker">
 <meta property="og:url" content="https://embertracker.app/midas/">
-<meta property="og:title" content="MIDAS score calculator">
-<meta property="og:description" content="Answer the 5 MIDAS questions about the last 3 months to see your migraine disability score and grade. Nothing you enter is saved or sent.">
+<meta property="og:title" content="MIDAS Calculator | Migraine Disability Assessment Score and Grade">
+<meta property="og:description" content="Calculate your MIDAS score from five questions about the past three months. See your disability grade and what it means. Your answers stay in this browser.">
 <meta property="og:image" content="https://embertracker.app/assets/v3/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Ember orb beside the line Migraine tracking, without the headache.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="MIDAS score calculator">
-<meta name="twitter:description" content="Answer the 5 MIDAS questions about the last 3 months to see your migraine disability score and grade. Nothing you enter is saved or sent.">
+<meta name="twitter:title" content="MIDAS Calculator | Migraine Disability Assessment Score and Grade">
+<meta name="twitter:description" content="Calculate your MIDAS score from five questions about the past three months. See your disability grade and what it means. Your answers stay in this browser.">
 <meta name="twitter:image" content="https://embertracker.app/assets/v3/og.png">
 <meta name="twitter:image:alt" content="The Ember orb beside the line Migraine tracking, without the headache.">
 <link rel="icon" type="image/png" href="../assets/v3/favicon.png">
@@ -34,7 +34,7 @@
   "@id": "https://embertracker.app/midas/#page",
   "url": "https://embertracker.app/midas/",
   "name": "MIDAS score calculator",
-  "description": "Answer the 5 MIDAS questions about the last 3 months to see your migraine disability score and grade. Nothing you enter is saved or sent.",
+  "description": "Calculate your MIDAS score from five questions about the past three months. See your disability grade and what it means. Your answers stay in this browser.",
   "inLanguage": "en",
   "isPartOf": {
     "@id": "https://embertracker.app/#website"
@@ -48,9 +48,10 @@
     "audienceType": "Patient"
   },
   "publisher": {
+    "@id": "https://embertracker.app/#publisher",
     "@type": "Organization",
     "name": "Cascade Headache, PLLC",
-    "url": "https://embertracker.app/"
+    "url": "https://cascadeheadache.com/"
   },
   "citation": "Stewart WF, Lipton RB, Dowson AJ, Sawyer J. Development and testing of the Migraine Disability Assessment (MIDAS) Questionnaire to assess headache-related disability. Neurology. 2001;56(suppl 1):S20-S28."
 }
@@ -83,7 +84,7 @@
   <div class="wrap">
     <p class="kicker k-ember">Migraine Disability Assessment</p>
     <h1 class="t-display" id="midas-title">MIDAS score calculator</h1>
-    <p class="t-lead">5 questions on how headaches affected you over the last 3 months. About 2 minutes.</p>
+    <p class="t-lead">Five questions about what you missed because of headaches. About 2 minutes.</p>
   </div>
 </section>
 
@@ -160,7 +161,8 @@
   <div class="wrap">
     <div class="center-head" data-reveal>
       <p class="kicker k-ember">Grades</p>
-      <h2 class="t-h2" id="midas-grades-title">What your score means.</h2>
+      <h2 class="t-h2" id="midas-grades-title">What your MIDAS score means.</h2>
+      <p class="t-body">Add the five answers. If you missed work and a family dinner on the same day, that day counts in both answers.</p>
     </div>
     <dl class="grades" data-reveal>
       <div class="grade" data-grade-row="I"><dt><span class="grade-name">Grade I</span><span class="grade-range"><span class="sr-only">Score </span>0&ndash;5</span></dt><dd>Little or no disability</dd></div>
@@ -168,7 +170,7 @@
       <div class="grade" data-grade-row="III"><dt><span class="grade-name">Grade III</span><span class="grade-range"><span class="sr-only">Score </span>11&ndash;20</span></dt><dd>Moderate disability</dd></div>
       <div class="grade" data-grade-row="IV"><dt><span class="grade-name">Grade IV</span><span class="grade-range"><span class="sr-only">Score </span>21+</span></dt><dd>Severe disability</dd></div>
     </dl>
-    <p class="t-small grades-note">Your score adds up your 5 answers.</p>
+    <p class="t-small grades-note">For a daily record between visits, <a href="../headache-diary/">print a headache diary</a>.</p>
   </div>
 </section>
 

@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ember Migraine Tracker - Free migraine and headache diary app</title>
-<meta name="description" content="A free migraine and headache tracker for iPhone and Android, made by a headache specialist. Log a day in 10 to 20 seconds and bring your provider a report.">
+<title>Ember Migraine Tracker | Free Headache Diary App</title>
+<meta name="description" content="Ember is a free migraine tracker for iPhone and Android. Keep a headache diary, count migraine days and share a PDF report with your provider.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0a0a0a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ember Migraine Tracker">
 <meta property="og:url" content="https://embertracker.app/">
-<meta property="og:title" content="Ember Migraine Tracker">
-<meta property="og:description" content="A free migraine and headache tracker for iPhone and Android, made by a headache specialist. Log a day in 10 to 20 seconds and bring your provider a report.">
+<meta property="og:title" content="Ember Migraine Tracker | Free Headache Diary App">
+<meta property="og:description" content="Ember is a free migraine tracker for iPhone and Android. Keep a headache diary, count migraine days and share a PDF report with your provider.">
 <meta property="og:image" content="https://embertracker.app/assets/v3/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Ember orb beside the line Migraine tracking, without the headache.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Ember Migraine Tracker">
-<meta name="twitter:description" content="A free migraine and headache tracker for iPhone and Android, made by a headache specialist. Log a day in 10 to 20 seconds and bring your provider a report.">
+<meta name="twitter:title" content="Ember Migraine Tracker | Free Headache Diary App">
+<meta name="twitter:description" content="Ember is a free migraine tracker for iPhone and Android. Keep a headache diary, count migraine days and share a PDF report with your provider.">
 <meta name="twitter:image" content="https://embertracker.app/assets/v3/og.png">
 <meta name="twitter:image:alt" content="The Ember orb beside the line Migraine tracking, without the headache.">
 <link rel="icon" type="image/png" href="assets/v3/favicon.png">
@@ -48,14 +48,15 @@
       "@type": "Organization",
       "@id": "https://embertracker.app/#publisher",
       "name": "Cascade Headache, PLLC",
-      "url": "https://embertracker.app/"
+      "url": "https://cascadeheadache.com/",
+      "sameAs": "https://cascadeheadache.com/#business"
     },
     {
       "@type": "MobileApplication",
       "@id": "https://embertracker.app/#app",
       "name": "Ember Migraine Tracker",
       "url": "https://embertracker.app/",
-      "description": "A free migraine and headache tracker for iPhone and Android, made by a headache specialist. Log a day in 10 to 20 seconds and bring your provider a report.",
+      "description": "Ember is a free migraine tracker for iPhone and Android. Keep a headache diary, count migraine days and share a PDF report with your provider.",
       "image": "https://embertracker.app/assets/v3/og.png",
       "screenshot": "https://embertracker.app/assets/v3/today-demo.jpg",
       "operatingSystem": "iOS, Android",
@@ -76,7 +77,22 @@
       },
       "publisher": {
         "@id": "https://embertracker.app/#publisher"
-      }
+      },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://embertracker.app/#page",
+      "url": "https://embertracker.app/",
+      "name": "Ember Migraine Tracker | Free Headache Diary App",
+      "description": "Ember is a free migraine tracker for iPhone and Android. Keep a headache diary, count migraine days and share a PDF report with your provider.",
+      "isPartOf": {
+        "@id": "https://embertracker.app/#website"
+      },
+      "mainEntity": {
+        "@id": "https://embertracker.app/#app"
+      },
+      "inLanguage": "en"
     }
   ]
 }
@@ -112,7 +128,7 @@
 <section class="hero" data-hero aria-labelledby="hero-title">
   <div class="wrap hero-copy">
     <h1 class="t-hero" id="hero-title">Migraine tracking,<br>without the headache.</h1>
-    <p class="t-lead">Log how you feel in a few seconds a day. Ember counts your migraine days and makes a report for your provider. It’s free.</p>
+    <p class="t-lead">Ember is a free migraine tracker for iPhone and Android. Log how you feel each day and bring the report to your next visit.</p>
     <div class="badges" aria-label="Store links" role="group">
       <a class="badge-apple" href="https://apps.apple.com/us/app/ember-migraine-tracker/id6762041852"><img src="assets/v3/app-store-badge.svg" alt="Download on the App Store" width="132" height="44"></a>
       <a class="badge-play" href="https://play.google.com/store/apps/details?id=com.cascadeheadache.ember"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="168" height="65" onerror="this.parentElement.classList.add('nobadge')"><span class="nobadge-text">Get it on Google Play</span></a>
@@ -136,8 +152,8 @@
   <div class="wrap">
     <div class="center-head" data-reveal>
       <p class="kicker k-mig">Try it</p>
-      <h2 class="t-h2" id="classify-title">Ember tells you which days were migraine days.</h2>
-      <p class="t-lead">Pick a few symptoms and see what kind of day it was.</p>
+      <h2 class="t-h2" id="classify-title">What counts as a migraine day?</h2>
+      <p class="t-lead">Try a sample entry to see how Ember counts it.</p>
     </div>
     <div class="try" data-try data-reveal role="group" aria-label="Try a day">
       <div class="try-row" data-group="pain" role="group" aria-labelledby="try-pain">
@@ -175,7 +191,7 @@
         <ul class="try-feats" data-r-feats><li>Nausea</li><li>Neck pain</li></ul>
       </div>
     </div>
-    <p class="classify-note">Ember follows set rules based on the criteria headache specialists use. It doesn’t use AI to decide.</p>
+    <p class="classify-note">Ember follows set rules based on the criteria headache specialists use. It doesn’t use AI to decide. <a class="tlink tlink--sm" href="migraine-day/">See how Ember counts days</a></p>
   </div>
 </section>
 
@@ -184,8 +200,8 @@
   <div class="wrap">
     <div class="center-head" data-reveal>
       <p class="kicker k-exp">Your calendar</p>
-      <h2 class="t-h2" id="month-title">Ember counts your migraine days.</h2>
-      <p class="t-lead hide-phone">You’ll have the number when your provider asks.</p>
+      <h2 class="t-h2" id="month-title">Your migraine calendar</h2>
+      <p class="t-lead hide-phone">In this example, May had 13 migraine days and 7 other headache days.</p>
     </div>
     <div class="month-comp has-glow" data-reveal>
       <div class="glow glow--violet" aria-hidden="true"></div>
@@ -210,8 +226,8 @@
       </div>
     </div>
     <div class="month-caps">
-      <p class="period-key"><span class="period-swatch" aria-hidden="true"></span>Shaded days are period days.</p>
-      <p class="month-note"><span class="tint k-pink">Menstrual tracking</span> helps illuminate any potential relationship between your hormones and migraine attacks.</p>
+      <p class="period-key"><span class="period-swatch" aria-hidden="true"></span>The shaded dates mark a period.</p>
+      <p class="month-note">Log your period to see when migraine days fall in your cycle.</p>
     </div>
   </div>
 </section>
@@ -221,7 +237,7 @@
   <div class="wrap">
     <div class="center-head" data-reveal>
       <p class="kicker k-ember">Your daily log</p>
-      <h2 class="t-h2" id="features-title">What else you can track.</h2>
+      <h2 class="t-h2" id="features-title">What else can you track?</h2>
     </div>
     <div class="grid-4" data-reveal-group>
       <article class="tour-card k-ember">
@@ -338,18 +354,19 @@
   <div class="wrap split-head">
     <div class="center-head" data-reveal>
       <p class="kicker k-sky">For your provider</p>
-      <h2 class="t-h2" id="report-title">A headache report for your next visit.</h2>
+      <h2 class="t-h2" id="report-title">Your headache report</h2>
     </div>
   </div>
   <div class="wrap split split--mirror split--wide">
     <div class="split-copy report-copy" data-reveal>
-      <p class="t-lead">Bring up to 90 days of headache history, so you don’t have to remember it all. Your provider can read it in about a minute.</p>
+      <p class="t-lead">Your provider can review up to 90 days of headache history in about a minute.</p>
       <ol class="send-steps hide-phone">
         <li><span class="send-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg></span><span class="send-text"><b>Check it on your phone</b><span>You decide what gets sent and when.</span></span></li>
         <li><span class="send-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10.5 13.5"/><path d="M21 3 14.5 21l-4-7.5L3 9.5 21 3Z"/></svg></span><span class="send-text"><b>Email it before your visit</b><span>Or save the PDF and bring it with you.</span></span></li>
       </ol>
       <div class="report-links">
         <a class="tlink" href="assets/v3/ember-sample-provider-report.pdf">See a sample report (PDF)</a>
+        <a class="tlink" href="headache-diary/">Prefer paper? Print a headache diary</a>
       </div>
     </div>
     <div class="split-object">
@@ -369,7 +386,7 @@
    <div class="plus-panel">
     <div class="center-head" data-reveal>
       <p class="kicker k-patterns">Ember Plus</p>
-      <h2 class="t-h2" id="plus-title">What you get with Ember Plus.</h2>
+      <h2 class="t-h2" id="plus-title">Ember Plus</h2>
       <p class="t-lead">Tracking and reports are free. The paid upgrade connects your migraine log with your health data and the weather.</p>
     </div>
     <div class="plus-split">
@@ -420,7 +437,7 @@
       <div>
         <p class="kicker k-backup">Privacy</p>
         <h2 class="strip-title" id="privacy-title">Your headache log is stored on your phone.</h2>
-        <p class="strip-text">We don’t sell health data or use it for ads.</p>
+        <p class="strip-text">Cascade Headache, PLLC makes Ember. We don’t sell health data or use it for ads.</p>
       </div>
       <a class="tlink" href="privacy/">How Ember handles data</a>
     </div>
@@ -432,7 +449,7 @@
   <div class="wrap">
     <img class="close-orb" data-orb-end src="assets/v3/orb-rays.webp" alt="" aria-hidden="true" width="1000" height="1000" loading="lazy">
     <h2 class="t-h2-close" id="get-title">Start your headache log.</h2>
-    <p class="t-lead">We promise your provider will be impressed.</p>
+    <p class="t-lead">Free on iPhone and Android.</p>
     <div class="badges" aria-label="Store links" role="group">
       <a class="badge-apple" href="https://apps.apple.com/us/app/ember-migraine-tracker/id6762041852"><img src="assets/v3/app-store-badge.svg" alt="Download on the App Store" width="132" height="44" loading="lazy"></a>
       <a class="badge-play" href="https://play.google.com/store/apps/details?id=com.cascadeheadache.ember"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="168" height="65" loading="lazy" onerror="this.parentElement.classList.add('nobadge')"><span class="nobadge-text">Get it on Google Play</span></a>
@@ -505,5 +522,6 @@
 </div>
 
 <script src="assets/v3/v3.js?v=7" defer></script>
+<script defer src="/assets/traffic.js?v=1"></script>
 </body>
 </html>

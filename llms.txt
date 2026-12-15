@@ -2,7 +2,7 @@
 
 > A free migraine and headache tracker for iPhone and Android, made by a headache specialist. Log a day in 10 to 20 seconds and bring your provider a report.
 
-Every classification follows fixed rules built on ICHD-3 criteria. No AI guesses, no black box.
+Cascade Headache, PLLC owns and operates Ember. Ember follows set rules based on the criteria headache specialists use. It doesn’t use AI to decide.
 
 Ember helps you track and organize what you experience. It doesn’t diagnose, and it isn’t a substitute for care from your provider.
 
@@ -13,17 +13,17 @@ Ember helps you track and organize what you experience. It doesn’t diagnose, a
 
 ## Learn
 
-- [What counts as a migraine day?](https://embertracker.app/migraine-day/): In Ember, a migraine day is a day with head pain and 2 or more migraine features, or symptoms that limit your day. Try the rules on your own day.
-- [Printable headache diary](https://embertracker.app/headache-diary/): A free one-page headache diary to print, made by a headache specialist. Track a month and bring your provider the counts they ask for.
-- [MIDAS score calculator](https://embertracker.app/midas/): Answer the 5 MIDAS questions about the last 3 months to see your migraine disability score and grade. Nothing you enter is saved or sent.
+- [What counts as a migraine day?](https://embertracker.app/migraine-day/): One attack can span two calendar days. See how Ember counts each day, including days with mild pain or symptoms that improve after treatment.
+- [Printable headache diary](https://embertracker.app/headache-diary/): Print one page for the month. Record headache days, migraine symptoms and the medicine you took. The PDF opens without an account.
+- [MIDAS score calculator](https://embertracker.app/midas/): Calculate your MIDAS score from five questions about the past three months. See your disability grade and what it means. Your answers stay in this browser.
 
 ## Ember
 
-- [Home](https://embertracker.app/): Migraine tracking, without the headache.
+- [Home](https://embertracker.app/): Ember is a free migraine tracker for iPhone and Android. Keep a headache diary, count migraine days and share a PDF report with your provider.
 - [Ember Plus](https://embertracker.app/plus/): Ember Plus compares your migraine days with sleep and weather, and adds Apple Watch logging and encrypted backup. $7.99 monthly or $59.99 annually.
 - [Ember Plus workouts](https://embertracker.app/plus/workouts/): Log your sets in Ember Plus, see what you did last time and get a suggested next weight. On a migraine day, go lighter or skip.
 - [Contact](https://embertracker.app/contact/): Write to the Ember team about the app or setting up a clinic. We reply by email.
-- [Delete your account](https://embertracker.app/delete-account/): How to delete your Ember account and the data tied to it, in the app or by email.
+- [Delete your account](https://embertracker.app/delete-account/): Delete your Ember account in the app or request deletion by email. See what happens to entries on your phone, encrypted backups and reports you’ve shared.
 
 ## Providers
 
@@ -34,7 +34,7 @@ Ember helps you track and organize what you experience. It doesn’t diagnose, a
 
 ## Legal
 
-- [Privacy policy](https://embertracker.app/privacy/): How Ember handles your information. The free app keeps your headache log on your phone, and we don’t sell health data or use it for ads.
+- [Privacy policy](https://embertracker.app/privacy/): Cascade Headache, PLLC operates Ember. Read how your headache log is stored, what happens when you share a report and how to delete your account.
 - [Consumer health data privacy notice](https://embertracker.app/consumer-health/): Ember’s consumer health data privacy notice under Washington’s My Health My Data Act.
 - [Terms of service](https://embertracker.app/terms/): The terms of service for using Ember, the migraine and headache tracker from Cascade Headache, PLLC.
 - [Clinic terms](https://embertracker.app/providers/terms/): Terms for clinics using Ember Direct Send, including free clinic setup, report delivery and how to remove a clinic listing.
