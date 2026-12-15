@@ -42,4 +42,4 @@ Ember helps you track and organize what you experience. It doesn’t diagnose, a
 ## Optional
 
 - [Printable headache diary (PDF)](https://embertracker.app/headache-diary/ember-headache-diary.pdf)
-- [Sample provider report (PDF)](https://embertracker.app/assets/v3/ember-sample-provider-report.pdf)
+- [Sample provider report (PDF)](https://embertracker.app/assets/v3/ember-sample-provider-report.pdf?v=3)

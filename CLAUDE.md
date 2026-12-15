@@ -79,9 +79,12 @@ original round-2 spec. Check `git status`/`git log` for anything newer.
   Moderate and Severe count as impacted; Mild counts as a migraine feature only
   with head pain. The homepage and `/migraine-day/` classifiers and the
   `/providers/` impact list follow this.
-- The sample report compares 18 recalled migraine days a month before Botox
-  with 11 per 30 days in the recent diary. Two preventives overlapped.
-  The safety flag on the provider page is a separate example.
+- The fictional report shows 30 migraine days per 30 days before treatment,
+  15 on Botox alone and 6 on Botox plus Emgality. Each window spans 90 days.
+  Activity-limited days per 30 days are 20, 10 and 3 (rounded). The recent
+  calendar has 86 of 90 days logged from Sep 2 to Nov 30, 2026, with 18
+  migraine days, 6 other headache days and 8 days with limited activity.
+  Four days are unknown. The safety flag is a separate example.
 - Homepage H1 is Sam's: "Migraine tracking, without the headache." Do not
   rewrite it (a Sept 2026 replacement was rejected and reverted).
 - Do not invent clinical or demo-data details (sample adverse effects, med
@@ -241,11 +244,11 @@ explicit pivot from Sam, not drift to correct back.
   demo banner erased in post (see REDESIGN-BRIEF.md). Source PNGs live at
   `~/Code/headache-tracker-final/screenshots/`; always rebuild from source,
   not from the scaled JPEGs.
-- `assets/report-full.jpg` + `report-crop-*.jpg` — renders of the real
-  calendar-PDF export, provider name erased in post. `sample-calendar.pdf`
-  is the downloadable sample (raster rebuild; swap in a vector re-export
-  with a generic provider name if Sam produces one). Regenerate renders via
-  `qlmanage -t -s 2400` + ffmpeg crops.
+- Keep old report URLs working. The two `sample-calendar.pdf` files (under
+  `assets/` and `v2/assets/`) and `assets/v3/ember-report.pdf` mirror the
+  full sample PDF. The legacy calendar images come from page two. The creator
+  kit uses a fictional, date-only excerpt from page one. Keep medicine names
+  out of its preview, download and copy inside `ember-creator-kit.zip`.
 - `assets/daily-entry-flow-v2.mp4` (+ `-poster.jpg`) — simulator recording,
   top region cropped (status bar + banner), trimmed to 17.9s; past that the
   Logged! screen renders a broken orb in the simulator. A physical-phone

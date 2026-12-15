@@ -24,7 +24,7 @@
 <link rel="icon" type="image/png" href="../assets/v3/favicon.png">
 <link rel="preload" as="font" type="font/woff2" href="../assets/v3/fonts/source-serif-4-latin.woff2" crossorigin>
 <link rel="stylesheet" href="../assets/v3/v3.css?v=12">
-<link rel="stylesheet" href="../assets/v3/pages/providers.css?v=20">
+<link rel="stylesheet" href="../assets/v3/pages/providers.css?v=21">
 <link rel="canonical" href="https://embertracker.app/providers/" />
 <!-- FAQPage: the FAQ section below, word for word. Change them together. -->
 <script type="application/ld+json">
@@ -120,7 +120,7 @@
       <p class="t-lead">Ember is a free migraine diary made by a practicing headache specialist.<span class="hide-phone"> Your patients log each day and send you a calendar and a chart note before the visit.</span></p>
       <div class="actions">
         <a class="btn" href="join/">Add your clinic for free</a>
-        <a class="btn btn--ghost" href="../assets/v3/ember-sample-provider-report.pdf?v=2">See a sample report</a>
+        <a class="btn btn--ghost" href="../assets/v3/ember-sample-provider-report.pdf?v=3">See a sample report</a>
       </div>
     </div>
 
@@ -154,7 +154,7 @@
       </li>
       <li class="pflow-step">
         <div class="pflow-vis pflow-vis--paper" aria-hidden="true">
-          <div class="pflow-paper"><img src="../assets/v3/report-calendar.png" alt="" width="1750" height="1353" decoding="async"></div>
+          <div class="pflow-paper"><img src="../assets/v3/report-calendar.png?v=3" alt="" width="1750" height="1353" decoding="async"></div>
         </div>
         <p class="pflow-cap"><span class="pflow-n">3</span>They send you the report before the visit.</p>
       </li>
@@ -220,72 +220,72 @@
           </div>
           <figure class="rx-visual report has-glow">
             <div class="glow" aria-hidden="true"></div>
-            <a class="report-paper report-paper--flat report-paper--crop" href="../assets/v3/ember-sample-provider-report.pdf?v=2#page=2">
-              <img src="../assets/v3/report-calendar.png" alt="Sample Ember calendar with 34 migraine days, 18 other headache days, and 22 days of limited activity over 90 days." width="1750" height="1353" loading="lazy">
-              <span class="marker" style="left:2.3%;top:18.6%" aria-hidden="true">1</span>
-              <span class="marker" style="left:2.3%;top:29.4%" aria-hidden="true">2</span>
-              <span class="marker" style="left:2.3%;top:39.4%" aria-hidden="true">3</span>
-              <span class="marker" style="left:97.7%;top:83%" aria-hidden="true">4</span>
+            <a class="report-paper report-paper--flat report-paper--crop" href="../assets/v3/ember-sample-provider-report.pdf?v=3#page=2">
+              <img src="../assets/v3/report-calendar.png?v=3" alt="In 90 days, the patient logged 18 migraine days, 6 other headache days and 8 days with limited activity. Four days were unlogged." width="1750" height="1353" loading="lazy">
+              <span class="marker" style="left:2.3%;top:19.5%" aria-hidden="true">1</span>
+              <span class="marker" style="left:2.3%;top:34.6%" aria-hidden="true">2</span>
+              <span class="marker" style="left:2.3%;top:46.2%" aria-hidden="true">3</span>
+              <span class="marker" style="left:97.7%;top:87.3%" aria-hidden="true">4</span>
             </a>
           </figure>
           <div class="rx-more">
             <ol class="marker-legend">
-              <li><span class="marker marker--inline" aria-hidden="true">1</span><b>Totals</b><span>Migraine, headache, impacted and clear days.</span></li>
-              <li><span class="marker marker--inline" aria-hidden="true">2</span><b>Each day</b><span>Day type, impact, period and acute medication.</span></li>
-              <li><span class="marker marker--inline" aria-hidden="true">3</span><b>Treatments</b><span>Injection and device days, marked on the date.</span></li>
+              <li><span class="marker marker--inline" aria-hidden="true">1</span><b>Totals</b><span>Day counts, including days the patient didn’t log.</span></li>
+              <li><span class="marker marker--inline" aria-hidden="true">2</span><b>Each day</b><span>Day type, pain, impact and acute medication.</span></li>
+              <li><span class="marker marker--inline" aria-hidden="true">3</span><b>Treatments</b><span>Injection dates appear above the day numbers.</span></li>
               <li><span class="marker marker--inline" aria-hidden="true">4</span><b>Medications</b><span>How many days each one was taken.</span></li>
             </ol>
           </div>
         </div>
 
-        <!-- Excerpt from the bundled demo report, rendered by Ember's report builders. -->
+        <!-- Verbatim excerpt from page three of the sample PDF. -->
         <div class="rx-panel rx-panel--note" id="rx-note">
           <div class="rx-head">
             <h3 class="t-h3">You can paste the chart note into your EHR.</h3>
-            <p>The calendar is on page two. The chart note starts on page three.</p>
+            <p>In the sample report, the calendar is on page two and the chart note is on page three.</p>
           </div>
           <figure class="rx-visual note-fig">
             <div class="note" data-copylint="app" role="group" aria-label="Chart note excerpt">
               <p class="nh">HEADACHE LOG</p>
-              <p class="np">Sep 5 to Dec 3, 2026 (90 days)</p>
-              <p class="np">Tracking: High (90 of 90 days logged)</p>
-              <p class="np">- Migraine days: 34 (11/mo), 4 without head pain</p>
-              <p class="np">- Other headache days: 18 (6/mo)</p>
-              <p class="np">- Total headache days: 52 (17/mo)</p>
-              <p class="np">- Headache days that limited activity: 22 of 52</p>
-              <p class="np">- Pain: 38 mild, 10 moderate, 0 severe days; average 4/10</p>
-              <p class="np">- Symptom days (no pain, activity not limited): 9</p>
-              <p class="np">- Clear days: 29</p>
+              <p class="np">Sep 2 to Nov 30, 2026 (90 days)</p>
+              <p class="np">Tracking: High (86 of 90 days logged)</p>
+              <p class="np">- Migraine days: 18 (6/mo)</p>
+              <p class="np">- Other headache days: 6 (2/mo)</p>
+              <p class="np">- Total headache days: 24 (8/mo)</p>
+              <p class="np">- Headache days that limited activity: 8 of 24</p>
+              <p class="np">- Pain: 6 mild, 18 moderate, 0 severe days; estimated average 5/10</p>
+              <p class="np">- Symptom days (no pain, activity not limited): 5</p>
+              <p class="np">- Clear days: 57</p>
             </div>
           </figure>
         </div>
 
-        <!-- Treatment response: the app's treatment chart (ClinicalDataScreen
-             TreatmentChart), redrawn as vector with HTML labels so the text
-             stays at the site's sizes at every width. -->
+        <!-- Same three 90-day windows as the overview on page one. -->
         <div class="rx-panel rx-panel--treat" id="rx-treat">
           <div class="rx-head">
-            <h3 class="t-h3">Migraine days before and after a preventive</h3>
-            <p>The patient recalled 18 migraine days a month before Botox. The 90-day diary shows 11 per 30 days. One month into the diary, the patient started Emgality.</p>
+            <h3 class="t-h3">Migraine days before and after treatment</h3>
+            <p>Each point covers 90 days in the sample diary. The patient logged 86 of the last 90 days.</p>
           </div>
           <figure class="rx-visual">
-            <div class="tchart" data-draw data-copylint="app" role="img" aria-label="Recalled 18 migraine days a month before Botox. The diary shows 11 per 30 days, with overlapping preventives.">
-              <p class="tchart-title" aria-hidden="true">Migraine days per month</p>
+            <div class="tchart" data-draw role="img" aria-label="The sample diary shows 30 migraine days per 30 days before treatment, 15 on Botox alone and 6 after adding Emgality.">
+              <p class="tchart-title" aria-hidden="true">Migraine days per 30 days</p>
               <div class="tchart-plot" aria-hidden="true">
                 <svg viewBox="0 0 600 200">
-                  <line class="tc-base" x1="30" y1="200" x2="570" y2="200"/>
-                  <path class="tc-area draw-fill" d="M150 200V56L450 112V200Z"/>
-                  <path class="tc-line draw" pathLength="1" d="M150 56L450 112"/>
+                  <line class="tc-base" x1="10" y1="200" x2="590" y2="200"/>
+                  <path class="tc-area draw-fill" d="M100 200V20L300 110L500 164V200Z"/>
+                  <path class="tc-line draw" pathLength="1" d="M100 20L300 110L500 164"/>
                 </svg>
-                <span class="tc-dot tc-dot--open" style="--x:150;--y:56"></span>
-                <span class="tc-dot tc-dot--end draw-after" style="--x:450;--y:112"></span>
-                <span class="tc-val" style="--x:150;--y:56">18</span>
-                <span class="tc-val tc-val--mig draw-after" style="--x:450;--y:112">11</span>
-                <span class="tc-delta draw-after" style="--x:300;--y:84">−7</span>
+                <span class="tc-dot tc-dot--open" style="--x:100;--y:20"></span>
+                <span class="tc-dot tc-dot--open draw-after" style="--x:300;--y:110"></span>
+                <span class="tc-dot tc-dot--end draw-after" style="--x:500;--y:164"></span>
+                <span class="tc-val" style="--x:100;--y:20">30</span>
+                <span class="tc-val tc-val--mig draw-after" style="--x:300;--y:110">15</span>
+                <span class="tc-val tc-val--mig draw-after" style="--x:500;--y:164">6</span>
               </div>
-              <div class="tchart-marks" aria-hidden="true">
-                <span class="tc-mark" style="--x:150"><span class="tc-pill">Before Botox</span></span>
-                <span class="tc-mark tc-mark--tick" style="--x:450"><span class="tc-pill tc-pill--botox">Recent diary</span></span>
+              <div class="tc-stages" aria-hidden="true">
+                <span>Before treatment</span>
+                <span>Botox alone</span>
+                <span>Botox + Emgality</span>
               </div>
             </div>
           </figure>
@@ -1172,21 +1172,19 @@
   </div>
 </section>
 
-<!-- 3 Impact days. Same patient as the report explorer: baseline 18 a month,
-     last 90 days 11 migraine days and 7 impacted days a month (chart note
-     rows "Migraine days" and "Impacted days"). Impact levels and their
-     sublabels are the app's (dailyEntry/selectors.tsx buildFuncOptions). -->
+<!-- Same fictional diary as the PDF. Migraine days: 90, 45, 18.
+     Activity-limited days: 60, 30, 8. Each window spans 90 days.
+     As on page one, divide by three and round for days per 30. -->
 <section class="sec" id="impact" aria-labelledby="impact-title">
   <div class="wrap split-head">
     <div class="center-head" data-reveal>
       <p class="kicker k-impact">Impact days</p>
-      <h2 class="t-h2" id="impact-title">How often migraine limited their day.</h2>
+      <h2 class="t-h2" id="impact-title">How often headaches limited daily activities.</h2>
     </div>
   </div>
   <div class="wrap split impact-split">
     <div class="split-copy" data-reveal>
-      <p class="t-h3">Ember gets it.</p>
-      <p class="t-lead">A migraine-day count alone doesn’t show how much a patient is missing. Impact days give you the data to choose treatment and to go to bat for your patients when they need you.</p>
+      <p class="t-lead">In this sample, headaches limited the patient’s activities on 8 of 24 headache days.</p>
       <div class="levels-block">
         <p class="t-line">Patients rate each day’s impact. Moderate and severe days count as impacted.</p>
         <ul class="levels" data-copylint="app">
@@ -1199,30 +1197,36 @@
     </div>
     <div class="split-object">
       <figure class="ichart" data-draw data-reveal>
-        <div class="ichart-card" role="img" aria-label="Per month: migraine days went from 18 at baseline to 11 in the last 90 days, a 39% drop. Impacted days went from 18 to 7, a 61% drop.">
-          <p class="tchart-title" aria-hidden="true">Days per month</p>
+        <div class="ichart-card" role="img" aria-label="Sample diary. Before treatment, on Botox alone and on Botox plus Emgality, migraine days per 30 days were 30, 15 and 6. Days with limited activity were 20, 10 and 3, rounded to whole days.">
+          <p class="tchart-title" aria-hidden="true">Sample diary · Days per 30 days, rounded</p>
           <div class="tchart-plot ichart-plot" aria-hidden="true">
             <svg viewBox="0 0 600 260">
-              <line class="tc-base" x1="30" y1="250" x2="570" y2="250"/>
-              <path class="ic-gap draw-fill" d="M110 61L450 134.5V176.5Z"/>
-              <path class="tc-line draw" pathLength="1" d="M110 61L450 134.5"/>
-              <path class="tc-line ic-line--impact draw" pathLength="1" d="M110 61L450 176.5"/>
+              <path class="ic-gap draw-fill" d="M100 18L300 123L500 186L500 207L300 158L100 88Z"/>
+              <path class="tc-line draw" pathLength="1" d="M100 18L300 123L500 186"/>
+              <path class="tc-line ic-line--impact draw" pathLength="1" d="M100 88L300 158L500 207"/>
             </svg>
-            <span class="tc-dot tc-dot--open" style="--x:110;--y:61"></span>
-            <span class="tc-dot tc-dot--end draw-after" style="--x:450;--y:134.5"></span>
-            <span class="tc-dot tc-dot--end ic-dot--impact draw-after" style="--x:450;--y:176.5"></span>
-            <span class="tc-val" style="--x:110;--y:61">18</span>
-            <span class="tc-val tc-val--side tc-val--mig draw-after" style="--x:450;--y:134.5">11</span>
-            <span class="tc-val tc-val--side tc-val--impact draw-after" style="--x:450;--y:176.5">7</span>
+            <span class="tc-dot" style="--x:100;--y:18"></span>
+            <span class="tc-val tc-val--mig" style="--x:100;--y:18">30</span>
+            <span class="tc-dot ic-dot--impact" style="--x:100;--y:88"></span>
+            <span class="tc-val tc-val--impact" style="--x:100;--y:88">20</span>
+            <span class="tc-dot draw-after" style="--x:300;--y:123"></span>
+            <span class="tc-val tc-val--mig draw-after" style="--x:300;--y:123">15</span>
+            <span class="tc-dot ic-dot--impact draw-after" style="--x:300;--y:158"></span>
+            <span class="tc-val tc-val--impact draw-after" style="--x:300;--y:158">10</span>
+            <span class="tc-dot draw-after" style="--x:500;--y:186"></span>
+            <span class="tc-val tc-val--mig draw-after" style="--x:500;--y:186">6</span>
+            <span class="tc-dot ic-dot--impact draw-after" style="--x:500;--y:207"></span>
+            <span class="tc-val tc-val--impact draw-after" style="--x:500;--y:207">3</span>
           </div>
-          <div class="tchart-marks" aria-hidden="true">
-            <span class="tc-mark" style="--x:110"><span class="tc-pill">Baseline</span></span>
-            <span class="tc-mark" style="--x:450"><span class="tc-pill tc-pill--recent">Last 90 days</span></span>
+          <div class="tc-stages" aria-hidden="true">
+            <span>Before treatment</span>
+            <span>Botox alone</span>
+            <span>Botox + Emgality</span>
           </div>
-          <dl class="ichart-legend" aria-hidden="true">
-            <div class="il il--mig"><dt>Migraine days</dt><dd><span class="il-v">18 → 11</span><span class="il-p">39% fewer</span></dd></div>
-            <div class="il il--impact"><dt>Impacted days</dt><dd><span class="il-v">18 → 7</span><span class="il-p">61% fewer</span></dd></div>
-          </dl>
+          <div class="ichart-legend" aria-hidden="true">
+            <span class="il--mig">Migraine days</span>
+            <span class="il--impact">Days with limited activity</span>
+          </div>
         </div>
       </figure>
     </div>

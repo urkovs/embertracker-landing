@@ -113,7 +113,7 @@
 /* numbers sit in the page margins so they never cover the data; the page is
    blank below its key, so the preview stops there */
 .rx .report-paper .marker { translate: -50% -50%; transform: none; margin: 0; }
-.report-paper--crop img { aspect-ratio: 1600 / 1015; object-fit: cover; object-position: top; }
+.report-paper--crop img { aspect-ratio: 820 / 590; object-fit: cover; object-position: top; }
 @media (max-width: 599px) { .rx .report-paper .marker { width: 15px; height: 15px; font-size: 10px; } }
 @media (max-width: 599px) { .rx .report-paper { border-radius: 6px; } }
 .rx-more .marker-legend { margin-top: 0; }
@@ -143,7 +143,7 @@
 @media (min-width: 600px) { .note { padding: 24px 28px; font-size: 15px; } }
 @media (min-width: 1180px) { .note { padding: 28px 32px; } }
 
-/* treatment and impact charts: the app's two-point treatment chart, drawn in
+/* treatment and impact charts: the three treatment periods, drawn in
    SVG; dots and labels are HTML placed in viewBox units (--x of 600, --y of
    --vh) so they stay round and at the site's type sizes at every width */
 .tchart, .ichart-card { background: #101010; border: 1px solid var(--hair); border-radius: 20px; padding: 20px 20px 24px; }
@@ -155,23 +155,16 @@
 .tc-line { fill: none; stroke: var(--mig); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
 @media (min-width: 600px) { .tc-line { stroke-width: 4; } }
 .tc-area { fill: var(--mig); fill-opacity: .08; }
-.tc-dot, .tc-val, .tc-delta { position: absolute; left: calc(var(--x) / 600 * 100%); top: calc(var(--y) / var(--vh) * 100%); }
+.tc-dot, .tc-val { position: absolute; left: calc(var(--x) / 600 * 100%); top: calc(var(--y) / var(--vh) * 100%); }
 .tc-dot { width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--mig); }
 .tc-dot--open { background: #101010; border: 2px solid var(--mig); }
 .tc-dot--end { width: 16px; height: 16px; margin: -8px 0 0 -8px; }
 .tc-val { translate: -50% calc(-100% - 12px); font: 600 22px/1 var(--serif); color: var(--ink-mut); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .tc-val--mig { color: var(--mig); }
-.tc-delta { translate: -50% calc(-100% - 12px); font: 600 15px/1 var(--sans); color: var(--green); font-variant-numeric: tabular-nums; }
-@media (min-width: 600px) { .tc-val { font-size: 26px; } .tc-delta { font-size: 16px; } }
-.tchart-marks { position: relative; height: 66px; margin-top: 10px; }
-.tc-mark { position: absolute; top: 0; left: calc(var(--x) / 600 * 100%); translate: -50% 0; display: grid; justify-items: center; gap: 6px; }
-.tc-mark::before { content: ""; width: 1px; height: 8px; }
-.tc-mark--tick::before { background: #2a2a2a; }
-.tc-pill { display: inline-flex; align-items: center; min-height: 28px; padding: 4px 12px; border-radius: 14px; border: 1px solid #2a2a2a; background: #1a1a1a; font-size: 14px; line-height: 1.1; color: var(--ink-mut); white-space: nowrap; }
-.tc-pill--botox { border-color: #7a5a6a; background: #191619; color: var(--ink-hi); }
-.tc-pill--emg { border-color: #4f6478; background: #15181b; color: var(--ink-hi); }
-.tc-pill--recent { border-color: rgba(232, 230, 227, .18); color: var(--ink-hi); }
-.tc-date { font-size: 14px; line-height: 1.2; color: var(--ink-mut); white-space: nowrap; }
+@media (min-width: 600px) { .tc-val { font-size: 26px; } }
+.tc-stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--hair); padding-top: 13px; margin-top: 12px; text-align: center; color: var(--ink); font-size: 14px; line-height: 1.35; text-wrap: balance; }
+.tc-stages span { padding-inline: 3px; overflow-wrap: anywhere; }
+.tchart .tc-stages { border-top: 0; padding-top: 0; }
 
 /* safety flags */
 .flags { margin: 0; display: grid; gap: 12px; }
@@ -223,17 +216,19 @@
 .ic-gap { fill: var(--impact); fill-opacity: .14; }
 .ic-line--impact { stroke: var(--impact); }
 .ic-dot--impact { background: var(--impact); }
-.tc-val--side { translate: 16px -50%; }
-.tc-val--impact { color: var(--impact); }
-.ichart-legend { margin: 8px 0 0; padding-top: 18px; border-top: 1px solid var(--hair); display: grid; gap: 12px; }
-.il { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; }
-.il dt { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: var(--ink-hi); }
-.il dt::before { content: ""; width: 10px; height: 10px; flex: none; border-radius: 50%; background: var(--c); }
+.ichart-plot .tc-val--impact { color: var(--impact); translate: -50% 10px; }
+.ichart-plot .tc-val { font-size: clamp(18px, 2.3vw, 24px); }
+.ichart-plot .tc-dot { width: 10px; height: 10px; margin: -5px 0 0 -5px; }
+.ichart-legend { margin-top: 20px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; }
+.ichart-legend span { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink); }
+.ichart-legend span::before { content: ""; width: 9px; height: 9px; flex: none; border-radius: 50%; background: var(--c); }
 .il--mig { --c: var(--mig); }
 .il--impact { --c: var(--impact); }
-.il dd { margin: 0; display: flex; align-items: center; gap: 12px; }
-.il-v { min-width: 4.6em; text-align: right; font-size: 15px; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.il-p { padding: 3px 9px; border-radius: 8px; border: 1px solid rgba(127, 176, 140, .5); background: rgba(127, 176, 140, .1); font-size: 14px; font-weight: 600; line-height: 16px; color: var(--green); white-space: nowrap; }
+@media (max-width: 480px) {
+  .ichart-plot .tc-dot { width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; }
+  .tc-stages { font-size: 13px; }
+  .ichart-plot { margin-bottom: 16px; }
+}
 
 /* ── 4 Clinic setup ─────────────────────────────────────── */
 .clinic-setup { display: grid; gap: var(--stack-gap); align-items: start; }
