@@ -550,6 +550,16 @@
  .single .ed-ready .hero-phone{grid-area:phone;margin:0 auto}
  .single .ed-detail .tlink{margin:0}
 }
+@media screen and (min-width:850px) and (prefers-reduced-motion:no-preference){
+ /* Keep the phone in view on shorter laptops without shrinking its tap targets. */
+ .single .ed-ready .hero-phone{width:min(100%,clamp(278px,calc((100svh - 148px) / 2.13),322px))}
+ /* The four impact choices need a little more room in the narrowest frame. */
+ @container (max-width:269px){
+  .single .ed-frame .sd-stack:has([data-part="impact"][data-open]){gap:1.55cqi}
+ }
+ .single .one-ready #classify{padding-bottom:var(--settle-space,0px)}
+ .single .one-ready .ed-layout{translate:0 calc(var(--settle,0) * var(--settle-space,0px))}
+}
 @media(prefers-reduced-motion:no-preference){
  .hero.single .hero-stage .hero-phone[data-scroll-rise]{transform:none;will-change:auto}
  .hero.single .hero-stage.one-ready .hero-phone[data-scroll-rise]{

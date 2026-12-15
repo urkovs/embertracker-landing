@@ -35,7 +35,7 @@
     // Resting boxes: an object still waiting to rise ([data-reveal], a group
     // child, a .rise, the hero orb's [data-scroll-rise]) sits low for a while. Measure where
     // it will rest, so the path and check() don't depend on scroll history.
-    const REST = '[data-reveal], [data-reveal-group] > *, .rise, [data-scroll-rise]';
+    const REST = '[data-reveal], [data-reveal-group] > *, .rise, [data-scroll-rise], .single .ed-layout';
     const restOffset = (el) => {
       let dx = 0,
         dy = 0;
@@ -691,7 +691,8 @@
   const stage = document.querySelector('.single .hero-stage');
   const demo = stage?.querySelector('#classify.ed-ready');
   if (!demo) return;
-  const holder = demo.querySelector('.hero-phone'),
+  const layout = demo.querySelector('.ed-layout'),
+    holder = demo.querySelector('.hero-phone'),
     box = holder.querySelector('[data-sample-day]');
   const cover = box.querySelector('.one-today'),
     live = box.querySelector('.one-live');
@@ -718,6 +719,9 @@
   const paint = () => {
     if (!g) return;
     const p = cap((window.scrollY - g.a) / (g.b - g.a));
+    // Ease the phone and its instructions past the end of the diagonal together.
+    // The page keeps scrolling at its normal speed, even on the way back up.
+    const settle = g.run ? glide(cap((window.scrollY - g.b) / g.run + 0.15)) : 0;
     const travel = g.wide ? curve(p) : glide(p),
       left = 1 - travel;
     const entered = started || box.dataset.current !== 'pain';
@@ -728,11 +732,12 @@
     const room = g.wide ? Math.abs(g.dx) * left < g.space : shift < g.space;
     const caption = room ? 1 : 0;
     const captionY = g.wide ? 0 : -Math.min(shift, g.space);
-    const key = [p.toFixed(5), entered].join('/');
+    const key = [p.toFixed(5), settle.toFixed(5), entered].join('/');
     if (lastKey === key) return;
     lastKey = key;
     const css = stage.style,
       props = {
+        '--settle': settle.toFixed(5),
         '--travel-x': (g.dx * left).toFixed(3) + 'px',
         '--travel-y': (g.dy * left).toFixed(3) + 'px',
         '--drift': left.toFixed(5),
@@ -771,15 +776,20 @@
     const r = holder.getBoundingClientRect();
     const tx = getComputedStyle(holder).transform;
     const off = tx === 'none' ? { m41: 0, m42: 0 } : new DOMMatrixReadOnly(tx);
-    const dest = r.top + window.scrollY - off.m42;
+    const target = demo.getBoundingClientRect().top + window.scrollY;
+    // Ignore the current scroll translation when measuring again mid-gesture.
+    const dest = wide.matches ? target + holder.offsetTop : r.top + window.scrollY - off.m42;
     const dx = stageRect.left + stageRect.width / 2 - (r.left - off.m41 + r.width / 2),
       dy = base - dest;
     const width = stageRect.width;
     const scale = Math.min(1, (width < 600 ? 252 : width < 1024 ? 280 : 300) / r.width);
     const head = nav?.offsetHeight || 0;
     const vh = window.innerHeight;
-    const target = demo.getBoundingClientRect().top + window.scrollY;
-    const b = Math.max(1, target - head - (wide.matches ? 24 : 16));
+    const spare = vh - head - layout.offsetHeight;
+    const gap = wide.matches ? Math.max(36, Math.min(116, spare / 2 - 8)) : 16;
+    const b = Math.max(1, target - head - gap);
+    // Taper off on short screens. The last 64px are the decorative phone footer.
+    const run = wide.matches ? Math.min(160, Math.max(0, spare + 64)) : 0;
     const lift = width < 900 ? Math.min(31.5, Math.max(352, width * 1.11) * 0.0315) : 31.5;
     const space = wide.matches
       ? Math.max(22, r.left - off.m41 - intro.getBoundingClientRect().right - 23)
@@ -797,7 +807,8 @@
       ? Math.max(350, (Math.abs(dy) + lift) * 1.62)
       : Math.max(240, (Math.abs(dy) + lift) * 1.215);
     const a = Math.max(0, Math.min(base - vh * (wide.matches ? 0.44 : 0.35), b - minScroll, b - 1));
-    g = { dx, dy, a, b, scale, space, lift, wide: wide.matches };
+    stage.style.setProperty('--settle-space', (run * 0.72).toFixed(2) + 'px');
+    g = { dx, dy, a, b, scale, space, lift, run, wide: wide.matches };
     lastKey = '';
     stage.classList.add('one-ready');
     paint();
