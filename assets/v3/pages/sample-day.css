@@ -105,67 +105,6 @@
   top: 30%;
   right: -3px;
 }
-.ed-finish {
-  margin: auto 0;
-  text-align: center;
-  align-self: stretch;
-}
-.ed-finish[data-kind='migraine'] {
-  --ed-day: #ba9ce4;
-}
-.ed-finish[data-kind='headache'] {
-  --ed-day: #78b8e7;
-}
-.ed-finish[data-kind='symptom'] {
-  --ed-day: #c8bdad;
-}
-.ed-finish[data-kind='clear'] {
-  --ed-day: #afcfdf;
-}
-.ed-day-ring {
-  width: 62px;
-  height: 62px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  border: 2px solid var(--ed-day);
-  color: #f3e9d9;
-  font: 430 1.45rem/1 var(--serif);
-  margin: 0 auto 16px;
-}
-.ed-finish[data-kind='clear'] .ed-day-ring,
-.ed-finish[data-kind='symptom'] .ed-day-ring {
-  border-color: transparent;
-  position: relative;
-}
-.ed-finish[data-kind='clear'] .ed-day-ring:after,
-.ed-finish[data-kind='symptom'] .ed-day-ring:after {
-  content: '';
-  position: absolute;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--ed-day);
-  bottom: 1px;
-}
-.ed-finish h3 {
-  font: 430 clamp(1.65rem, 8.6cqi, 2.05rem) / 1.14 var(--serif);
-  color: var(--ed-day);
-  letter-spacing: -0.03em;
-}
-.ed-finish p {
-  margin: 13px auto 0;
-  font-size: 1rem;
-  max-width: 27ch;
-  line-height: 1.4;
-  text-wrap: balance;
-  color: #ecdfcd;
-}
-.ed-finish #ed-features {
-  font-size: 0.93rem;
-  color: #c7b9a7;
-  margin-top: 8px;
-}
 @media (min-width: 850px) {
   .ed-try.ed-ready .ed-layout {
     display: grid;
@@ -483,7 +422,7 @@
 }
 .ed-frame .sd-label:after,
 .ed-frame .sd-body h3:after,
-.ed-frame .sd-next:not([data-again]):after {
+.ed-frame .sd-next:is([data-next], [data-advance], [data-optional]):after {
   content: '';
   display: block;
   width: 1.33cqi;
@@ -522,14 +461,12 @@
   text-wrap: pretty;
   margin: 0;
 }
-.ed-frame .sd-chips,
-.ed-frame .sd-follow {
+.ed-frame .sd-chips {
   display: flex;
   gap: 1.45cqi;
   flex-wrap: wrap;
 }
-.ed-frame .sd-chips button,
-.ed-frame .sd-follow button {
+.ed-frame .sd-chips button {
   flex: 1 0 auto;
   background: #1d1c1c;
   color: #e0d7c9;
@@ -562,8 +499,7 @@
 .ed-frame #sd-sym .sd-chips button:nth-child(-n + 2) {
   grid-column: span 2;
 }
-.ed-frame .sd-next,
-.ed-frame .ed-edit {
+.ed-frame .sd-next {
   color: #efaa62;
   display: inline-flex;
   align-items: center;
@@ -581,7 +517,7 @@
   gap: 1.7cqi;
   line-height: 1.28;
 }
-.ed-frame .sd-next:not([data-again]):after {
+.ed-frame .sd-next:is([data-next], [data-advance], [data-optional]):after {
   position: static;
   color: currentColor;
   transform: rotate(45deg);
@@ -590,18 +526,108 @@
 .ed-frame .sd-next:disabled {
   opacity: 0.48;
 }
-.ed-frame .sd-body[data-step='follow'] {
-  gap: 4.1cqi;
+/* Today's no-pain question replaces the symptoms picker. */
+.ed-frame .sd-section:has(:is(.sd-question, .sd-reminder):not([hidden])) {
+  flex: none;
+  background: none;
+  border: 0;
 }
-.ed-frame .sd-body[data-step='follow'] h3 {
-  font-size: max(0.94rem, 4.92cqi);
-  text-transform: none;
-  letter-spacing: 0;
-  font-weight: 530;
+.ed-frame .sd-question {
+  padding: 2.2cqi 0 4cqi;
+}
+.ed-frame .sd-prompt {
+  background: #9b7acc14;
+  border: 1px solid #9b7acc25;
+  border-inline: 2.5px solid #9b7acc;
+  border-radius: 3.25cqi;
+  padding: 4.3cqi 4.1cqi 0.8cqi;
+}
+.ed-frame .sd-prompt h3,
+.ed-frame .sd-reminder h3 {
+  margin: 0;
+  font: 430 max(0.91rem, 4.65cqi) / 1.38 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #e8e6e3;
+  text-wrap: pretty;
+  letter-spacing: -0.012em;
+}
+.ed-frame [data-remind] {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding-block: 1.8cqi;
+  text-align: left;
+  font-size: max(0.74rem, 3.76cqi);
+  font-weight: 560;
+  line-height: 1.33;
+  color: #c1a4ec;
+  text-wrap: balance;
+  text-decoration: underline;
+  text-underline-offset: 0.17em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: #9b7acca3;
+}
+.ed-frame .sd-follow {
+  display: flex;
+  gap: 2.65cqi;
+  margin-top: 4.9cqi;
 }
 .ed-frame .sd-follow button {
-  min-height: 14.2cqi;
-  font-size: max(0.87rem, 4.4cqi);
+  flex: 1;
+  border: 1.4px solid var(--sd-edge);
+  border-radius: 3.25cqi;
+  min-height: 44px;
+  padding: 3.9cqi 3cqi;
+  font-size: max(0.87rem, 4.45cqi);
+  font-weight: 545;
+  letter-spacing: -0.012em;
+  line-height: 1.28;
+  text-wrap: pretty;
+}
+.ed-frame [data-presence='yes'] {
+  --sd-edge: #9b7acc;
+  background: #9b7acc18;
+  color: #c4a4f0;
+}
+.ed-frame [data-presence='no'] {
+  --sd-edge: #a8c4d4;
+  background: #a8c4d41f;
+  color: #b4d1e1;
+}
+.ed-frame .sd-follow button:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--sd-edge) 21%, #0a0a0a);
+}
+.ed-frame [data-presence='no'][aria-pressed='true'] {
+  box-shadow: inset 0 0 0 1px var(--sd-edge);
+}
+.ed-frame .sd-follow:has([aria-pressed='true']) [data-presence='yes']:not(:hover, :focus-visible) {
+  border-color: #383532;
+  color: #bcb4a8;
+  background: #1a1a1a;
+}
+.ed-frame .sd-reminder {
+  display: flex;
+  flex-direction: column;
+  background: #161518;
+  border: 1px solid #38313e;
+  border-radius: 4cqi;
+  padding: 5cqi;
+}
+.ed-frame .sd-reminder h3 {
+  font-weight: 600;
+}
+.ed-frame .sd-reminder ul {
+  margin: 3cqi 0 4cqi;
+  list-style: disc;
+  padding-left: 1.25em;
+  color: #ded8cf;
+  font-size: max(0.85rem, 4.32cqi);
+  line-height: 1.65;
+}
+.ed-frame .sd-reminder li::marker {
+  color: #b08ddd;
+}
+.ed-frame .sd-reminder button {
+  min-height: 44px;
 }
 .ed-frame .sd-rows {
   display: flex;
@@ -652,41 +678,145 @@
   content: '✓';
   color: var(--ed-warm);
 }
+/* Give the date and entry controls' space to the finished day, as Today does. */
+.ed-frame[data-current='result'] .sd-top {
+  height: 16.3cqi;
+}
+.ed-frame[data-current='result'] .one-live {
+  min-height: 172cqi;
+}
+.ed-frame[data-current='result'] :is(.sd-levels, .sd-period, #ed-pain) {
+  display: none;
+}
 .ed-frame .ed-finish {
-  padding: 2.3cqi 0 0.8cqi;
-}
-.ed-frame .ed-finish .sd-actions {
   display: flex;
-  gap: 1.55cqi;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
-  margin-top: 4cqi;
+  padding-block: 0 5cqi;
+}
+.ed-finish[data-kind='migraine'] {
+  --sd-hue: #9b7acc;
+  --sd-ink: #c0a1ed;
+}
+.ed-finish[data-kind='headache'] {
+  --sd-hue: #4a8abf;
+  --sd-ink: #88bce6;
+}
+.ed-finish[data-kind='symptom'] {
+  --sd-hue: #bcbcc1;
+  --sd-ink: #d0d0d4;
+}
+.ed-finish[data-kind='clear'] {
+  --sd-hue: #a8c4d4;
+  --sd-ink: #b9d4e2;
+}
+.ed-frame .sd-result-head {
+  width: 100%;
+  display: flex;
   flex-wrap: wrap;
+  gap: 1cqi;
+  align-items: flex-start;
+  justify-content: space-between;
+  font: 400 max(1.45rem, 7.6cqi) / 1.14 Georgia, var(--serif);
+  color: #efe6d9;
+  letter-spacing: -0.025em;
 }
-.ed-frame .ed-finish .sd-actions button {
+.ed-frame .sd-result-head span {
+  display: block;
+  font: 530 max(0.65rem, 3.32cqi) / 1.35 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #93c6a1;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.8cqi;
+}
+.ed-frame .ed-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4cqi;
+  min-height: 44px;
+  margin-block: -3.8cqi 0;
+  color: #ecaa68;
+  font: 530 max(0.8rem, 4.2cqi) / 1.3 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+.ed-frame .ed-edit:hover {
+  color: #f5c58e;
+}
+.ed-frame .sd-record {
+  width: 100%;
+  margin: 11.6cqi 0 9.6cqi;
+  padding-top: 13.5cqi;
+  border: 2px solid var(--sd-hue);
+  border-radius: 6.6cqi;
+  text-align: center;
+  background: radial-gradient(ellipse 72% 78% at 50% 34%,
+    color-mix(in srgb, var(--sd-hue) 24%, transparent),
+    color-mix(in srgb, var(--sd-hue) 7%, transparent) 55%, transparent);
+  box-shadow:
+    0 0 0 0.7cqi color-mix(in srgb, var(--sd-hue) 9%, transparent),
+    0 0 0 1.5cqi color-mix(in srgb, var(--sd-hue) 6%, transparent),
+    0 0 4.2cqi 1.2cqi color-mix(in srgb, var(--sd-hue) 13%, transparent);
+}
+.ed-frame .sd-flame {
+  height: 23cqi;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 8cqi;
+  position: relative;
+}
+.ed-frame .sd-flame::before {
+  content: '';
+  position: absolute;
+  width: 33cqi;
+  height: 33cqi;
+  background:
+    url('../ember-flame.svg') center / 14.3cqi auto no-repeat,
+    radial-gradient(ellipse 31% 21% at 50% 63%, #f5c58e38, transparent),
+    radial-gradient(circle closest-side, #ed9a4e8c, #ed9a4e38 36%, #d97a2e14 70%, transparent);
+}
+.ed-frame .sd-record h3 {
+  color: var(--sd-ink);
+  font: 400 max(1.55rem, 8.42cqi) / 1.2 Georgia, var(--serif);
+  letter-spacing: -0.025em;
+  margin: 0 2cqi 7cqi;
+  text-wrap: balance;
+}
+.ed-frame .sd-why {
+  border-top: 1px solid color-mix(in srgb, var(--sd-hue) 40%, transparent);
+  padding: 6.3cqi 4.3cqi 6.9cqi;
+  text-align: center;
+}
+.ed-frame .sd-why p {
+  color: #e8e6e3;
+  text-wrap: balance;
+  font-size: max(0.88rem, 4.52cqi);
+  line-height: 1.4;
   margin: 0;
-  min-height: 13cqi;
-  min-width: 0;
-  font-size: max(0.79rem, 4.06cqi);
-  padding: 1.38cqi 3.8cqi;
 }
-.ed-frame .ed-finish .sd-actions .ed-edit {
-  background: transparent;
-  border: 0;
-  color: #e6d7c5;
+.ed-frame #ed-features {
+  margin-top: 1.6cqi;
+  color: #c9c3bb;
+  font-size: max(0.8rem, 4.1cqi);
 }
-.ed-frame .ed-finish p {
-  font-size: max(0.87rem, 4.55cqi);
-  line-height: 1.37;
+.ed-frame .ed-finish [data-again] {
+  min-height: 44px;
+  padding-inline: 6cqi;
+  font-size: max(0.86rem, 4.35cqi);
 }
-.ed-frame .ed-finish #ed-features {
-  font-size: max(0.77rem, 4cqi);
-  line-height: 1.37;
+/* Fit the longest symptom list without moving the bottom tabs. */
+@container (max-width: 286px) {
+  .ed-frame .sd-record {
+    margin-block: 9cqi 7cqi;
+    padding-top: 11cqi;
+  }
 }
-.ed-frame .ed-finish .ed-day-ring {
-  height: 17.3cqi;
-  width: 17.3cqi;
-  margin-bottom: 3.2cqi;
+@container (max-width: 16rem) {
+  .ed-frame .sd-follow {
+    flex-direction: column;
+  }
+  .ed-frame .ed-edit {
+    margin-top: 0;
+  }
 }
 .ed-frame button[hidden],
 .ed-frame div[hidden] {
@@ -694,7 +824,7 @@
 }
 @media (hover: hover) {
   .ed-frame .sd-levels button:hover,
-  .sd-section button:enabled:hover {
+  .sd-section :is(.sd-chips button, .sd-rows button, .sd-label, .sd-next):enabled:hover {
     border-color: #927256;
   }
 }
@@ -711,6 +841,8 @@
       box-shadow 180ms ease-in-out;
   }
   .ed-frame .sd-body:not([data-step='symptoms']),
+  .ed-frame .sd-question,
+  .ed-frame .sd-reminder,
   .ed-frame .ed-finish {
     animation: sd-wake 0.18s ease-out both;
   }

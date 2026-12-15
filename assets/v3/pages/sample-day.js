@@ -12,8 +12,16 @@
   const labels = split('sym'),
     meds = split('treatment'),
     triggers = split('trigger');
+  // Use the same examples as the sample's symptom picker.
+  const reminder = one('.sd-reminder ul');
+  for (const label of Object.values(labels)) {
+    const item = document.createElement('li');
+    item.textContent = label;
+    reminder.append(item);
+  }
   const first = () => ({
     pain: null,
+    clearAnswer: false,
     sym: new Set(),
     tx: new Set(),
     impact: null,
@@ -126,6 +134,7 @@
     all('[data-impact]').forEach((b) => setPressed(b, b.dataset.impact === state.impact));
     all('[data-trigger]').forEach((b) => setPressed(b, state.tags.has(b.dataset.trigger)));
     setPressed(one('[data-note]'), state.note);
+    setPressed(one('[data-presence="no"]'), state.clearAnswer);
     setPressed(one('[data-period-toggle]'), state.period);
     next.disabled = state.pain === 'none' && !state.sym.size;
     next.textContent = state.sym.size || state.pain === 'none' || !state.pain ? 'Next' : 'No symptoms';
@@ -141,15 +150,19 @@
     const rect = pane.getBoundingClientRect();
     const e = rect.bottom + 12 - innerHeight;
     let by = 0;
-    if (r.top < nav) by = r.top - nav;
+    if (pane === result && rect.top < nav && rect.height <= innerHeight - nav - 12) by = rect.top - nav;
+    else if (r.top < nav) by = r.top - nav;
     else if (e > 0) by = Math.min(e, r.top - nav);
     if (Math.abs(by) > 1) window.scrollBy({ top: by, behavior: 'instant' });
   }
   function show(step, focus = true) {
     box.dataset.current = step;
-    const part = step === 'pain' || step === 'follow' ? 'symptoms' : step;
+    const part = ['pain', 'follow', 'reminder'].includes(step) ? 'symptoms' : step;
+    const quick = step === 'follow' || (resume === 'follow' && ['triggers', 'note'].includes(step));
     const resultOpen = step === 'result';
     stack.hidden = resultOpen;
+    if (resultOpen) box.setAttribute('aria-labelledby', 'ed-sample-day');
+    else box.removeAttribute('aria-labelledby');
     if (note) note.hidden = !resultOpen;
     const symptoms = one('#sd-sym');
     symptoms.dataset.step = step === 'pain' ? 'pain' : 'symptoms';
@@ -171,10 +184,12 @@
       const id = item.dataset.part;
       const isOpen = part === id;
       const head = item.querySelector('[data-edit]');
+      // With no pain, Today offers the optional fields below the two answers.
+      item.hidden = step === 'reminder' ? !isOpen : quick && !isOpen && !['triggers', 'note'].includes(id);
       item.toggleAttribute('data-open', isOpen);
       item.inert = step === 'pain';
       head.hidden = isOpen;
-      head.disabled = step === 'pain' || step === 'follow' || !editable[id];
+      head.disabled = step === 'pain' || !editable[id];
       head.querySelector('small').textContent = desc[id] || hints[id];
       head.setAttribute(
         'aria-label',
@@ -194,13 +209,20 @@
     const a = btn.dataset;
     if (a.pain) {
       state.pain = a.pain;
+      state.clearAnswer = false;
       state.reviewed = false;
       state.taken = false;
       show(state.pain === 'none' ? 'follow' : 'symptoms');
     } else if ('periodToggle' in a) {
       state.period = !state.period;
       choices();
+    } else if ('remind' in a) {
+      show('reminder');
+    } else if ('dismiss' in a) {
+      show('follow', false);
+      reveal(one('[data-remind]'));
     } else if (a.presence) {
+      state.clearAnswer = a.presence === 'no';
       if (a.presence === 'yes') {
         show('symptoms');
         return;
@@ -256,6 +278,12 @@
       show('pain');
     } else if ('change' in a) {
       show(state.pain === 'none' && !state.sym.size ? 'follow' : 'impact');
+    }
+  });
+  box.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && box.dataset.current === 'reminder') {
+      event.preventDefault();
+      one('[data-dismiss]').click();
     }
   });
   show('pain', false);

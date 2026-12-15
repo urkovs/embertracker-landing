@@ -532,7 +532,7 @@
 }
 
 /* Keep the same controls mounted as the phone moves into the sample entry. */
-.hero.single{overflow:hidden;padding-bottom:clamp(24px,5vw,72px)}
+.hero.single{overflow:clip;padding-bottom:clamp(24px,5vw,72px)}
 .single .hero-stage{height:auto;padding-top:calc(.198 * var(--span));isolation:isolate}
 @media(min-width:630px){.single .hero-stage{padding-top:calc(.174 * var(--span))}}
 .single #classify{position:relative;margin-top:clamp(73px,14vw,155px);padding:0;overflow:visible;scroll-margin-top:0}

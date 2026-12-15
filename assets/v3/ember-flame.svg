@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 30" width="24" height="30">
+  <!-- Exported from Ember's src/components/EmberFlameIcon.tsx, filled variant. -->
+  <defs>
+    <linearGradient id="body" x1="0" y1="1" x2="0" y2="0">
+      <stop stop-color="#ECAA68"/>
+      <stop offset=".5" stop-color="#D98A48"/>
+      <stop offset="1" stop-color="#A2612F" stop-opacity=".65"/>
+    </linearGradient>
+    <linearGradient id="core" x1="0" y1="1" x2="0" y2="0">
+      <stop stop-color="#FBE3C4"/>
+      <stop offset=".55" stop-color="#F5C58E" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#ECAA68" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M 13.6 2.0 C 13.6 4.4, 14.9 6.9, 16.7 10.2 C 19.5 14.8, 20.0 19.6, 17.6 23.2 C 16.2 25.4, 14.2 26.8, 12 26.8 C 9.8 26.8, 7.8 25.4, 6.4 23.2 C 4.0 19.6, 4.5 14.8, 7.1 10.4 C 9.0 8.6, 10.7 6.6, 12.2 4.2 C 12.7 3.2, 13.1 2.5, 13.6 2.0 Z" fill="url(#body)"/>
+  <path d="M 13.0 11.2 C 13.0 13.0, 14.0 14.6, 15.0 16.8 C 16.2 19.5, 15.7 22.0, 14.2 23.5 C 13.5 24.2, 12.8 24.7, 12 24.7 C 11.2 24.7, 10.4 24.2, 9.7 23.5 C 8.2 22.0, 7.7 19.5, 8.9 16.8 C 9.6 15.1, 10.8 13.8, 11.7 12.6 C 12.1 12.1, 12.6 11.6, 13.0 11.2 Z" fill="url(#core)"/>
+</svg>
