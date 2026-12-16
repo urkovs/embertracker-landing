@@ -776,19 +776,19 @@
 
 <div class="engine-stage" id="engine-stage" aria-label="Interactive demo of Ember's classification engine. Five scenarios available; click any to run.">
 
-  <p class="scenario-cue">
+  <p class="scenario-cue" id="scenario-cue">
     <svg class="scenario-cue__arrow" width="11" height="13" viewBox="0 0 11 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M5.5 1.5v9M1.5 7l4 4 4-4"/>
     </svg>
     Pick an example day
   </p>
 
-  <div class="scenario-controls" id="scenario-controls">
-    <button class="scenario-btn active" data-scenario="0" data-color="migraine">Migraine day</button>
-    <button class="scenario-btn" data-scenario="1" data-color="headache">Headache day</button>
-    <button class="scenario-btn" data-scenario="2" data-color="clear">Clear day</button>
-    <button class="scenario-btn" data-scenario="3" data-color="warn">Rebound risk</button>
-    <button class="scenario-btn" data-scenario="4" data-color="variant">Hemiplegic variant</button>
+  <div class="scenario-controls" id="scenario-controls" role="group" aria-labelledby="scenario-cue">
+    <button class="scenario-btn active" data-scenario="0" aria-pressed="true" data-color="migraine">Migraine day</button>
+    <button class="scenario-btn" data-scenario="1" aria-pressed="false" data-color="headache">Headache day</button>
+    <button class="scenario-btn" data-scenario="2" aria-pressed="false" data-color="clear">Clear day</button>
+    <button class="scenario-btn" data-scenario="3" aria-pressed="false" data-color="warn">Rebound risk</button>
+    <button class="scenario-btn" data-scenario="4" aria-pressed="false" data-color="variant">Hemiplegic variant</button>
   </div>
 
   <div class="engine-grid" id="grid">
@@ -849,7 +849,8 @@
         <div class="output-pill" id="output-secondary"></div>
         <div class="output-pill" id="output-tertiary"></div>
         <div class="output-tertiary-detail" id="output-tertiary-detail"></div>
-        <button class="loop-back-btn" id="loop-back"><span class="arrow">↑</span> See another example</button>
+        <span id="scenario-status" class="sr-only" role="status"></span>
+        <button class="loop-back-btn" id="loop-back" disabled><span class="arrow">↑</span> See another example</button>
       </div>
     </div>
 
@@ -934,8 +935,16 @@
   const gridEl = document.getElementById('grid');
   const stageEl = document.getElementById('engine-stage');
   const controlsEl = document.getElementById('scenario-controls');
+  const choices = controlsEl.querySelectorAll('.scenario-btn');
+  const statusEl = document.getElementById('scenario-status');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const ruleEls = {};
   for (let i = 1; i <= 8; i++) ruleEls[i] = document.getElementById('rule-' + i);
+
+  function schedule(callback, delay) {
+    if (reduceMotion.matches) callback();
+    else timers.push(setTimeout(callback, delay));
+  }
 
   function clearTimers() {
     timers.forEach(t => clearTimeout(t));
@@ -957,6 +966,8 @@
     outputTertiaryDetail.className = 'output-tertiary-detail';
     outputTertiaryDetail.textContent = '';
     loopBackBtn.classList.remove('visible');
+    loopBackBtn.disabled = true;
+    statusEl.textContent = '';
     for (let i = 1; i <= 8; i++) {
       ruleEls[i].classList.remove('fired', 'failed', 'warn-fired', 'variant-fired');
     }
@@ -1005,7 +1016,7 @@
     });
   }
 
-  function runScenario(idx) {
+  function runScenario(idx, announce = false) {
     reset();
     const s = scenarios[idx];
 
@@ -1015,15 +1026,16 @@
       chip.innerHTML = '<span class="chip-tag">' + inp.tag + '</span><span>' + inp.value + '</span>';
       chip.dataset.idx = i;
       inputsEl.appendChild(chip);
-      timers.push(setTimeout(() => chip.classList.add('visible'), 150 + i * 160));
+      schedule(() => chip.classList.add('visible'), 150 + i * 160);
     });
 
+    sizeOverlay();
     const inputCount = s.inputs.length;
     const inputsDoneAt = 150 + inputCount * 160 + 300;
 
     let firedCount = 0;
     s.inputs.forEach((inp, i) => {
-      timers.push(setTimeout(() => {
+      schedule(() => {
         const chip = inputsEl.querySelector('[data-idx="' + i + '"]');
         if (!chip) return;
         if (inp.contraindicated) chip.classList.add('firing-contraindicated');
@@ -1042,12 +1054,12 @@
           }
           drawConnector(chip, ruleEl, ruleIdx === 7, ruleIdx === 8, !!inp.contraindicated);
         });
-      }, inputsDoneAt + i * 280));
+      }, inputsDoneAt + i * 280);
     });
 
     const rulesDoneAt = inputsDoneAt + inputCount * 280 + 350;
 
-    timers.push(setTimeout(() => {
+    schedule(() => {
       counterEl.classList.add('visible');
       for (let i = 1; i <= 6; i++) {
         if (!ruleEls[i].classList.contains('fired')) {
@@ -1059,35 +1071,40 @@
           ruleEls[i].classList.add('failed');
         }
       }
-    }, rulesDoneAt));
+    }, rulesDoneAt);
 
-    timers.push(setTimeout(() => {
+    schedule(() => {
       outputPill.classList.add('visible', s.result);
       outputPill.textContent = s.label;
-    }, rulesDoneAt + 500));
+    }, rulesDoneAt + 500);
 
     if (s.secondary) {
-      timers.push(setTimeout(() => {
+      schedule(() => {
         outputSecondary.classList.add('visible', s.secondary);
         outputSecondary.textContent = s.secondaryLabel;
-      }, rulesDoneAt + 850));
+      }, rulesDoneAt + 850);
     }
 
     if (s.tertiary) {
-      timers.push(setTimeout(() => {
+      schedule(() => {
         outputTertiary.classList.add('visible', s.tertiary);
         outputTertiary.textContent = s.tertiaryLabel;
         outputTertiaryDetail.classList.add('visible');
         outputTertiaryDetail.textContent = s.tertiaryDetail;
-      }, rulesDoneAt + 1200));
+      }, rulesDoneAt + 1200);
     }
 
     const loopBackTime = s.tertiary
       ? rulesDoneAt + 1600
       : (s.secondary ? rulesDoneAt + 1200 : rulesDoneAt + 950);
-    timers.push(setTimeout(() => {
+    schedule(() => {
       loopBackBtn.classList.add('visible');
-    }, loopBackTime));
+      loopBackBtn.disabled = false;
+      if (announce) {
+        statusEl.textContent = [s.label, s.secondaryLabel, s.tertiaryLabel, s.tertiaryDetail]
+          .filter(Boolean).join('. ');
+      }
+    }, loopBackTime);
   }
 
   let activeScenario = 0;
@@ -1108,7 +1125,7 @@
   function scrollToInputs() {
     // Mobile-only: bring "PATIENT INPUT" into view so the patient
     // sees the result, not the buttons they just tapped.
-    if (!isMobile()) return;
+    if (!isMobile() || reduceMotion.matches) return;
     const inputsCol = inputsEl.closest('.col');
     const target = inputsCol || controlsEl;
     const offset = 70;
@@ -1128,14 +1145,15 @@
     }
   }
 
-  document.querySelectorAll('.scenario-btn').forEach(btn => {
+  choices.forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.scenario-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      activeScenario = parseInt(btn.dataset.scenario);
-      sizeOverlay();
+      choices.forEach(choice => {
+        choice.classList.toggle('active', choice === btn);
+        choice.setAttribute('aria-pressed', String(choice === btn));
+      });
+      activeScenario = Number(btn.dataset.scenario);
+      runScenario(activeScenario, true);
       scrollToInputs();
-      runScenario(activeScenario);
     });
   });
 
@@ -1143,6 +1161,8 @@
     // Loop-back is mobile-only; bring the controls back into view.
     if (!isMobile()) return;
     const offset = 70;
+    controlsEl.querySelector('.active').focus({ preventScroll: true });
+    const behavior = reduceMotion.matches ? 'instant' : 'smooth';
     const scrollableParent = findScrollableParent(controlsEl);
     if (scrollableParent) {
       const parentRect = scrollableParent.getBoundingClientRect();
@@ -1150,20 +1170,20 @@
       const targetScrollTop = scrollableParent.scrollTop
         + (controlsRect.top - parentRect.top)
         - offset;
-      scrollableParent.scrollTo({ top: targetScrollTop, behavior: 'smooth' });
+      scrollableParent.scrollTo({ top: targetScrollTop, behavior });
     } else {
       const controlsRect = controlsEl.getBoundingClientRect();
       const targetY = window.scrollY + controlsRect.top - offset;
-      window.scrollTo({ top: targetY, behavior: 'smooth' });
+      window.scrollTo({ top: targetY, behavior });
     }
   });
 
   window.addEventListener('resize', () => sizeOverlay());
 
-  setTimeout(() => {
-    sizeOverlay();
-    runScenario(0);
-  }, 300);
+  reduceMotion.addEventListener?.('change', () => {
+    if (reduceMotion.matches) runScenario(activeScenario, choices[activeScenario].matches(':focus'));
+  });
+  schedule(() => runScenario(activeScenario), 300);
 })();
 </script>
 
